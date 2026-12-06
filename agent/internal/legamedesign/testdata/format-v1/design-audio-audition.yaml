@@ -1,0 +1,57 @@
+# 603 S1 格式示例②：音频材料（原曲）试听设计源。
+#
+# 口径（2026-12-02 21:3x 用户更正）：
+#   - 材料 kind 可以是 audio（原曲音频）；MIDI 不是唯一材料；
+#   - audio 源不需要 instrument（音频不经乐器），fx_chain 与 transport 仍适用；
+#   - audition 三类来源：material（材料）/ answer_track（答题轨返听）/ track（工程轨）。
+schema_version: vit.legame_design.v0
+id: audition-audio
+title: 原曲音频试听
+brief:
+  music_task: 听原曲片段，判断它的旋律线形态
+materials:
+  - id: reference-audio
+    kind: audio
+    file: assets/audio/reference.wav
+    purpose: 原曲片段（课堂听辨用）
+    source: 教材配套录音
+fx_chains:
+  - id: chain-eq
+    display_name: 轻均衡链
+    slots:
+      - id: slot-eq
+        plugin: VST3-Pro-Q
+        params: {gain: 0.0}
+workspace:
+  timing:
+    time_signature: 4/4
+    key_signature: C
+    tempo_bpm: 92
+  tracks:
+    - id: audio-track
+      name: 原曲参考
+      role: reference
+      initial_material: reference-audio
+      fx_chain: chain-eq
+flow:
+  progression: ordered
+  nodes:
+    - id: n1-listen-audio
+      title: 听原曲片段
+      task: 在 DAW 轨上播放原曲音频，可选加载均衡链后对比
+      lead: human
+      uses_materials: [reference-audio]
+      audition:
+        # material_audio 来源：kind=audio 时不声明 instrument；chain/transport 可选。
+        source_kind: material_audio
+        material: reference-audio
+        chain: chain-eq
+        transport: {loop: false, stop: user}
+runtime_operations:
+  # 音频装配最小切片（604 REPORT §1.1/§4 A1）：建轨→命名→载入音频材料；不进 LLM 写边界。
+  - id: assemble-audio
+    kind: assemble_track
+    node: n1-listen-audio
+    track: audio-track
+    commands: [add_track, rename_track, import_media_to_track]
+

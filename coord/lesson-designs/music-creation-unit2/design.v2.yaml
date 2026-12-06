@@ -1,0 +1,798 @@
+# 609-C UNIT2-DESIGN-SOURCE-1：unit2 模拟课「旋律写作」乐局设计源（v2 词汇）。
+# 转写自 lesson-document.v0.yaml（21 步逐字段；覆盖表 coord/runs/609-C-UNIT2-DESIGN-SOURCE-1/COVERAGE.csv）。
+# 口径：纯转写（不改教学文案/题目/素材）；小节号 1 基页面号（课程文档 [0,n] 弱起窗 → [1,n]
+# + 材料 pickup_beats，[a,b] a≥1 原样）；locks 不声明（本课题目与音色无关，见覆盖表）；
+# 乐器=现状 Surge（标识与 10 参出处见覆盖表 D/B 行锚点）；第二试听条目由 show[] 承载
+# （展示与试听同源；609-D 桥接按节点 id 还原 audition 清单，见 COVERAGE.md 换算对照）。
+schema_version: vit.legame_design.v0
+id: music-creation-unit2
+revision: 1
+title: 旋律写作（模拟课·教材第二单元）
+brief:
+  audience: 有基本时值与简短旋律阅读经验的高中生
+  music_task: 认识并写出四种旋律线，发展一个片段，参照《三十里铺》节奏写八小节自己的主题，听见 YuE2 生成的一版成曲
+  final_deliverable: 四个两小节片段、一个发展稿、八小节主题、成曲一版（YuE2）、课堂摘要
+  prerequisites: [基本时值, 拍号基础]
+pending_questions:
+  - "created_from: design:LESSON-V2-DRAFT@2026-11-24（课程文档来源注记转写）"
+
+bank:
+  sources:
+    - {id: unit2-questions, kind: question_bank, file: lessonbank/bank.yaml}
+    - {id: unit2-readings-main, kind: readings, file: lessonbank/unit2-main.readings.yaml}
+    - {id: unit2-readings-v2, kind: readings, file: lessonbank/unit2-core-materials.readings.yaml}
+    - {id: unit2-readings-lieshimuqian, kind: readings, file: lessonbank/unit2-lieshimuqian.readings.yaml}
+
+materials:
+  # ---- MIDI 谱例/试听材料（id=课程文档 ref 原名；file=catalog 现役/历史文件）----
+  - {id: pitch-repeat-v2, kind: midi, file: assets/midi/pitch-repeat_annotated-phrase_F_96bpm_v2.mid, purpose: 主用谱例与试听（s1 听点：音高是否停在同一高度，变化是不是都在节奏上）, source: 教材 P17《我向党来唱支歌》读数重制（482 R3）}
+  - {id: pitch-repeat-lieshimuqian, kind: midi, file: assets/midi/pitch-repeat_lieshimuqian_C_80bpm.mid, purpose: 备用例试听（s1 听点：备用例开头三个音的音高关系）, source: 教材 P17《烈士墓前》原页转写（482）}
+  - {id: pitch-step-up-v2, kind: midi, file: assets/midi/pitch-step-up_textbook-excerpt_C_96bpm_v2.mid, purpose: 主用谱例与试听（s2 听点：每个音是不是只比前一个高一点点）, source: 教材 P18《哆来咪》读数重制（482 R3）}
+  - {id: pitch-step-down-v2, kind: midi, file: assets/midi/pitch-step-down_first4_G_60bpm_v2.mid, purpose: 备用例试听（s2 听点：下行级进的方向与平和的语感）, source: 教材 P19《小白菜》读数重制（488）}
+  - {id: pitch-large-leap, kind: midi, file: assets/midi/pitch-large-leap_excerpt_D_72bpm.mid, purpose: 谱例显示（课程文档 teach.score 原引用条目）, source: 教材 P20《东方之珠》原页转写（历史件，音高八度有代际缺陷、节奏与读数一致）, pickup_beats: 1}
+  - {id: pitch-large-leap-v2, kind: midi, file: assets/midi/pitch-large-leap_excerpt_D_72bpm_v2.mid, purpose: 主用试听（s3 听点：相邻两音是跨大步还是走小步，大跳之前有没有准备）, source: 教材 P20《东方之珠》读数重制（488）, pickup_beats: 1}
+  - {id: rhythm-even, kind: midi, file: assets/midi/rhythm-even_uniform-4bars_GM37_80bpm.mid, purpose: 谱例显示（s4 均分节奏例，X 谱同音占位）, source: 教材 P21 均分节奏例（589 音高归一）}
+  - {id: rhythm-long-short-v2, kind: midi, file: assets/midi/rhythm-long-short_4bars_GM37_80bpm_v2.mid, purpose: 主用谱例与试听（s5 听点：先是一个长音，再是两个短音）, source: 教材 P21 前长后短例读数重制（482 R3+589）}
+  - {id: rhythm-short-long, kind: midi, file: assets/midi/rhythm-short-long_4bars_GM37_80bpm.mid, purpose: 谱例显示（课程文档 teach.score 原引用条目）, source: 教材 P21 前短后长例（历史件，节奏与读数逐音一致）}
+  - {id: rhythm-short-long-v2, kind: midi, file: assets/midi/rhythm-short-long_4bars_GM37_80bpm_v2.mid, purpose: 主用试听（s6 听点：开头两个短音，后面一个长音站住）, source: 教材 P21 前短后长例读数重制（488+589）}
+  - {id: rhythm-syncopation, kind: midi, file: assets/midi/rhythm-syncopation_4bars_GM37_80bpm.mid, purpose: 谱例显示（课程文档 teach.score 原引用条目）, source: 教材 P21 切分例（历史件）}
+  - {id: rhythm-syncopation-v2, kind: midi, file: assets/midi/rhythm-syncopation_4bars_GM37_80bpm_v2.mid, purpose: 主用试听（s7 听点：重音和拍点对不对齐，拖长的音越过了哪个拍点）, source: 教材 P21 切分例读数重制（488+589，用户看图裁定第 2 小节）}
+  - {id: contour-free, kind: midi, file: assets/midi/contour-free_february-first4_Ab_72bpm.mid, purpose: 谱例显示（课程文档 teach.score 原引用条目）, source: 教材 P22《二月里来》（历史件）}
+  - {id: contour-free-v2, kind: midi, file: assets/midi/contour-free_february-first4_Ab_72bpm_v2.mid, purpose: 主用谱例与试听（s8/s13 听点：旋律有没有明显的上下变化；教材例的起伏是怎样安排的）, source: 教材 P22《二月里来》读数重制（488）}
+  - {id: contour-flat-v2, kind: midi, file: assets/midi/contour-flat_chengsheng-first8_Bb_120bpm_v2.mid, purpose: 主用谱例与试听（s9/s14 听点：音高是在动还是停在一个高度；同音反复占多数时是什么听感）, source: 教材 P22《乘胜追击》节奏修正版（482 R3）}
+  - {id: contour-smooth, kind: midi, file: assets/midi/contour-smooth_morning-first4_C_72bpm.mid, purpose: 谱例显示（课程文档 teach.score 原引用条目）, source: 教材 P25《早晨的问候》（历史件）, pickup_beats: 0.5}
+  - {id: contour-smooth-v2, kind: midi, file: assets/midi/contour-smooth_morning-first4_C_72bpm_v2.mid, purpose: 主用试听（s10/s15 听点：最高和最低的音离得远不远；音域在五度以内时句子是松弛的）, source: 教材 P25《早晨的问候》读数重制（488）, pickup_beats: 0.5}
+  - {id: contour-wave, kind: midi, file: assets/midi/contour-wave_seaport-first4_Bb_60bpm.mid, purpose: 谱例显示（课程文档 teach.score 原引用条目）, source: 教材 P26《海港之夜》（历史件）, pickup_beats: 1}
+  - {id: contour-wave-v2, kind: midi, file: assets/midi/contour-wave_seaport-first4_Bb_60bpm_v2.mid, purpose: 主用试听（s11/s16 听点：大跳之后旋律有没有往回走；大跳之后折回来的地方在哪里）, source: 教材 P26《海港之夜》读数重制（488）, pickup_beats: 1}
+  - {id: analysis-huainian, kind: midi, file: assets/midi/analysis-huainian_first4_Bb_72bpm.mid, purpose: 谱例显示（课程文档 teach.score 原引用条目）, source: 教材 P27《怀念战友》（历史件）}
+  - {id: analysis-huainian-v2, kind: midi, file: assets/midi/analysis-huainian_first4_Bb_72bpm_v2.mid, purpose: 主用试听（s12 听点：同音反复、二度级进与偶尔的大跳，还有 2/4 与 3/4 的切换）, source: 教材 P27《怀念战友》读数重制（488）}
+  - {id: analysis-xiaocao-v2, kind: midi, file: assets/midi/analysis-xiaocao_first8_G_80bpm_v2.mid, purpose: 备用例试听（s12 听点：重复的节奏怎样让主题句加深）, source: 教材 P28《小草》读数重制（488）}
+  - {id: exercise2-prototype, kind: midi, file: assets/midi/exercise2-prototype_demo-C_80bpm.mid, purpose: 实践二原型参照（reference_key=exercise2-prototype；判定与参照同源；预置进答题二）, source: 教材 P29 编创实践二原型（演示定谱）}
+  - {id: sanshilipu-first-two-phrases-rhythm, kind: midi, file: assets/midi/sanshilipu-first8_rhythm-only_GM37_80bpm.mid, purpose: 实践三参照节奏（reference_key；预置进答题三，判定与参照同源）, source: 教材 P30《三十里铺》前两句节奏（589 音高归一）}
+  - {id: reference-sanshilipu-melody-v2, kind: midi, file: assets/midi/reference-sanshilipu-melody_first8_C_80bpm_v2.mid, purpose: 实践三「先听原旋律」试听（引擎写死 ref 显式化，593）, source: 教材 P30《三十里铺》前两句原旋律（SEED-MIDI-FIX-1）}
+  # ---- 教材页图（kind=image；id=页面文件名去扩展名；purpose=课程 caption 原文）----
+  - {id: pdf-021_book-016, kind: image, file: source/pages/pdf-021_book-016.png, purpose: 教材第 16 页：旋律的定义，以及声乐旋律与器乐旋律的差别。, source: 教材取证图（textbook_images）}
+  - {id: pdf-022_book-017, kind: image, file: source/pages/pdf-022_book-017.png, purpose: 教材第 17 页：《我向党来唱支歌》与《烈士墓前》的同音反复标注。, source: 教材取证图（textbook_images）}
+  - {id: pdf-023_book-018, kind: image, file: source/pages/pdf-023_book-018.png, purpose: 教材第 18 页：《哆来咪》的上行级进，以及五声音阶的例外说明。, source: 教材取证图（textbook_images）}
+  - {id: pdf-024_book-019, kind: image, file: source/pages/pdf-024_book-019.png, purpose: 教材第 19 页：《小白菜》的下行级进。／教材第 19 页：《共产儿童团歌》里的小跳。, source: 教材取证图（textbook_images）}
+  - {id: pdf-025_book-020, kind: image, file: source/pages/pdf-025_book-020.png, purpose: 教材第 20 页：《东方之珠》里的大跳及大跳前的准备。, source: 教材取证图（textbook_images）}
+  - {id: pdf-026_book-021, kind: image, file: source/pages/pdf-026_book-021.png, purpose: 教材第 21 页：四种节奏例都是 X 谱，只表示节奏，没有音高。／前长后短、前短后长、切分节奏例（各步 caption 原文见课程文档）。, source: 教材取证图（textbook_images）}
+  - {id: pdf-027_book-022, kind: image, file: source/pages/pdf-027_book-022.png, purpose: 教材第 22 页：《二月里来》的自由曲线，句首核心音是 2。／《乘胜追击》的平直线。, source: 教材取证图（textbook_images）}
+  - {id: pdf-030_book-025, kind: image, file: source/pages/pdf-030_book-025.png, purpose: 教材第 25 页：《早晨的问候》的平缓进行（同段还举了《五彩缤纷》）。, source: 教材取证图（textbook_images）}
+  - {id: pdf-031_book-026, kind: image, file: source/pages/pdf-031_book-026.png, purpose: 教材第 26 页：《海港之夜》里上下往复的大跳。, source: 教材取证图（textbook_images）}
+  - {id: pdf-032_book-027, kind: image, file: source/pages/pdf-032_book-027.png, purpose: 教材第 27 页：创作示例《怀念战友》及分析。, source: 教材取证图（textbook_images）}
+  - {id: pdf-033_book-028, kind: image, file: source/pages/pdf-033_book-028.png, purpose: 教材第 28 页：创作示例《小草》及分析、两例的总结。, source: 教材取证图（textbook_images）}
+  - {id: pdf-034_book-029, kind: image, file: source/pages/pdf-034_book-029.png, purpose: 教材第 29 页：编创实践一（四行四种旋律线）与编创实践二的原型及四种手法示例。, source: 教材取证图（textbook_images）}
+  - {id: pdf-035_book-030, kind: image, file: source/pages/pdf-035_book-030.png, purpose: 教材第 30 页：编创实践三与《三十里铺》前两句的谱。, source: 教材取证图（textbook_images）}
+
+capability_requests:
+  # 编译就绪声明（T-17 write_boundary 非空；id 对齐 LessonCourseCapabilityBridge 登记）：
+  # 本课的确定性写面=答题轨写作（音符增删改/建 clip/导入 MIDI）与步级拍号设置（s18 2/4）。
+  - {id: compose-ui, request: 在答题轨上写作旋律（加/删/改音符、建 MIDI clip、导入参照 MIDI）, required: true}
+  - {id: tempo-and-meter, request: 实践三进题设 2/4 拍号（set_time_signature）, required: true}
+
+instruments:
+  # 现状转写（口径 7）：中性键盘=Surge XT + soft-keys 10 参（键=内核参数 id，注释=参数名；
+  # 出处 agent/internal/chat/lesson_audition_return.go auditionReturnSurgeIdentifier/auditionReturnSoftKeysParams）。
+  - id: keys-neutral
+    plugin: "VST3-Surge XT-1e1bcfb-190e4fbd"
+    display_name: 中性键盘（Surge XT soft-keys）
+    params:
+      "371918428": 0    # A Osc 2 Volume
+      "371918429": 0    # A Osc 3 Volume
+      "1788975242": 0   # A Ring Modulation 1x2 Volume
+      "1788975274": 0   # A Ring Modulation 2x3 Volume
+      "954746817": 0    # A Noise Volume
+      "1945359057": 0.38 # A Filter 1 Cutoff
+      "8095466": 0.12   # A Filter 1 Resonance
+      "874858726": 0.55 # A Amp EG Sustain
+      "1669861066": 0.35 # A Amp EG Release
+      "1298982072": 0.75 # A Volume
+  # 版本 B 音色（s19）：同一 Surge XT，工厂 preset「EP 1」。preset 文件在机器安装路径
+  # （C:/ProgramData/Surge XT/patches_factory/Keys/EP 1.fxp，agent/internal/chat/server.go
+  # lessonDefaultVersionBPreset），设计源 MAT-PATH 不收绝对路径，待随包化后再声明 preset_file。
+  - id: keys-ep1
+    plugin: "VST3-Surge XT-1e1bcfb-190e4fbd"
+    display_name: EP 1（Surge XT 工厂 Keys）
+
+workspace:
+  timing:
+    time_signature: 4/4   # 工程基线拍号；s18 的 2/4 由节点 timing + set_timing 承载
+    tempo_bpm: 80          # R5 编译就绪声明：课程不显式定速（运行时读工程速度）；80=材料演示速度主流值，609-D 按运行时口径对账
+  tracks:
+    - {id: t-answer-1, name: 答题一, role: user_work, initial_material: null, editable_by_user: true}
+    - {id: t-answer-2, name: 答题二, role: user_work, initial_material: null, editable_by_user: true}
+    - {id: t-answer-3, name: 答题三, role: user_work, initial_material: null, editable_by_user: true}
+  regions:
+    - {id: r-s13-answer1, track: t-answer-1, locator: {clip_alias: answer1-free-curve, bars: 2}, purpose: 实践一·自由曲线判定窗口（4/4 第 1–2 小节，共 8 拍）}
+    - {id: r-s14-answer1, track: t-answer-1, locator: {clip_alias: answer1-flat-line, bars: 2}, purpose: 实践一·平直线判定窗口（4/4 第 3–4 小节，共 8 拍）}
+    - {id: r-s15-answer1, track: t-answer-1, locator: {clip_alias: answer1-gentle-motion, bars: 2}, purpose: 实践一·平缓进行判定窗口（4/4 第 5–6 小节，共 8 拍）}
+    - {id: r-s16-answer1, track: t-answer-1, locator: {clip_alias: answer1-undulating, bars: 2}, purpose: 实践一·跌宕起伏判定窗口（4/4 第 7–8 小节，共 8 拍）}
+    - {id: r-s17-answer2, track: t-answer-2, locator: {scope: prototype_and_variant}, purpose: 实践二判定窗口（原型与发展后的版本；开区间=整轨，小节数随手法而定）}
+    - {id: r-s18-answer3, track: t-answer-3, locator: {clip_alias: answer3-sanshilipu, bars: 8}, purpose: 实践三判定窗口（2/4 第 1–8 小节，共 16 拍）}
+
+checks:
+  - {id: chk-s13-fill-8-beats, purpose: task_progress, method: deterministic, target: r-s13-answer1, criterion: 填满 8 拍, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s13-eighth-grid, purpose: task_progress, method: deterministic, target: r-s13-answer1, criterion: 每个音的起点落在八分音符的格子上, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s13-min-4-notes, purpose: task_progress, method: deterministic, target: r-s13-answer1, criterion: 至少 4 个音, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s13-up-and-down, purpose: task_progress, method: deterministic, target: r-s13-answer1, criterion: 既有上行也有下行, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s14-fill-8-beats, purpose: task_progress, method: deterministic, target: r-s14-answer1, criterion: 填满 8 拍, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s14-eighth-grid, purpose: task_progress, method: deterministic, target: r-s14-answer1, criterion: 每个音的起点落在八分音符的格子上, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s14-min-4-notes, purpose: task_progress, method: deterministic, target: r-s14-answer1, criterion: 至少 4 个音, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s14-majority-same-pitch, purpose: task_progress, method: deterministic, target: r-s14-answer1, criterion: 相邻两音里一半以上同高, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s15-fill-8-beats, purpose: task_progress, method: deterministic, target: r-s15-answer1, criterion: 填满 8 拍, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s15-eighth-grid, purpose: task_progress, method: deterministic, target: r-s15-answer1, criterion: 每个音的起点落在八分音符的格子上, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s15-min-4-notes, purpose: task_progress, method: deterministic, target: r-s15-answer1, criterion: 至少 4 个音, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s15-range-within-fifth, purpose: task_progress, method: deterministic, target: r-s15-answer1, criterion: 最高音与最低音不超过五度, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s15-no-leap-over-fourth, purpose: task_progress, method: deterministic, target: r-s15-answer1, criterion: 没有四度及以上的跳进, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s16-fill-8-beats, purpose: task_progress, method: deterministic, target: r-s16-answer1, criterion: 填满 8 拍, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s16-eighth-grid, purpose: task_progress, method: deterministic, target: r-s16-answer1, criterion: 每个音的起点落在八分音符的格子上, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s16-min-4-notes, purpose: task_progress, method: deterministic, target: r-s16-answer1, criterion: 至少 4 个音, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s16-two-large-leaps, purpose: task_progress, method: deterministic, target: r-s16-answer1, criterion: 至少两处四度及以上的大跳, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s16-leap-reversal, purpose: task_progress, method: deterministic, target: r-s16-answer1, criterion: 大跳之后至少有一次折回, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s17-whole-bars, purpose: task_progress, method: deterministic, target: r-s17-answer2, criterion: 原型与发展后的版本都填满整数个小节, evidence: 答题轨音符快照（开区间=整轨；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s17-ornament-condition, purpose: task_progress, method: deterministic, target: r-s17-answer2, criterion: 加花：原型的音高按顺序都还在，并且添了音, evidence: 答题轨音符快照+原型参照表（exercise2-prototype）, on_unavailable: request_review}
+  - {id: chk-s17-rhythm-change-condition, purpose: task_progress, method: deterministic, target: r-s17-answer2, criterion: 改变节奏：原型的音高按顺序都还在，并且时值序列与原型不同, evidence: 答题轨音符快照+原型参照表（exercise2-prototype）, on_unavailable: request_review}
+  - {id: chk-s17-shift-condition, purpose: task_progress, method: deterministic, target: r-s17-answer2, criterion: 旋律移位并作节奏变化：开头保留原型，后面出现整体移位，并且时值有变化, evidence: 答题轨音符快照+原型参照表（exercise2-prototype）, on_unavailable: request_review}
+  - {id: chk-s18-fill-16-beats, purpose: task_progress, method: deterministic, target: r-s18-answer3, criterion: 填满八小节（16 拍）, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  - {id: chk-s18-sixteenth-grid, purpose: task_progress, method: deterministic, target: r-s18-answer3, criterion: 每个音的起点落在十六分音符的格子上, evidence: 答题轨音符快照（判定窗口内；引擎快照）, on_unavailable: request_review}
+  # ---- 教学/试听/收局步完成检查（609-C 收尾：method=user_judgment；登记表 Unit2LessonJudgementRegistry）----
+  - {id: c-s0-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 学员听完开场讲解并确认推进到同音反复（开场无题；此叶仅证明推进）, evidence: 用户确认/继续的真实回应；不由模型代写, on_unavailable: request_review}
+  - {id: c-s1-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 学员完成本步听例与主用题作答并确认推进（quiz 复算判定属运行时；此叶仅证明推进）, evidence: 用户作答与确认推进的真实回应；不由模型代写, on_unavailable: request_review}
+  - {id: c-s2-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 学员完成本步听例与主用题作答并确认推进（quiz 复算判定属运行时；此叶仅证明推进）, evidence: 用户作答与确认推进的真实回应；不由模型代写, on_unavailable: request_review}
+  - {id: c-s3-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 学员完成本步听例与主用题作答并确认推进（quiz 复算判定属运行时；此叶仅证明推进）, evidence: 用户作答与确认推进的真实回应；不由模型代写, on_unavailable: request_review}
+  - {id: c-s4-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 学员完成本步听例与主用题作答并确认推进（quiz 复算判定属运行时；此叶仅证明推进）, evidence: 用户作答与确认推进的真实回应；不由模型代写, on_unavailable: request_review}
+  - {id: c-s5-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 学员完成本步听例与主用题作答并确认推进（quiz 复算判定属运行时；此叶仅证明推进）, evidence: 用户作答与确认推进的真实回应；不由模型代写, on_unavailable: request_review}
+  - {id: c-s6-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 学员完成本步听例与主用题作答并确认推进（quiz 复算判定属运行时；此叶仅证明推进）, evidence: 用户作答与确认推进的真实回应；不由模型代写, on_unavailable: request_review}
+  - {id: c-s7-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 学员完成本步听例与主用题作答并确认推进（quiz 复算判定属运行时；此叶仅证明推进）, evidence: 用户作答与确认推进的真实回应；不由模型代写, on_unavailable: request_review}
+  - {id: c-s8-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 学员完成本步听例与主用题作答并确认推进（quiz 复算判定属运行时；此叶仅证明推进）, evidence: 用户作答与确认推进的真实回应；不由模型代写, on_unavailable: request_review}
+  - {id: c-s9-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 学员完成本步听例与主用题作答并确认推进（quiz 复算判定属运行时；此叶仅证明推进）, evidence: 用户作答与确认推进的真实回应；不由模型代写, on_unavailable: request_review}
+  - {id: c-s10-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 学员完成本步听例与主用题作答并确认推进（quiz 复算判定属运行时；此叶仅证明推进）, evidence: 用户作答与确认推进的真实回应；不由模型代写, on_unavailable: request_review}
+  - {id: c-s11-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 学员完成本步听例与主用题作答并确认推进（quiz 复算判定属运行时；此叶仅证明推进）, evidence: 用户作答与确认推进的真实回应；不由模型代写, on_unavailable: request_review}
+  - {id: c-s12-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 学员听完两首赏析并确认进入实践一（本板块只讲不设题）, evidence: 用户确认推进的真实回应, on_unavailable: request_review}
+  - {id: c-s19-choice, purpose: learning_evidence, method: user_judgment, target: submission_snapshot, criterion: 学员听过 YuE2 生成的一版成曲（或生成失败如实披露，不伪造第二版）, evidence: 实际试听/生成失败回执与学员确认, on_unavailable: request_review}
+  - {id: c-s20-ack, purpose: task_progress, method: user_judgment, target: submission_snapshot, criterion: 作品已命名并保存，学员确认收局（保存门）, evidence: 保存动作与用户确认, on_unavailable: request_review}
+
+objectives:
+  - {id: s1, kind: learning, description: 知识点 1：同音反复}
+  - {id: s2, kind: learning, description: 知识点 2：级进}
+  - {id: s3, kind: learning, description: 知识点 3：跳进}
+  - {id: s4, kind: learning, description: 知识点 4：均分}
+  - {id: s5, kind: learning, description: 知识点 5：前长后短}
+  - {id: s6, kind: learning, description: 知识点 6：前短后长}
+  - {id: s7, kind: learning, description: 知识点 7：切分（带拍点）}
+  - {id: s8, kind: learning, description: 知识点 8：自由曲线}
+  - {id: s9, kind: learning, description: 知识点 9：平直线}
+  - {id: s10, kind: learning, description: 知识点 10：平缓进行}
+  - {id: s11, kind: learning, description: 知识点 11：跌宕起伏}
+
+runtime_operations:
+  - {id: op-timing-s13, kind: set_timing, node: s13_form_free_curve, commands: [set_time_signature]}
+  - {id: op-timing-s14, kind: set_timing, node: s14_form_flat_line, commands: [set_time_signature]}
+  - {id: op-timing-s15, kind: set_timing, node: s15_form_gentle_motion, commands: [set_time_signature]}
+  - {id: op-timing-s16, kind: set_timing, node: s16_form_undulating, commands: [set_time_signature]}
+  - {id: op-timing-s17, kind: set_timing, node: s17_technique, commands: [set_time_signature]}
+  - {id: op-timing-s18, kind: set_timing, node: s18_reference, commands: [set_time_signature]}
+
+flow:
+  progression: ordered
+  nodes:
+    - id: s0_opening
+      title: 开场讲解
+      task: 开场讲解
+      lead: human
+      kind: opening
+      click_enabled: false
+      complete_when: [c-s0-ack]
+      uses_materials: [pdf-021_book-016]
+      figures:
+        - {material: pdf-021_book-016, caption: "教材第 16 页：旋律的定义，以及声乐旋律与器乐旋律的差别。"}
+      guidance:
+        introduction: 这节课我们看旋律怎么写。先看相邻两个音在音高上怎么走，再看节奏怎么排，然后看整条旋律的轮廓，最后你自己写八小节。每一步都是先看教材的例子，听一遍，再答一道题。准备好了，我们从同音反复开始。
+        teaching_points:
+          - 旋律由音高和节奏一起构成。
+          - 先看音高进行，再看节奏，再看轮廓。
+          - 最后写自己的八小节。
+        hint_ladder:
+          - 易错：把旋律只当成音高，忽略节奏。
+          - 易错：一上来就想写整首曲子，不先看相邻两个音怎么走。
+        on_stuck: 准备好就从同音反复开始。
+
+    - id: s1
+      title: 知识点 1：同音反复
+      objective_refs: [s1]
+      task: 知识点 1：同音反复
+      lead: human
+      kind: knowledge
+      click_enabled: true
+      complete_when: [c-s1-ack]
+      uses_materials: [pdf-022_book-017]
+      figures:
+        - {material: pdf-022_book-017, caption: "教材第 17 页：《我向党来唱支歌》与《烈士墓前》的同音反复标注。"}
+      show:
+        - {material: pitch-repeat-v2, bars: [1, 4]}
+        - {material: pitch-repeat-lieshimuqian, bars: [1, 1]}
+      auditions:
+        - {source_kind: material_midi, material: pitch-repeat-v2, bars: [1, 4], listen_for: "音高是否停在同一高度，变化是不是都在节奏上"}
+        - {source_kind: material_midi, material: pitch-repeat-lieshimuqian, bars: [1, 1], listen_for: "备用例开头三个音的音高关系"}
+      asks:
+        - {id: main, ref: "unit2-questions#s1-main-uniform-listen"}
+      guidance:
+        introduction: 先听《我向党来唱支歌》开头，只听第 1 小节。四个八分音符的音高有变化吗？它们停在同一个高度上，这就叫同音反复。第 2 小节往后音高会动，所以同音反复说的是开头这一段，不是整首。
+        teaching_points:
+          - 相同的音高连续出现，叫同音反复。
+          - 同音反复可以配不同节奏，效果跟着节奏走。
+          - 它说的是开头这一段，不是把整段原样重复。
+        hint_ladder:
+          - 易错：把节奏的变化误听成音高的变化。
+          - 易错：把同音反复当成整段重复。
+        on_stuck: 要不要再听一遍第 1 小节，确认音高没动？
+
+    - id: s2
+      title: 知识点 2：级进
+      objective_refs: [s2]
+      task: 知识点 2：级进
+      lead: human
+      kind: knowledge
+      click_enabled: true
+      complete_when: [c-s2-ack]
+      uses_materials: [pdf-023_book-018, pdf-024_book-019]
+      figures:
+        - {material: pdf-023_book-018, caption: "教材第 18 页：《哆来咪》的上行级进，以及五声音阶的例外说明。"}
+        - {material: pdf-024_book-019, caption: "教材第 19 页：《小白菜》的下行级进。"}
+      show:
+        - {material: pitch-step-up-v2, bars: [1, 4]}
+        - {material: pitch-step-down-v2, bars: [1, 4]}
+      auditions:
+        - {source_kind: material_midi, material: pitch-step-up-v2, bars: [1, 4], listen_for: "每个音是不是只比前一个高一点点"}
+        - {source_kind: material_midi, material: pitch-step-down-v2, bars: [1, 4], listen_for: "下行级进的方向与平和的语感"}
+      asks:
+        - {id: main, ref: "unit2-questions#s2-main-step-up-listen"}
+      guidance:
+        introduction: 听《哆来咪》开头这几个小节。注意相邻两个音的距离：如果它们一个挨一个往上走，这叫上行级进；反过来一个个往下，是下行级进。五声音阶里 6 到 1、3 到 5 中间隔着一个音，教材也把这种算作级进。
+        teaching_points:
+          - 相邻两音按音阶顺序挨着走，叫级进。
+          - 上行、下行都可以是级进。
+          - 五声音阶里的 6–1、3–5，教材也算级进。
+        hint_ladder:
+          - 易错：把五声音阶里的三度当成跳进。
+          - 易错：把上行的推动倾向当成必须绑定的情绪答案。
+        on_stuck: 要不要听一句，判断它是一步步走还是一跨很远？
+
+    - id: s3
+      title: 知识点 3：跳进
+      objective_refs: [s3]
+      task: 知识点 3：跳进
+      lead: human
+      kind: knowledge
+      click_enabled: true
+      complete_when: [c-s3-ack]
+      uses_materials: [pdf-024_book-019, pdf-025_book-020]
+      figures:
+        - {material: pdf-024_book-019, caption: "教材第 19 页：《共产儿童团歌》里的小跳。"}
+        - {material: pdf-025_book-020, caption: "教材第 20 页：《东方之珠》里的大跳及大跳前的准备。"}
+      show:
+        - {material: pitch-large-leap-v2, bars: [1, 4]}
+      auditions:
+        - {source_kind: material_midi, material: pitch-large-leap-v2, bars: [1, 4], listen_for: "相邻两音是跨大步还是走小步，大跳之前有没有准备"}
+      asks:
+        - {id: main, ref: "unit2-questions#s3-main-large-leap-listen"}
+      guidance:
+        introduction: 相邻两个音隔得比较远，叫跳进。三度是小跳，四度及以上是大跳。教材里大跳之前常先用反方向的小跳、级进或同音做准备，所以听起来不突然；小跳也常和同音反复、级进连在一起用。大跳有力量，但要用得少、用得准。
+        teaching_points:
+          - 相邻两音隔得较远，叫跳进；三度是小跳，四度及以上是大跳。
+          - 大跳之前常用反方向的小跳、级进或同音做准备。
+          - 小跳常和同音反复、级进结合使用。
+          - 大跳有力量，但要用得少、用得准。
+        hint_ladder:
+          - 听点：相邻两音是跨大步还是走小步。
+          - 易错：把小跳和大跳的术语记反。
+          - 易错：只听见大跳，没听大跳之前的准备。
+        on_stuck: 刚才这句里，你能数出几次跨大步？
+
+    - id: s4
+      title: 知识点 4：均分
+      objective_refs: [s4]
+      task: 知识点 4：均分
+      lead: human
+      kind: knowledge
+      click_enabled: true
+      complete_when: [c-s4-ack]
+      uses_materials: [pdf-026_book-021]
+      figures:
+        - {material: pdf-026_book-021, caption: "教材第 21 页：四种节奏例都是 X 谱，只表示节奏，没有音高。"}
+      show:
+        - {material: rhythm-even, bars: [3, 3]}
+      auditions:
+        - {source_kind: material_midi, material: rhythm-even, bars: [3, 3], listen_for: "每个音的步子是不是一样长"}
+        - {source_kind: material_midi, material: rhythm-long-short-v2, bars: [3, 3], listen_for: "和均分比，哪一条每个音的长短一样"}
+      asks:
+        - {id: main, ref: "unit2-questions#s4-main-uniform-pair"}
+      guidance:
+        introduction: 小节里每个音的时值都一样，叫均分节奏。同样四拍，可以是一个音、两个音、四个音，也可以是八个音，密度不同，步子仍然均匀。教材说均分在旋律中起平衡作用，可以无限使用；它听起来像均匀的步子，需要平稳推进时最合用。
+        teaching_points:
+          - 小节里每个音的时值都一样，叫均分节奏。
+          - 同样四拍，可以是一个、两个、四个或八个音，密度不同，步子仍然均匀。
+          - 教材说均分在旋律中起平衡作用，可以无限使用。
+          - 均分听起来像均匀的步子，适合平稳地推进。
+        hint_ladder:
+          - 听点：每个音的步子是不是一样长。
+          - 易错：把均分听成渐快或渐慢。
+          - 易错：把八个八分当成不均匀。
+        on_stuck: 跟着每个音点一下头，步子是不是一样大？
+
+    - id: s5
+      title: 知识点 5：前长后短
+      objective_refs: [s5]
+      task: 知识点 5：前长后短
+      lead: human
+      kind: knowledge
+      click_enabled: true
+      complete_when: [c-s5-ack]
+      uses_materials: [pdf-026_book-021]
+      figures:
+        - {material: pdf-026_book-021, caption: "教材第 21 页：前长后短节奏例（X 谱，无音高）。"}
+      show:
+        - {material: rhythm-long-short-v2, bars: [1, 1]}
+      auditions:
+        - {source_kind: material_midi, material: rhythm-long-short-v2, bars: [1, 1], listen_for: "先是一个长音，再是两个短音"}
+        - {source_kind: material_midi, material: rhythm-long-short-v2, bars: [3, 3], listen_for: "附点四分与八分、两个十六分的组合"}
+      asks:
+        - {id: main, ref: "unit2-questions#s5-main-long-short-listen"}
+      guidance:
+        introduction: 长音在前、短音在后，叫前长后短。附点是它最常见的样子，比如附点四分后面接一个八分，先拖住再收住。教材说前长后短在旋律里使用的频率最高，也常出现在句尾。写作经验上它最不挑场合，但整句还是要有别的节奏来对比。
+        teaching_points:
+          - 长音在前、短音在后，叫前长后短。
+          - 附点是它最常见的样子，比如附点四分后面接一个八分。
+          - 教材说前长后短在旋律中使用的频率最高。
+          - 它常出现在句尾，先拖住，再收住。
+        hint_ladder:
+          - 听点：长的音在前面还是后面。
+          - 易错：长短听反。
+          - 易错：只数音数，不看每个音的时值。
+        on_stuck: 先拖一个长音、再蹦出两个短音，听出来了吗？
+
+    - id: s6
+      title: 知识点 6：前短后长
+      objective_refs: [s6]
+      task: 知识点 6：前短后长
+      lead: human
+      kind: knowledge
+      click_enabled: true
+      complete_when: [c-s6-ack]
+      uses_materials: [pdf-026_book-021]
+      figures:
+        - {material: pdf-026_book-021, caption: "教材第 21 页：前短后长节奏例（X 谱，无音高）。"}
+      show:
+        - {material: rhythm-short-long-v2, bars: [1, 1]}
+      auditions:
+        - {source_kind: material_midi, material: rhythm-short-long-v2, bars: [1, 1], listen_for: "开头两个短音，后面一个长音站住"}
+      asks:
+        - {id: main, ref: "unit2-questions#s6-main-short-long-listen"}
+      guidance:
+        introduction: 短音在前、长音在后，叫前短后长。开头两个音很快过去，后面那个音站住，语感更果断。教材说它起打破平衡的作用，要有限使用，这是写作经验，不是规定。它跟前长后短成对出现的时候，句子会更有呼吸。
+        teaching_points:
+          - 短音在前、长音在后，叫前短后长。
+          - 教材说它在旋律中起打破平衡的作用，要有限使用。
+          - 前短后长像先蓄力再落下，语感更果断。
+          - 与前长后短成对出现时，句子更有呼吸。
+        hint_ladder:
+          - 听点：前短后长的落点在哪里。
+          - 易错：把重音的位置听错。
+          - 易错：把有限使用当成禁用。
+        on_stuck: 开头是两个很快过去的短音，还是一个拖住的音？
+
+    - id: s7
+      title: 知识点 7：切分（带拍点）
+      objective_refs: [s7]
+      task: 知识点 7：切分（带拍点）
+      lead: human
+      kind: knowledge
+      click_enabled: true
+      complete_when: [c-s7-ack]
+      uses_materials: [pdf-026_book-021]
+      figures:
+        - {material: pdf-026_book-021, caption: "教材第 21 页：切分节奏例（X 谱，无音高）。"}
+      show:
+        - {material: rhythm-syncopation-v2, bars: [1, 1]}
+      auditions:
+        - {source_kind: material_midi, material: rhythm-syncopation-v2, bars: [1, 1], listen_for: "重音和拍点对不对齐，拖长的音越过了哪个拍点"}
+      asks:
+        - {id: main, ref: "unit2-questions#s7-main-syncopation-click-beat"}
+      guidance:
+        introduction: 把拖长的音放在弱拍上，让它越过后面的强拍，强弱规律就变了，这叫切分。教材说切分在旋律中起对比和推动的作用，要有限使用。跟着拍点听，重音落在拍点之间。还要注意，附点是长短关系，切分是重音错位，两件事不能混。
+        teaching_points:
+          - 把拖长的音放在弱拍上、让它越过后面的强拍，叫切分。
+          - 切分改变了强弱规律，教材说它起对比和推动的作用，要有限使用。
+          - 跟着拍点听，重音落在拍点之间就是切分。
+          - 附点是长短关系，切分是重音错位，两者不能混。
+        hint_ladder:
+          - 听点：重音与拍点是否对齐。
+          - 易错：把附点当成切分。
+          - 易错：只跟着拍点数，不听重音落在哪里。
+        on_stuck: 跟着拍点数 1、2、3、4，哪个音拖过了下一个拍点？
+
+    - id: s8
+      title: 知识点 8：自由曲线
+      objective_refs: [s8]
+      task: 知识点 8：自由曲线
+      lead: human
+      kind: knowledge
+      click_enabled: true
+      complete_when: [c-s8-ack]
+      uses_materials: [pdf-027_book-022]
+      figures:
+        - {material: pdf-027_book-022, caption: "教材第 22 页：《二月里来》的自由曲线，句首核心音是 2。"}
+      show:
+        - {material: contour-free-v2, bars: [1, 4]}
+      auditions:
+        - {source_kind: material_midi, material: contour-free-v2, bars: [1, 4], listen_for: "旋律有没有明显的上下变化"}
+      asks:
+        - {id: main, ref: "unit2-questions#s8-main-free-curve-listen"}
+      guidance:
+        introduction: 方向可以往上也可以往下，不受固定形状限制，这样的轮廓叫自由曲线。教材说它是最常见的形态，以级进或三度小跳为主，富于歌唱性，音域通常控制在十度以内。句首常有一个核心音，其余的音围着它转，自由不是乱走。
+        teaching_points:
+          - 方向可上可下、不受固定形状限制的轮廓，叫自由曲线。
+          - 教材说它是最常见的形态，以级进或三度小跳为主，富于歌唱性。
+          - 音域通常控制在十度以内；句首常有一个核心音，其余的音围着它转。
+          - 自由不等于乱走，方向的变化要有安排。
+        hint_ladder:
+          - 听点：旋律有没有明显的上下变化。
+          - 易错：只往上走，不往下折回。
+          - 易错：以为自由就是随便写。
+        on_stuck: 用手指在空中跟着音高画线，画出来是一条直线吗？
+
+    - id: s9
+      title: 知识点 9：平直线
+      objective_refs: [s9]
+      task: 知识点 9：平直线
+      lead: human
+      kind: knowledge
+      click_enabled: true
+      complete_when: [c-s9-ack]
+      uses_materials: [pdf-027_book-022]
+      figures:
+        - {material: pdf-027_book-022, caption: "教材第 22 页：《乘胜追击》的平直线；第 23–24 页另有《怒吼吧，黄河》《嘉陵江上》的例子。"}
+      show:
+        - {material: contour-flat-v2, bars: [1, 8]}
+      auditions:
+        - {source_kind: material_midi, material: contour-flat-v2, bars: [1, 8], listen_for: "音高是在动，还是一直停在一个高度"}
+      asks:
+        - {id: main, ref: "unit2-questions#s9-main-flat-line-listen"}
+      guidance:
+        introduction: 音高几乎不动，一遍遍停在同一个音上，这样的轮廓叫平直线。教材说它多用于低吟、咏诵、宣叙；在东方风格的音乐里也常表达迟疑、迷茫，或者伴随力度加强，表达坚定有力的誓言。为了加强语气，平直线也可以只在局部使用。
+        teaching_points:
+          - 音高几乎不动、以同音反复为主的轮廓，叫平直线。
+          - 教材说它多用于低吟、咏诵、宣叙。
+          - 在东方风格的音乐里，它也常表达迟疑、迷茫，或伴随力度加强表达坚定的誓言。
+          - 为了加强语气，平直线可以只在局部使用。
+        hint_ladder:
+          - 听点：相邻两音里同音是不是占多数。
+          - 易错：把级进当成平直。
+          - 易错：把平直线贴死成一种情绪。
+        on_stuck: 音高是在走，还是一直停在一个高度？
+
+    - id: s10
+      title: 知识点 10：平缓进行
+      objective_refs: [s10]
+      task: 知识点 10：平缓进行
+      lead: human
+      kind: knowledge
+      click_enabled: true
+      complete_when: [c-s10-ack]
+      uses_materials: [pdf-030_book-025]
+      figures:
+        - {material: pdf-030_book-025, caption: "教材第 25 页：《早晨的问候》的平缓进行（同段还举了《五彩缤纷》）。"}
+      show:
+        - {material: contour-smooth, bars: [1, 4]}
+      auditions:
+        - {source_kind: material_midi, material: contour-smooth-v2, bars: [1, 4], listen_for: "最高和最低的音离得远不远"}
+      asks:
+        - {id: main, ref: "unit2-questions#s10-main-smooth-range-listen"}
+      guidance:
+        introduction: 起伏很小、音都在五度以内、相邻的音挨得很近，这样的轮廓叫平缓进行。教材说速度较慢的时候，它可以表达内心的独白或舒缓的情绪。平缓不等于不动，级进里也有方向。观察的证据是音域和音程，表达上的判断还要听整句。
+        teaching_points:
+          - 音域通常在五度以内、以级进或三度小跳为主的轮廓，叫平缓进行。
+          - 教材说速度较慢时，它可用于表达内心的独白或舒缓的情绪。
+          - 平缓不等于不动，级进里也有方向。
+          - 观察证据是音域与音程，表达判断还要听整句。
+        hint_ladder:
+          - 听点：整句的音域跨度与有没有大跳。
+          - 易错：把五度以内的跳进听成大跳。
+          - 易错：以为平缓就是音高完全不动。
+        on_stuck: 最高的音和最低的音，隔得远吗？
+
+    - id: s11
+      title: 知识点 11：跌宕起伏
+      objective_refs: [s11]
+      task: 知识点 11：跌宕起伏
+      lead: human
+      kind: knowledge
+      click_enabled: true
+      complete_when: [c-s11-ack]
+      uses_materials: [pdf-031_book-026]
+      figures:
+        - {material: pdf-031_book-026, caption: "教材第 26 页：《海港之夜》里上下往复的大跳。"}
+      show:
+        - {material: contour-wave, bars: [1, 4]}
+      auditions:
+        - {source_kind: material_midi, material: contour-wave-v2, bars: [1, 4], listen_for: "大跳之后旋律有没有往回走"}
+      asks:
+        - {id: main, ref: "unit2-questions#s11-main-wave-leap-reversal"}
+      guidance:
+        introduction: 大跳一个接一个，跳上去又折回来、往下跳，上下往复，像波浪，这样的轮廓叫跌宕起伏。教材说它常用于戏剧性的情绪波动，也可以表达细致微妙的情绪。《海港之夜》用了九度、八度、七度、六度的上下大跳。大跳不是越多越好。
+        teaching_points:
+          - 大跳一个接一个、跳上去又折回来的轮廓，叫跌宕起伏。
+          - 教材说它常用于表达戏剧性的情绪波动，也可表达细致微妙的情绪。
+          - 《海港之夜》用了九度、八度、七度、六度的上下往复大跳。
+          - 不把大跳越多越好当成写作标准。
+        hint_ladder:
+          - 听点：大跳之后旋律有没有往回走。
+          - 易错：只有大跳，没有折回。
+          - 易错：顺着同一个方向一路冲。
+        on_stuck: 大步跨出去以后，是折回来，还是一路往上冲？
+
+    - id: s12_listen
+      title: 板块四赏析（《怀念战友》《小草》，只讲不设题）
+      task: 板块四赏析（《怀念战友》《小草》，只讲不设题）
+      lead: human
+      kind: listen_only
+      click_enabled: false
+      complete_when: [c-s12-ack]
+      uses_materials: [pdf-032_book-027, pdf-033_book-028]
+      figures:
+        - {material: pdf-032_book-027, caption: "教材第 27 页：创作示例《怀念战友》及分析。"}
+        - {material: pdf-033_book-028, caption: "教材第 28 页：创作示例《小草》及分析、两例的总结。"}
+      show:
+        - {material: analysis-huainian, bars: [1, 4]}
+        - {material: analysis-xiaocao-v2, bars: [1, 8]}
+      auditions:
+        - {source_kind: material_midi, material: analysis-huainian-v2, bars: [1, 4], listen_for: "同音反复、二度级进和大跳合在一句里的效果，还有 2/4 与 3/4 的切换"}
+        - {source_kind: material_midi, material: analysis-xiaocao-v2, bars: [1, 8], listen_for: "重复的节奏怎样让主题句的印象不断加深"}
+      guidance:
+        introduction: 这一步是赏析，不设题：听一听前面学的手法，放进真正的作品里是什么样子。《怀念战友》把同音反复、二度级进和大跳合在一句里，切分和附点模仿维吾尔族音乐的手鼓节奏，带出新疆风格；《小草》动机朴实、结构规整，均分和切分都用，重复让主题句的印象不断加深。同样的手法配上不同的歌词，艺术效果完全不同。听的时候放松听，留意手法的味道就好，不用找答案。
+        teaching_points:
+          - 这一步是赏析：不设题，听一听前面学的手法，放进真正的作品里是什么样子。
+          - 《怀念战友》把同音反复、二度级进和大跳合在一句里，切分和附点模仿维吾尔族音乐的手鼓节奏，带出新疆风格。
+          - 《小草》动机朴实、结构规整，均分和切分都有运用，重复让主题句的印象不断加深。
+          - 同样的手法配上不同的歌词，艺术效果完全不同。
+          - 听的时候放松听，留意手法的味道就好，不用找答案。
+        hint_ladder:
+          - 听点：同一组手法在两首真实作品里分别是什么样子。
+          - 易错：把两首听成同一种情绪。
+          - 易错：只听见大跳，忽略同音反复与级进。
+        on_stuck: 同样的手法配上不同的歌词，就是两首不一样的歌——感受到了吗？接下来我们进实践一，用今天听到的手法写自己的两小节。
+
+    - id: s13_form_free_curve
+      title: 实践一·自由曲线（第 1–2 小节）
+      task: 在第 1–2 小节里写一条「自由曲线」的旋律：先把所有音放在同一个音高上写节奏，再拖动改音高，让旋律有升有降。
+      lead: human
+      kind: practice1_form
+      click_enabled: true
+      timing: {time_signature: 4/4}
+      uses_materials: [pdf-034_book-029]
+      figures:
+        - {material: pdf-034_book-029, caption: "教材第 29 页：编创实践一，四行依次是四种旋律线，各留两小节空位。"}
+      auditions:
+        - {source_kind: material_midi, material: contour-free-v2, bars: [1, 4], listen_for: "教材例的起伏是怎样安排的"}
+      answer:
+        grid: eighth
+        form: free_curve
+      complete_when: [chk-s13-fill-8-beats, chk-s13-eighth-grid, chk-s13-min-4-notes, chk-s13-up-and-down]
+      guidance:
+        introduction: 这一步写自由曲线，占第 1、2 小节，4/4 拍。先写节奏：所有音先放在同一个音高上，合计填满八拍，起点落在八分网格上，至少四个音。再改音高：让这两小节既有上行也有下行，以级进或三度小跳为主，音域不要太开。
+        teaching_points:
+          - 这一步写自由曲线，占第 1、2 小节，4/4 拍。
+          - 先写节奏：所有音先放在同一个音高上，合计填满八拍，起点落在八分网格上，至少四个音。
+          - 再写音高：这两小节要既有上行也有下行。
+          - 以级进或三度小跳为主，音域不要拉得太开。
+          - 参照：教材第 29 页编创实践一第一行；本步试听
+          - 范围：4/4 拍，第 1–2 小节（共 8 拍）
+        hint_ladder:
+          - 听点：这两小节里有没有上行，也有下行。
+          - 易错：只往上走，不折回。
+          - 易错：节奏没填满八拍，或起点没落在八分网格上。
+        on_stuck: 节奏写满了吗？要不要先交节奏，再改音高？
+
+    - id: s14_form_flat_line
+      title: 实践一·平直线（第 3–4 小节）
+      task: 在第 3–4 小节里写一条「平直线」的旋律：先把所有音放在同一个音高上写节奏，再拖动改音高，让同音反复占多数。
+      lead: human
+      kind: practice1_form
+      click_enabled: true
+      timing: {time_signature: 4/4}
+      uses_materials: [pdf-034_book-029]
+      figures:
+        - {material: pdf-034_book-029, caption: "教材第 29 页：编创实践一里平直线那一行。"}
+      auditions:
+        - {source_kind: material_midi, material: contour-flat-v2, bars: [1, 8], listen_for: "同音反复占多数时是什么听感"}
+      answer:
+        grid: eighth
+        form: flat_line
+      complete_when: [chk-s14-fill-8-beats, chk-s14-eighth-grid, chk-s14-min-4-notes, chk-s14-majority-same-pitch]
+      guidance:
+        introduction: 这一步写平直线，占第 3、4 小节，4/4 拍。和上一步一样，先写节奏，再动音高。音高上让同音反复占多数，相邻两音里一半以上同高，听起来才像停在一条线上。剩下不同的那几个音，要像有意安排的语气变化。
+        teaching_points:
+          - 这一步写平直线，占第 3、4 小节，4/4 拍。
+          - 先写节奏，再动音高。
+          - 让同音反复占多数：相邻两音里一半以上同高。
+          - 剩下不同的音要像有意安排的语气变化。
+          - 参照：教材第 29 页编创实践一第二行；本步试听
+          - 范围：4/4 拍，第 3–4 小节（共 8 拍）
+        hint_ladder:
+          - 听点：同音反复有没有占一半以上。
+          - 易错：同音不够多，听起来像级进。
+          - 易错：把句子写成一串各不相同的音。
+        on_stuck: 这一段里，同音反复够不够多？
+
+    - id: s15_form_gentle_motion
+      title: 实践一·平缓进行（第 5–6 小节）
+      task: 在第 5–6 小节里写一条「平缓进行」的旋律：先把所有音放在同一个音高上写节奏，再拖动改音高，把最高音与最低音控制在五度以内、不出现四度及以上的跳进。
+      lead: human
+      kind: practice1_form
+      click_enabled: true
+      timing: {time_signature: 4/4}
+      uses_materials: [pdf-034_book-029]
+      figures:
+        - {material: pdf-034_book-029, caption: "教材第 29 页：编创实践一里平缓进行那一行。"}
+      auditions:
+        - {source_kind: material_midi, material: contour-smooth-v2, bars: [1, 4], listen_for: "音域在五度以内时，句子是松弛的"}
+      answer:
+        grid: eighth
+        form: gentle_motion
+      complete_when: [chk-s15-fill-8-beats, chk-s15-eighth-grid, chk-s15-min-4-notes, chk-s15-range-within-fifth, chk-s15-no-leap-over-fourth]
+      guidance:
+        introduction: 这一步写平缓进行，占第 5、6 小节，4/4 拍。先写节奏，再写音高。最高音和最低音不要超过五度，也不要有四度以上的跳进，用级进和三度小跳把句子连起来，让它像平静地说话。
+        teaching_points:
+          - 这一步写平缓进行，占第 5、6 小节，4/4 拍。
+          - 先写节奏，再写音高。
+          - 最高音与最低音不超过五度，也不要出现四度以上的跳进。
+          - 用级进和三度小跳把句子连起来，像平静地说话。
+          - 参照：教材第 29 页编创实践一第三行；本步试听
+          - 范围：4/4 拍，第 5–6 小节（共 8 拍）
+        hint_ladder:
+          - 听点：整句的音域是不是在五度以内。
+          - 易错：音域超过五度。
+          - 易错：出现四度以上的跳进。
+        on_stuck: 最高和最低隔了几度？超过五度就要改。
+
+    - id: s16_form_undulating
+      title: 实践一·跌宕起伏（第 7–8 小节）
+      task: 在第 7–8 小节里写一条「跌宕起伏」的旋律：先把所有音放在同一个音高上写节奏，再拖动改音高，至少安排两处四度及以上的大跳，并让大跳之后有折回。
+      lead: human
+      kind: practice1_form
+      click_enabled: true
+      timing: {time_signature: 4/4}
+      uses_materials: [pdf-034_book-029]
+      figures:
+        - {material: pdf-034_book-029, caption: "教材第 29 页：编创实践一里跌宕起伏那一行。"}
+      auditions:
+        - {source_kind: material_midi, material: contour-wave-v2, bars: [1, 4], listen_for: "大跳之后折回来的地方在哪里"}
+      answer:
+        grid: eighth
+        form: undulating
+      complete_when: [chk-s16-fill-8-beats, chk-s16-eighth-grid, chk-s16-min-4-notes, chk-s16-two-large-leaps, chk-s16-leap-reversal]
+      guidance:
+        introduction: 这一步写跌宕起伏，占第 7、8 小节，4/4 拍。先写节奏，再写音高。至少安排两处四度以上的大跳，并且大跳之后至少有一次折回。起伏靠对比：跨出去，再回来，不要一路冲到底。
+        teaching_points:
+          - 这一步写跌宕起伏，占第 7、8 小节，4/4 拍。
+          - 先写节奏，再写音高。
+          - 至少安排两处四度以上的大跳。
+          - 大跳之后至少有一次折回，起伏靠对比。
+          - 参照：教材第 29 页编创实践一第四行；本步试听
+          - 范围：4/4 拍，第 7–8 小节（共 8 拍）
+        hint_ladder:
+          - 听点：大跳之后有没有折回。
+          - 易错：只有一处大跳。
+          - 易错：大跳之后顺着同一个方向继续走。
+        on_stuck: 两处大跳够了吗？跳完有没有折回来？
+
+    - id: s17_technique
+      title: 实践二·用一种手法发展一段旋律
+      task: 选一段旋律作原型（实践一里的任意两小节，或教材第 29 页的原型），再选一种手法，在答题轨上写出发展后的版本并提交。
+      lead: human
+      kind: practice2_technique
+      click_enabled: true
+      timing: {time_signature: 4/4}
+      uses_materials: [pdf-034_book-029, exercise2-prototype]
+      answer_seed: {material: exercise2-prototype, clip_alias: answer2-exercise2-prototype, bars: 2}
+      figures:
+        - {material: pdf-034_book-029, caption: "教材第 29 页：编创实践二的原型与四种手法示例。"}
+      complete_when: [chk-s17-whole-bars, chk-s17-ornament-condition, chk-s17-rhythm-change-condition, chk-s17-shift-condition]
+      guidance:
+        introduction: 教材第 29 页给了两小节原型和四种发展手法：加花、改变节奏、节奏放大并改变节拍、旋律移位并作节奏变化。可以选自己的片段作原型，也可以直接用教材原型，只选一种。原型和发展后的版本都要填满整数个小节。这一课先做前三种。
+        teaching_points:
+          - 教材第 29 页的原型是两小节 4/4，音高是 1 3 2 5 | 3 6 5 长音。
+          - 四种手法：加花、改变节奏、节奏放大并改变节拍、旋律移位并作节奏变化。
+          - 可以选自己的片段作原型，也可以直接用教材原型，只选一种手法。
+          - 原型和发展后的版本都要填满整数个小节；加花和改变节奏都会添音，界线在节奏有没有被重新组织。
+          - 这一课先做加花、改变节奏、旋律移位三种。
+          - 参照：教材第 29 页编创实践二的原型与四种手法示例
+          - 范围：4/4 拍，原型与发展后的版本都要填满整数个小节（教材原型为两小节）
+        hint_ladder:
+          - 听点：听得出来发展后的版本是从原型来的吗，保留了什么、变了什么。
+          - 易错：把原型的音高顺序丢了。
+          - 易错：换了手法，却说不清保留了什么、变了什么。
+          - 易错：原型或发展后的版本没填满整数个小节。
+        on_stuck: 你想保留原型的哪一部分，又想改哪一部分？
+
+    - id: s18_reference
+      title: 实践三·参照《三十里铺》节奏写八小节
+      task: 答题三已预置《三十里铺》前两句参照节奏（八小节，2/4）。先照这个节奏写满八小节，再给每个音写音高，自选旋律线，提交说明。
+      lead: human
+      kind: practice3_reference
+      click_enabled: true
+      timing: {time_signature: 2/4}
+      uses_materials: [pdf-035_book-030, sanshilipu-first-two-phrases-rhythm]
+      figures:
+        - {material: pdf-035_book-030, caption: "教材第 30 页：编创实践三与《三十里铺》前两句的谱。"}
+      auditions:
+        - {source_kind: material_midi, material: reference-sanshilipu-melody-v2}
+      answer:
+        grid: sixteenth
+      complete_when: [chk-s18-fill-16-beats, chk-s18-sixteenth-grid]
+      guidance:
+        introduction: 《三十里铺》是陕西民歌，1=C、2/4，速度标记是慢。先照参照节奏写满八小节，再给每个音写音高；旋律线自己选，提交时说明用哪一种。
+        teaching_points:
+          - 《三十里铺》是陕西民歌，1=C、2/4，速度标记是慢。
+          - 前两句共八小节，前四小节的节奏在后四小节重复。
+          - 先照参照节奏写满八小节，再给每个音写音高。
+          - 音高自己决定用哪一种或哪几种旋律线，提交时说明选的是哪种。
+          - 参照：参照节奏已预置（八小节 / 2/4）；教材第 30 页编创实践三与《三十里铺》前两句的谱。
+          - 范围：2/4 拍，第 1–8 小节（共 16 拍）
+        hint_ladder:
+          - 听点：八小节的节奏有没有照住前两句的样子。
+          - 易错：八小节没填满十六拍。
+          - 易错：起点没有落在十六分网格上。
+          - 易错：忘了写音高，或忘了说明用的是哪种旋律线。
+        on_stuck: 这八小节你想用哪一种旋律线？
+
+    - id: s19_versions
+      title: 听 YuE2 生成的一版
+      task: 听 YuE2 生成的一版：用你写的八小节生成一版成曲，完整听一遍；生成失败时如实披露。
+      lead: human
+      kind: final_versions
+      click_enabled: false
+      complete_when: [c-s19-choice]
+      guidance:
+        introduction: 用你写的八小节（答题三/最终作品）交给 YuE2 生成一版成曲。生成成功后完整听一遍，确认这一版里能听出你的八小节主题；生成失败时如实披露，不伪造第二版，也不拿旧版冒充。
+        teaching_points:
+          - 用你写的八小节生成一版成曲（YuE2）。
+          - 生成中显示进度，可取消；失败如实披露。
+          - 完整听完这一版，确认主题与自己的八小节一致。
+        hint_ladder:
+          - 听点：这一版里你的八小节主题听得出来吗？
+          - 易错：生成失败时用旧版/第二版冒充。
+          - 易错：没听完就下结论。
+        on_stuck: 生成完成了吗？这一版听完了吗？
+
+    - id: s20_closing
+      title: 收局：命名、保存、报表与摘要
+      task: 收局：命名、保存、报表与摘要
+      lead: human
+      kind: closing
+      click_enabled: false
+      complete_when: [c-s20-ack]
+      guidance:
+        introduction: 给作品起一个名字，然后保存。工程里每题的作答各在自己的答题轨上，是一份可以回看的作业本。课堂摘要由记录生成：每题的结果、提交次数、你对作品的说明。想改的话，保存之后随时可以回来重做。
+        teaching_points:
+          - 给作品起名，然后保存工程。
+          - 每题的作答各在自己的答题轨上，工程就是一份可以回看的作业本。
+          - 课堂摘要由记录生成：每题的结果、提交次数、你对作品的说明。
+          - 保存之后随时可以回来改。
+        hint_ladder:
+          - 听点：回看自己最满意的那两小节。
+          - 易错：没保存就关掉。
+          - 易错：名字起得太随意，之后找不到作品。
+        on_stuck: 名字想好了吗？要现在保存吗？
+
+persona:
+  style: 教学=agent 中介（teaching_loop 转写）：可讲解知识点、回答问题、引导听点、征询是否进入测验；不得替学生作答、不得改判分、不得跳过知识点；自由对话常开。
+
+completion:
+  user_confirm_closure: true
+
+budget:
+  max_turns: 200
+  max_llm_calls: 400
+  on_limit: preserve_and_pause

@@ -1,0 +1,139 @@
+/* W07-BEATPAD-1：Tap 与节拍控件样式。
+ * 令牌用 v5 前缀设计令牌（styles/tokens.css）；组件未挂载 App 前此样式
+ * 仅在 fixture/后续消费端挂载点生效。 */
+
+.beatpad {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background: var(--v5-ui-plate, #f6f6f6);
+  border: 1px solid var(--v5-ui-border, #d3d3d3);
+  border-radius: 4px;
+  color: var(--v5-ui-text, #141414);
+  min-width: 220px;
+}
+
+.beatpad-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.beatpad-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.beatpad-timesig {
+  font-size: 14px;
+  color: var(--v5-ui-muted, #555555);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 挂载面修正（SIM-WIDGET-MOUNT-1，471）：按钮文字色选择器统一升到
+ * `.beatpad .<btn>`（0,2,0）——`.v5-design button { color: inherit }`（0,1,1）
+ * 会压过单类选择器（0,1,0），致 `--primary` 的「深底白字」被继承的深色文字
+ * 反转成不可读（render-smoke 对比度面实锤，ratio=1）。未挂载时无此冲突，
+ * 挂载面（App 根同为 .v5-design 域）必须赢下通用按钮规则。 */
+.beatpad .beatpad-tap {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 14px 0;
+  background: var(--v5-control-shell, #d0dfef);
+  border: 1px solid var(--v5-control-shell-edge, #3e5b7c);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--v5-ui-text, #141414);
+}
+
+.beatpad-tap:active {
+  background: var(--v5-control-choice-selected, #f6e7aa);
+}
+
+.beatpad-bpm {
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.beatpad-bpm-unit {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--v5-ui-muted, #555555);
+}
+
+.beatpad-tapmeta {
+  font-size: 13px;
+  color: var(--v5-ui-muted, #555555);
+  min-height: 16px;
+}
+
+.beatpad-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.beatpad .beatpad-btn {
+  font-size: 13px;
+  padding: 6px 10px;
+  background: var(--v5-control-choice, #ffffff);
+  border: 1px solid var(--v5-control-choice-edge, #8796a8);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--v5-ui-text, #141414);
+}
+
+.beatpad .beatpad-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.beatpad .beatpad-btn--primary {
+  background: var(--v5-ui-text, #141414);
+  color: var(--v5-read-bg, #ffffff);
+  border-color: var(--v5-ui-text, #141414);
+}
+
+.beatpad-status {
+  font-size: 13px;
+  color: var(--v5-ui-muted, #555555);
+  min-height: 16px;
+}
+
+/* SIM-WIDGET-MOUNT-1（471）：消费端节奏环节区包装（导师面板反馈位）。 */
+.beatpad-rhythm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.beatpad-rhythm-feedback {
+  font-size: 13px;
+  color: var(--v5-ui-muted, #555555);
+  min-height: 16px;
+}
+
+.beatpad-rhythm-feedback[data-beatpad-feedback="tempo_applied"] {
+  color: var(--v5-ui-text, #141414);
+  font-weight: 600;
+}
+
+.beatpad-rhythm-feedback[data-beatpad-feedback="tempo_apply_failed"] {
+  color: var(--v5-status-bad, #8a1f1f);
+  font-weight: 600;
+}
+
+/* 525 BEATPAD-KERNEL-METRONOME-1：节拍器开关反馈态（内核 set_click 面）。 */
+.beatpad-rhythm-feedback[data-beatpad-feedback="click_applied"] {
+  color: var(--v5-ui-text, #141414);
+  font-weight: 600;
+}
+
+.beatpad-rhythm-feedback[data-beatpad-feedback="click_apply_failed"] {
+  color: var(--v5-status-bad, #8a1f1f);
+  font-weight: 600;
+}

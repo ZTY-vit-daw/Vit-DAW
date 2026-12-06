@@ -1,0 +1,659 @@
+# 教材谱例材料目录；不等于当前运行时支持的 assets MANIFEST。
+# source-image均已缓存；status=generated_symbolic_checked的条目有生成MIDI（重制/合并件见provenance与verification）。
+# planned_transcription均待选定实际小节、转写/回读/听核，不可假装加载完成。
+schema_version: vit.lesson_material_catalog.v0
+source_pdf_sha256: 4fe0feddfe8abb15113925dd8480d8d2a2bebc363c8d4343beb8d9958acd4b65
+default_loading: on_demand_into_reference_or_demo_track
+student_answer_assets: separate
+items:
+  - id: pitch-repeat
+    title: 我向党来唱支歌
+    concepts: [同音反复, 节奏对表达的作用]
+    printed_page: 17
+    pdf_page: 22
+    source_image: source/pages/pdf-022_book-017.png
+    excerpt: P17 同音反复标注句（1=F 2/4、3/4 混合（第 2 小节 3/4），第 1-4 小节：春风阵阵吹心窝哩，赛罗赛，赛罗赛，）
+    file: assets/midi/pitch-repeat_annotated-phrase_F_96bpm.mid
+    status: transcribed_unverified
+    time_signature: 2/4、3/4 混合（第 2 小节 3/4）
+    superseded_by: pitch-repeat-v2
+    defect_note: 482 LESSON-MATERIAL-FIX-1——v1 多插 3 个空小节（7 小节仅 4 小节有音）；第 1 小节四个八分叠同一 tick（同刻同音碰撞）；拍号误标纯 2/4（原页为 2/4、3/4 混合），第 2 小节第三、四音应为四分、v1 编码为八分。资产保留作历史工件，不再消费
+  - id: pitch-repeat-v2
+    title: 我向党来唱支歌（v2 原页重制版）
+    concepts: [同音反复, 节奏对表达的作用]
+    printed_page: 17
+    pdf_page: 22
+    source_image: source/pages/pdf-022_book-017.png
+    excerpt: P17 同音反复标注句（1=F 2/4、3/4 混合（第 2 小节 3/4），第 1-4 小节：春风阵阵吹心窝哩，赛罗赛，赛罗赛，）
+    file: assets/midi/pitch-repeat_annotated-phrase_F_96bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: pitch-repeat
+    time_signature: 2/4、3/4 混合（第 2 小节 3/4）
+    demo_tempo_bpm: 96
+    provenance: 482 LESSON-MATERIAL-FIX-1 R3——按 P17 原页读数重制（4 小节 2+3+2+2=9 拍，FF58 事件 2/4@0、3/4@960、2/4@2400；第 2 小节第三、四音为四分；15 音，音高序列与 v1 一致，BPM/PPQ 沿 v1）；生成器 tools/build_lesson_fix_482_r3.py
+    verification: coord/runs/LESSON-MATERIAL-FIX-1/verification_482_r3.json——独立对拍（tools/verify_lesson_fix_482_r3.py，与生成器零共享代码）：逐音=原页读数、拍号事件断言、音高序列=v1、时值差异仅第 2 小节第 3/4 音（0.5→1.0）、无碰撞/重叠、十六分网格，10/10 PASS
+    sound_check: not_performed
+    note: 音色未听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: pitch-repeat-lieshimuqian
+    title: 烈士墓前
+    concepts: [同音反复]
+    printed_page: 17
+    pdf_page: 22
+    source_image: source/pages/pdf-022_book-017.png
+    excerpt: P17 烈士墓前（袁鹰词 赵行道曲）首句 4 小节（1=C 2/4：5. 5 5 0｜6. 6 6 0｜i. i i 6｜3̇ i̇ 2̇ 0；谱面三处同音反复标注（5. 5／6. 6／i. i）；第 1/2/4 小节末 0 为八分休止；第 4 小节 3/i/2 谱面均有高八度点；歌词“头可断，身可碎，钢铁红心誓不改”）
+    file: assets/midi/pitch-repeat_lieshimuqian_C_80bpm.mid
+    status: transcribed_unverified
+    time_signature: 2/4
+    demo_tempo_bpm: 80
+    provenance: 482 LESSON-MATERIAL-FIX-1——按 P17 原页图放大转写（下划线与八度点在纯文本读数中丢失：第 1-3 小节=附点八分+十六分+八分（+八分休止），第 4 小节=三个八分+八分休止，3/i/2 带高八度点）；生成器 tools/build_lesson_fix_482.py
+    verification: coord/runs/LESSON-MATERIAL-FIX-1/verification_482_r3.json——独立回读（tools/verify_lesson_fix_482_r3.py）：逐音=原页读数、4 小节 2/4、总拍 8.0、休止位空、无碰撞，5/5 PASS（符号级回读，非听核）
+    sound_check: not_performed
+    note: 教材未给 BPM，80 为演示设定；用途=同音反复备用题；未经听核，消费前需过对拍门与用户听核
+  - id: pitch-step-up
+    title: 哆来咪
+    concepts: [上行级进]
+    printed_page: 18
+    pdf_page: 23
+    source_image: source/pages/pdf-023_book-018.png
+    excerpt: P18 上行级进标注句（1=C 2/4，三段递进句共 12 小节：Sol/La/Ti 段，图面所示全部）
+    file: assets/midi/pitch-step-up_textbook-excerpt_C_96bpm.mid
+    status: transcribed_unverified
+    superseded_by: pitch-step-up-v2
+    defect_note: 482 LESSON-MATERIAL-FIX-1——v1 在 12 小节教材内容小节之间各多插 1 个空小节（23 小节仅 12 小节有音）；三处延音线（6-6／7-7／i-i，用户 2026-11-24 裁定为延音线）按圆滑线处理未合并。资产保留作历史工件，不再消费
+  - id: pitch-step-up-v2
+    title: 哆来咪（v2 原页重制版）
+    concepts: [上行级进]
+    printed_page: 18
+    pdf_page: 23
+    source_image: source/pages/pdf-023_book-018.png
+    excerpt: P18 上行级进标注句（1=C 2/4，三段递进句共 12 小节：Sol/La/Ti 段，图面所示全部；6-／7-／i- 二分对上方弧线为延音线，各合并为一个 4 拍长音）
+    file: assets/midi/pitch-step-up_textbook-excerpt_C_96bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: pitch-step-up
+    time_signature: 2/4
+    demo_tempo_bpm: 96
+    provenance: 482 LESSON-MATERIAL-FIX-1 R3——按 P18 原页读数重制（12 小节 24 拍 21 音；三处延音线各合并为一个 4 拍音；小节内节奏与 v1 一致；BPM/PPQ 沿 v1）；生成器 tools/build_lesson_fix_482_r3.py；610 LESSON-DOREMI-FIRST-NOTE-OCTAVE-1 修正（2026-12-04 用户裁定）——P18 三段递进句首音 5/6/7 均无低音点（像素取证 + 用户裁图），第 1/5/9 小节首音 MIDI 55/57/59→67/69/71（G4/A4/B4），其余 18 音不动；生成器同文件同步 B_NOTES，重生成证据 coord/runs/610-LESSON-DOREMI-FIRST-NOTE-OCTAVE-1/build_regen_b.json（重跑 sha256 稳定）
+    verification: coord/runs/LESSON-MATERIAL-FIX-1/verification_482_r3.json——独立对拍（tools/verify_lesson_fix_482_r3.py）：逐音=原页读数、且等于「v1 压掉空小节+三处延音线合并」的结果（差异仅此）、无碰撞/重叠、十六分网格，9/9 PASS（历史目录记数；当时脚本节选口径，现脚本共 32 项检查）；610 复验（2026-12-04）：期望表同步三处首音与 589 节奏例占位音高后重跑，独立回读逐音=原页、v1 命名变换（空小节压缩+延音线合并+610 三处首音八度修正）结果一致、无碰撞/重叠/十六分网格，**VERIFY PASS 32/32（B 段 7/7）**，报告 coord/runs/610-LESSON-DOREMI-FIRST-NOTE-OCTAVE-1/evidence/verification_482_r3_610.json；原 482 报告保留不改写
+    sound_check: not_performed
+    note: 音色未听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）；610 修正后音高符号已复验，legacy wav（assets/wav/pitch-step-up-v2.wav）未重渲染（理由见 610 run 回执），耳听仍待 lead 栈窗
+  - id: pitch-step-down
+    title: 小白菜
+    concepts: [下行级进]
+    printed_page: 19
+    pdf_page: 24
+    source_image: source/pages/pdf-024_book-019.png
+    excerpt: P19 下行级进例（1=G 5/4，图面所示 4 小节：小白菜呀/地里黄呀/三两岁上/没了娘啊）
+    file: assets/midi/pitch-step-down_first4_G_60bpm.mid
+    status: transcribed_unverified
+    superseded_by: pitch-step-down-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——v1 第 4 小节少一个八分音 1̲（4 音，页面 5 音），其 0.5 拍被并入末音（末音 2.5 拍 vs 页面 2.0 拍）；diff 表 2 处「音高不同」是该缺音导致配对错位的呈现，v1 音高换算本身无错。资产保留作历史工件，不再消费
+  - id: pitch-step-down-v2
+    title: 小白菜（v2 读数重制版）
+    concepts: [下行级进]
+    printed_page: 19
+    pdf_page: 24
+    source_image: source/pages/pdf-024_book-019.png
+    excerpt: P19 下行级进例（1=G 5/4，图面所示 4 小节：小白菜呀/地里黄呀/三两岁上/没了娘啊）
+    file: assets/midi/pitch-step-down_first4_G_60bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: pitch-step-down
+    time_signature: 5/4
+    demo_tempo_bpm: 60
+    pickup_beats: 0
+    grace_notes_not_encoded: 0
+    provenance: 488 LESSON-REBUILD-1——按 483 LESSON-READINGS-1 显式读数（coord/runs/LESSON-READINGS-1/readings.yaml）重制：4 小节 5/4、共 20 拍 19 音（无装饰音、无延音线），FF58 5/4@0，速度/通道/力度沿 v1 原件（60 BPM、ch0、力度 80）；生成器 tools/build_from_readings.py
+    verification: coord/runs/LESSON-REBUILD-1/verification.json——独立对拍（tools/verify_from_readings.py，与生成器零共享代码）：逐音=读数（音高/起点/时值）、拍号事件序列、逐小节音符+休止=拍数、无同刻叠音、无空小节、元数据沿 v1 原件，11/11 检查 PASS
+    sound_check: not_performed
+    note: 音色未听核；status=generated_symbolic_checked 仅指与 483 读数对拍通过，最终确认须用户听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: pitch-small-leap
+    title: 共产儿童团歌
+    concepts: [三度小跳, 同音或级进与小跳结合]
+    printed_page: 19
+    pdf_page: 24
+    source_image: source/pages/pdf-024_book-019.png
+    excerpt: P19 小跳标注句（1=F 4/4，图面所示 4 小节：准备好了么/时刻准备着/我们都是/共产儿童团）
+    file: assets/midi/pitch-small-leap_first4_F_100bpm.mid
+    status: transcribed_unverified
+    superseded_by: pitch-small-leap-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——1 处八度差：第 2 小节末音 5 应为低八度 5̣（16x 放大核验；第 1 小节末音 5̣ v1 正确），其余逐音一致。资产保留作历史工件，不再消费
+  - id: pitch-small-leap-v2
+    title: 共产儿童团歌（v2 读数重制版）
+    concepts: [三度小跳, 同音或级进与小跳结合]
+    printed_page: 19
+    pdf_page: 24
+    source_image: source/pages/pdf-024_book-019.png
+    excerpt: P19 小跳标注句（1=F 4/4，图面所示 4 小节：准备好了么/时刻准备着/我们都是/共产儿童团）
+    file: assets/midi/pitch-small-leap_first4_F_100bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: pitch-small-leap
+    time_signature: 4/4
+    demo_tempo_bpm: 100
+    pickup_beats: 0
+    grace_notes_not_encoded: 0
+    provenance: 488 LESSON-REBUILD-1——按 483 读数重制（coord/runs/LESSON-READINGS-1/readings.yaml）：4 小节 4/4、共 16 拍 20 音（无装饰音、无延音线），FF58 4/4@0，速度/通道/力度沿 v1 原件（100 BPM、ch0、力度 80）；生成器 tools/build_from_readings.py
+    verification: coord/runs/LESSON-REBUILD-1/verification.json——独立对拍（tools/verify_from_readings.py，与生成器零共享代码）：逐音=读数（音高/起点/时值）、拍号事件序列、逐小节音符+休止=拍数、无同刻叠音、无空小节、元数据沿 v1 原件，11/11 检查 PASS
+    sound_check: not_performed
+    note: 音色未听核；status=generated_symbolic_checked 仅指与 483 读数对拍通过，最终确认须用户听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: pitch-large-leap
+    title: 东方之珠
+    concepts: [大跳, 大跳前的准备]
+    printed_page: 20
+    pdf_page: 25
+    source_image: source/pages/pdf-025_book-020.png
+    excerpt: P20 大跳标注摘引（1=D 4/4，弱起+4 小节：让海风吹拂了五千年，每一滴泪珠仿佛都说出你的尊严[图面所示]）
+    file: assets/midi/pitch-large-leap_excerpt_D_72bpm.mid
+    status: transcribed_unverified
+    superseded_by: pitch-large-leap-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——8 处全部为整组八度错位：4.、三连音 765 全组、5.、三连音 726 的 2、三连音 426 的 4 与 2（v1 比页面低/高一个八度）；节奏与读数完全一致。资产保留作历史工件，不再消费
+  - id: pitch-large-leap-v2
+    title: 东方之珠（v2 读数重制版）
+    concepts: [大跳, 大跳前的准备]
+    printed_page: 20
+    pdf_page: 25
+    source_image: source/pages/pdf-025_book-020.png
+    excerpt: P20 大跳标注摘引（1=D 4/4，弱起+4 小节：让海风吹拂了五千年，每一滴泪珠仿佛都说出你的尊严[图面所示]）
+    file: assets/midi/pitch-large-leap_excerpt_D_72bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: pitch-large-leap
+    time_signature: 4/4（弱起 1 拍）
+    demo_tempo_bpm: 72
+    pickup_beats: 1
+    grace_notes_not_encoded: 0
+    provenance: 488 LESSON-REBUILD-1——按 483 读数重制（coord/runs/LESSON-READINGS-1/readings.yaml）：弱起 1 拍（八分休止+八分）+ 4 小节 4/4、共 17 拍 24 音（含 4 组三连音，时值按读数分数精确入 tick；无装饰音、无延音线）；弱起小节首为八分休止，读数原点平移 0.5 拍使弱起小节自 tick 0 起，FF58 4/4@0；速度/通道/力度沿 v1 原件（72 BPM、ch0、力度 80）；生成器 tools/build_from_readings.py；2026-12-05 用户裁定 bar1 onset2 59→71（degree6/octave0），按 483/488 管线重制 v2 MIDI（24/24，shift 1/2），verification 见 audit pitchfix
+    verification: coord/runs/HANDTEST-3-AUDIT/pitchfix/verification.json
+    sound_check: not_performed
+    note: 音色未听核；status=generated_symbolic_checked 仅指与 483 读数对拍通过，最终确认须用户听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）；2026-12-05 修正后 24 音（bar1 onset2=71），v1 历史件（59）保留
+  - id: rhythm-even
+    title: 原页均分节奏例
+    concepts: [均分节奏]
+    printed_page: 21
+    pdf_page: 26
+    source_image: source/pages/pdf-026_book-021.png
+    excerpt: P21 均分节奏例（4/4，第 1-4 小节：全音符 X - - -｜两二分 X - X -｜四四分 X X X X｜八八分 X X X X X X X X；第 5 小节三连音例未选入首包；节奏例，同音占位 C4（60），音高只作谱面呈现/试听占位）
+    file: assets/midi/rhythm-even_uniform-4bars_GM37_80bpm.mid
+    status: transcribed_unverified
+    time_signature: 4/4
+    demo_tempo_bpm: 80
+    pickup_beats: 0
+    instrument_hint: placeholder_C4_channel_10
+    pitch_placeholder: "C4 (MIDI 60)"
+    provenance: 589 LESSON-RHYTHM-AUDIO-1——音高正常化：节奏/时值/小节/起点/拍号/速度逐音不变，仅 MIDI 音高 37→60（C4 同音占位；文件名沿用历史 GM37 记号），通道/力度/PPQ/EOT 沿原文件；逐音对拍见 coord/runs/589-LESSON-RHYTHM-AUDIO-1/after/verification_589.json
+    verification: coord/runs/589-LESSON-RHYTHM-AUDIO-1/after/verification_589.json——独立对拍（verify_589_rhythm_pitch.py，与重写工具零共享代码）：8 个节奏 MIDI 逐音 onset/时值/通道/力度/拍号/速度/EOT 与改前快照一致且 pitch 全 60；4 条读数逐音 pitch=60 且 onset/时值/拍号不变，PASS
+    note: 节奏例，同音占位 C4（60）；MIDI 仍在 GM 打击乐通道 10（仅作节奏听辨）；音色未听核
+  - id: rhythm-long-short
+    title: 原页前长后短节奏例
+    concepts: [前长后短]
+    printed_page: 21
+    pdf_page: 26
+    source_image: source/pages/pdf-026_book-021.png
+    excerpt: P21 前长后短节奏例（4/4，图面全 4 小节：附点二分+两八分｜二分+四八分｜附点四分+八分+附点四分+两十六分｜八分+附点八分与十六分组合；节奏例，同音占位 C4（60））
+    file: assets/midi/rhythm-long-short_4bars_GM37_80bpm.mid
+    demo_tempo_bpm: 80
+    status: transcribed_unverified
+    instrument_hint: placeholder_C4_channel_10
+    pitch_placeholder: "C4 (MIDI 60)"
+    superseded_by: rhythm-long-short-v2
+    defect_note: 482 LESSON-MATERIAL-FIX-1——第 2 小节二分音符与后第一个八分之间的延音线按圆滑线处理未合并（用户 2026-11-24 裁定为延音线）。资产保留作历史工件，不再消费；589 仅把音高统一为 C4 占位（节奏未动）
+  - id: rhythm-long-short-v2
+    title: 原页前长后短节奏例（v2 延音线合并版）
+    concepts: [前长后短]
+    printed_page: 21
+    pdf_page: 26
+    source_image: source/pages/pdf-026_book-021.png
+    excerpt: P21 前长后短节奏例（4/4，图面全 4 小节：附点二分+两八分｜二分与首个八分延音线合并（2.5 拍）+三八分｜附点四分+八分+附点四分+两十六分｜八分+附点八分与十六分组合；节奏例，同音占位 C4（60））
+    file: assets/midi/rhythm-long-short_4bars_GM37_80bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: rhythm-long-short
+    time_signature: 4/4
+    demo_tempo_bpm: 80
+    instrument_hint: placeholder_C4_channel_10
+    pitch_placeholder: "C4 (MIDI 60)"
+    provenance: 482 LESSON-MATERIAL-FIX-1 R3——按 P21 原页读数只改第 2 小节（二分与首个八分延音线合并为 2.5 拍，5 音→4 音），第 1/3/4 小节与 v1 逐音相同，通道/ch10、BPM/PPQ/EOT 沿 v1；生成器 tools/build_lesson_fix_482_r3.py。589 LESSON-RHYTHM-AUDIO-1——音高正常化：仅 MIDI 音高 37→60（C4 同音占位），节奏/时值/起点/拍号/速度不变；逐音对拍见 coord/runs/589-LESSON-RHYTHM-AUDIO-1/after/verification_589.json
+    verification: coord/runs/LESSON-MATERIAL-FIX-1/verification_482_r3.json——独立对拍（tools/verify_lesson_fix_482_r3.py）：第 1/3/4 小节与 v1 逐音相同、第 2 小节=原页读数、元数据/通道/EOT=v1、无碰撞，5/5 PASS；589 追加：与改前快照逐音 onset/时值一致、pitch 全 60（coord/runs/589-LESSON-RHYTHM-AUDIO-1/after/verification_589.json）
+    sound_check: not_performed
+    note: 节奏例，同音占位 C4（60）；音色未听核
+  - id: rhythm-short-long
+    title: 原页前短后长节奏例
+    concepts: [前短后长]
+    printed_page: 21
+    pdf_page: 26
+    source_image: source/pages/pdf-026_book-021.png
+    excerpt: P21 前短后长节奏例（4/4，图面全 4 小节：两八分+附点二分｜八分+附点四分+两十六分+附点四分｜两十六分+附点四分+八分+附点四分｜四十六分+四分+十六分附点组合；节奏例，同音占位 C4（60））
+    file: assets/midi/rhythm-short-long_4bars_GM37_80bpm.mid
+    demo_tempo_bpm: 80
+    status: transcribed_unverified
+    instrument_hint: placeholder_C4_channel_10
+    pitch_placeholder: "C4 (MIDI 60)"
+    superseded_by: rhythm-short-long-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——与读数逐音完全一致，无音符级缺陷；由 rhythm-short-long-v2 按 483 读数统一重制（补记 pickup_beats 等代际字段），v1 保留作历史工件，不再消费；589 仅把音高统一为 C4 占位（节奏未动）
+  - id: rhythm-short-long-v2
+    title: 原页前短后长节奏例（v2 读数重制版）
+    concepts: [前短后长]
+    printed_page: 21
+    pdf_page: 26
+    source_image: source/pages/pdf-026_book-021.png
+    excerpt: P21 前短后长节奏例（4/4，图面全 4 小节：两八分+附点二分｜八分+附点四分+两十六分+附点四分｜两十六分+附点四分+八分+附点四分｜四十六分+四分+十六分附点组合；节奏例，同音占位 C4（60））
+    file: assets/midi/rhythm-short-long_4bars_GM37_80bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: rhythm-short-long
+    time_signature: 4/4
+    demo_tempo_bpm: 80
+    instrument_hint: placeholder_C4_channel_10
+    pickup_beats: 0
+    grace_notes_not_encoded: 0
+    pitch_placeholder: "C4 (MIDI 60)"
+    provenance: 488 LESSON-REBUILD-1——按 483 读数重制（coord/runs/LESSON-READINGS-1/readings.yaml）：4 小节 4/4、共 16 拍 23 音（无装饰音、无延音线），FF58 4/4@0，速度/力度沿 v1 原件（80 BPM、力度 80）；生成器 tools/build_from_readings.py。589 LESSON-RHYTHM-AUDIO-1——音高正常化：仅 MIDI 音高 37→60（C4 同音占位），节奏/时值/起点/拍号/速度不变；逐音对拍见 coord/runs/589-LESSON-RHYTHM-AUDIO-1/after/verification_589.json
+    verification: coord/runs/LESSON-REBUILD-1/verification.json——独立对拍（tools/verify_from_readings.py，与生成器零共享代码）：逐音=读数（X 谱比节奏）、拍号事件序列、逐小节音符+休止=拍数、无同刻叠音、无空小节、元数据沿 v1 原件，11/11 检查 PASS；589 追加：与改前快照逐音 onset/时值一致、pitch 全 60（coord/runs/589-LESSON-RHYTHM-AUDIO-1/after/verification_589.json）
+    sound_check: not_performed
+    note: 节奏例，同音占位 C4（60）；音色未听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: rhythm-syncopation
+    title: 原页切分节奏例
+    concepts: [切分, 强弱变化]
+    printed_page: 21
+    pdf_page: 26
+    source_image: source/pages/pdf-026_book-021.png
+    excerpt: P21 切分节奏例（4/4，图面全 4 小节：四分+第2拍起二分+四分｜八分+三连续四分+八分｜八分与十六分切分组合｜十六分密集切分；第 2 小节末八分经延音线连第 3 小节首八分（v1 未合并时值）；节奏例，同音占位 C4（60））
+    file: assets/midi/rhythm-syncopation_4bars_GM37_80bpm.mid
+    demo_tempo_bpm: 80
+    status: transcribed_unverified
+    instrument_hint: placeholder_C4_channel_10
+    pitch_placeholder: "C4 (MIDI 60)"
+    superseded_by: rhythm-syncopation-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——X 谱不比音高；起点/时值差异集中在第 2→3 小节（跨小节延音线未合并时值）与第 4 小节（[16,8,16] 首组被排成别的组合）。资产保留作历史工件，不再消费；589 仅把音高统一为 C4 占位（节奏未动）
+  - id: rhythm-syncopation-v2
+    title: 原页切分节奏例（v2 读数重制版）
+    concepts: [切分, 强弱变化]
+    printed_page: 21
+    pdf_page: 26
+    source_image: source/pages/pdf-026_book-021.png
+    excerpt: P21 切分节奏例（4/4，图面全 4 小节：四分+第2拍起二分+四分｜八分+三连续四分+八分（三个四分都从半拍上起，即切分；2026-11-24 用户看 16x 放大图裁定，无附点）｜八分与十六分切分组合｜十六分密集切分；第 2 小节末八分⌒第 3 小节首八分为延音线，已合并；节奏例，同音占位 C4（60））
+    file: assets/midi/rhythm-syncopation_4bars_GM37_80bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: rhythm-syncopation
+    time_signature: 4/4
+    demo_tempo_bpm: 80
+    instrument_hint: placeholder_C4_channel_10
+    pickup_beats: 0
+    grace_notes_not_encoded: 0
+    uncertain: []
+    pitch_placeholder: "C4 (MIDI 60)"
+    provenance: 488 LESSON-REBUILD-1——按 483 读数重制（coord/runs/LESSON-READINGS-1/readings.yaml）：4 小节 4/4、读数 29 音、延音线合并 2 处（第 2→3 小节跨小节一处、第 4 小节组内一处）后 27 音，FF58 4/4@0，速度/力度沿 v1 原件（80 BPM、力度 80）；生成器 tools/build_from_readings.py。2026-11-24 用户看图裁定后更正第 2 小节（八分、四分、四分、四分、八分，无附点）并重新生成；主管另写解析器核对该小节。589 LESSON-RHYTHM-AUDIO-1——音高正常化：仅 MIDI 音高 37→60（C4 同音占位），节奏/时值/起点/拍号/速度不变；逐音对拍见 coord/runs/589-LESSON-RHYTHM-AUDIO-1/after/verification_589.json
+    verification: coord/runs/LESSON-REBUILD-1/verification.json——独立对拍（tools/verify_from_readings.py，与生成器零共享代码）：逐音=读数（延音线合并后比较）、拍号事件序列、逐小节音符+休止=拍数、无同刻叠音、无空小节、元数据沿 v1 原件，11/11 检查 PASS；589 追加：与改前快照逐音 onset/时值一致、pitch 全 60（coord/runs/589-LESSON-RHYTHM-AUDIO-1/after/verification_589.json）
+    sound_check: not_performed
+    note: 节奏例，同音占位 C4（60）；无 uncertain（第 2 小节已由用户看图裁定）；音色未听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: contour-free
+    title: 二月里来
+    concepts: [自由曲线, 核心音附近的运动]
+    printed_page: 22
+    pdf_page: 27
+    source_image: source/pages/pdf-027_book-022.png
+    excerpt: P22 自由曲线例（1=♭A 4/4，图面 4 小节：2 1 2 3 2. 3｜6̣ 1 2 3 5̣ -｜2. 3（附点八+十六） 5 3 2 3 1 2 6̣｜3̣ 5̣ 6̣ 1 5̣ -；歌词“二月里来呀好春光，家家户户种田忙”；装饰音：第 1 小节 5、3 倚 2.，第 2 小节 1、6 倚 5̣，第 4 小节 6 倚 5̣）
+    file: assets/midi/contour-free_february-first4_Ab_72bpm.mid
+    status: transcribed_unverified
+    superseded_by: contour-free-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——v1 第 3 小节自 5 之后整段缺失/错位（缺 7 音）；第 1 小节的 2̲3̲ 被记成两个十六分、装饰音被并入正文；小节起点网格漂移。资产保留作历史工件，不再消费
+  - id: contour-free-v2
+    title: 二月里来（v2 读数重制版）
+    concepts: [自由曲线, 核心音附近的运动]
+    printed_page: 22
+    pdf_page: 27
+    source_image: source/pages/pdf-027_book-022.png
+    excerpt: P22 自由曲线例（1=♭A 4/4，图面 4 小节：2 1 2 3 2. 3｜6̣ 1 2 3 5̣ -｜2. 3（附点八+十六） 5 3 2 3 1 2 6̣｜3̣ 5̣ 6̣ 1 5̣ -；歌词“二月里来呀好春光，家家户户种田忙”；装饰音：第 1 小节 5、3 倚 2.，第 2 小节 1、6 倚 5̣，第 4 小节 6 倚 5̣）
+    file: assets/midi/contour-free_february-first4_Ab_72bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: contour-free
+    time_signature: 4/4
+    demo_tempo_bpm: 72
+    pickup_beats: 0
+    grace_notes_not_encoded: 5
+    uncertain: []
+    provenance: 488 LESSON-REBUILD-1——按 483 读数重制（coord/runs/LESSON-READINGS-1/readings.yaml）：4 小节 4/4、读数 30 音、5 个装饰音（dur=0）按卡面规则未编码，MIDI 25 音（无延音线），FF58 4/4@0，速度/通道/力度沿 v1 原件（72 BPM、ch0、力度 80）；生成器 tools/build_from_readings.py。2026-11-24 用户看图裁定第 4 小节的装饰音为低音 6̣（读数已改；装饰音不进 MIDI，文件不变）
+    verification: coord/runs/LESSON-REBUILD-1/verification.json——独立对拍（tools/verify_from_readings.py，与生成器零共享代码）：逐音=读数（装饰音跳过）、拍号事件序列、逐小节音符+休止=拍数、无同刻叠音、无空小节、元数据沿 v1 原件，11/11 检查 PASS
+    sound_check: not_performed
+    note: 装饰音未入 MIDI；装饰音 6̣ 的八度已由用户看图裁定（2026-11-24），无 uncertain；音色未听核；status=generated_symbolic_checked 仅指与读数对拍通过，最终确认须用户听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: contour-flat
+    title: 乘胜追击
+    concepts: [平直线]
+    printed_page: 22
+    pdf_page: 27
+    source_image: source/pages/pdf-027_book-022.png
+    excerpt: P22 平直线例（1=♭B 2/4，图面 8 小节：3. 3 3 0｜3. 3 3 0｜3 3 3 3｜♯2 3 0｜6. 6 6｜6. 6 6｜6 6 6 6｜♯5 6 0；第 1/2 小节 0 为八分休止，第 4/8 小节 0 为四分休止，第 5/6 小节第三音为四分）
+    file: assets/midi/contour-flat_chengsheng-first8_Bb_120bpm.mid
+    status: transcribed_unverified
+    superseded_by: contour-flat-v2
+    defect_note: 482 LESSON-MATERIAL-FIX-1——x. x x 0 小节的第三个八分被排到下一小节起点，造成同刻叠音（tick 960/1920 各一组）；第 5/6 小节第三个音被写成八分并多排一个休止位、十六分音高写成 74（页面为 6=79）。资产保留作历史工件，不再消费
+  - id: contour-flat-v2
+    title: 乘胜追击（v2 节奏修正版）
+    concepts: [平直线]
+    printed_page: 22
+    pdf_page: 27
+    source_image: source/pages/pdf-027_book-022.png
+    excerpt: P22 平直线例（1=♭B 2/4，图面 8 小节：3. 3 3 0｜3. 3 3 0｜3 3 3 3｜♯2 3 0｜6. 6 6（第三音四分）｜6. 6 6（第三音四分）｜6 6 6 6｜♯5 6 0；第 1/2 小节 0 为八分休止，第 4/8 小节 0 为四分休止，第 5/6 小节无休止）
+    file: assets/midi/contour-flat_chengsheng-first8_Bb_120bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: contour-flat
+    time_signature: 2/4
+    demo_tempo_bpm: 120
+    provenance: 482 LESSON-MATERIAL-FIX-1 R3——按 P22 原页读数重制（8 小节 16 拍 24 音；第 5/6 小节=附点八+十六+四分（无休止），十六分音高按页面更正为 79；♯5 取 v1 取值 78；BPM/PPQ 沿 v1）；生成器 tools/build_lesson_fix_482_r3.py
+    verification: coord/runs/LESSON-MATERIAL-FIX-1/verification_482_r3.json——独立对拍（tools/verify_lesson_fix_482_r3.py）：逐音=原页读数、16 拍整、无碰撞/重叠、十六分网格、v1 缺陷证据断言（tick 960/1920 同刻叠音、tick 4200 音高 74 在 v1 中存在），8/8 PASS
+    sound_check: not_performed
+    note: 音色未听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: contour-smooth
+    title: 早晨的问候
+    concepts: [平缓进行, 音域与级进小跳]
+    printed_page: 25
+    pdf_page: 30
+    source_image: source/pages/pdf-030_book-025.png
+    excerpt: P25 平缓进行例（1=C 3/4，弱起 2 个十六分 + 图面 4 小节：2̇2̇｜2̇. 2̇2̇2̇｜♯1̇. 3̇ 3̇. 6 7｜i̇. i̇i̇i̇｜7. 2̇ 2̇(延长) 0）
+    file: assets/midi/contour-smooth_morning-first4_C_72bpm.mid
+    status: transcribed_unverified
+    superseded_by: contour-smooth-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——唯一与读数高度吻合的旋律条：第 2 小节后半 v1 内部时点漂移（diff 表：起点 4、时值 2、音高 2、缺失 2、多余 2，均为该漂移的配对呈现），可作对照样例。资产保留作历史工件，不再消费
+  - id: contour-smooth-v2
+    title: 早晨的问候（v2 读数重制版）
+    concepts: [平缓进行, 音域与级进小跳]
+    printed_page: 25
+    pdf_page: 30
+    source_image: source/pages/pdf-030_book-025.png
+    excerpt: P25 平缓进行例（1=C 3/4，弱起 2 个十六分 + 图面 4 小节：2̇2̇｜2̇. 2̇2̇2̇｜♯1̇. 3̇ 3̇. 6 7｜i̇. i̇i̇i̇｜7. 2̇ 2̇(延长) 0）
+    file: assets/midi/contour-smooth_morning-first4_C_72bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: contour-smooth
+    time_signature: 3/4（弱起 0.5 拍）
+    demo_tempo_bpm: 72
+    pickup_beats: 0.5
+    grace_notes_not_encoded: 0
+    provenance: 488 LESSON-REBUILD-1——按 483 读数重制（coord/runs/LESSON-READINGS-1/readings.yaml）：弱起 0.5 拍（两个十六分，自 tick 0 起、无平移）+ 4 小节 3/4、共 12.5 拍 18 音（♯1 一处按读数 accidental=sharp 入 MIDI；无装饰音、无延音线），FF58 3/4@0，速度/通道/力度沿 v1 原件（72 BPM、ch0、力度 80）；生成器 tools/build_from_readings.py
+    verification: coord/runs/LESSON-REBUILD-1/verification.json——独立对拍（tools/verify_from_readings.py，与生成器零共享代码）：逐音=读数（音高/起点/时值）、拍号事件序列、逐小节音符+休止=拍数、无同刻叠音、无空小节、元数据沿 v1 原件，11/11 检查 PASS
+    sound_check: not_performed
+    note: 音色未听核；status=generated_symbolic_checked 仅指与 483 读数对拍通过，最终确认须用户听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: contour-wave
+    title: 海港之夜
+    concepts: [跌宕起伏, 上下大跳]
+    printed_page: 26
+    pdf_page: 31
+    source_image: source/pages/pdf-031_book-026.png
+    excerpt: P26 跌宕起伏例（1=♭B 4/4，弱起 0 3（弱起后有「|:」反复记号，摘引取一遍）+ 图面第一行 4 小节：3̇ 3. 3 2̇ 2̇ 0 3｜2̇ 3. 3 i̇ i̇ 0 i̇｜7 2̇. i̇ 7 6 5 6｜3 - - 0 3；首 3̇ 为高八度，“3.3”组与其余 3 均为中音；第 1/2 小节各含一个束内十六分休止；2̇⌒2̇、i̇⌒i̇ 为延音线（v1 未合并）；含八度/七度/六度大跳标注）
+    file: assets/midi/contour-wave_seaport-first4_Bb_60bpm.mid
+    status: transcribed_unverified
+    superseded_by: contour-wave-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——v1 第 1/2 小节的十六分 3 被记成高八度（86）、四分 2̇ 被记成中音（72）；两处十六分休止被丢弃导致后续起点 −0.25 拍。资产保留作历史工件，不再消费
+  - id: contour-wave-v2
+    title: 海港之夜（v2 读数重制版）
+    concepts: [跌宕起伏, 上下大跳]
+    printed_page: 26
+    pdf_page: 31
+    source_image: source/pages/pdf-031_book-026.png
+    excerpt: P26 跌宕起伏例（1=♭B 4/4，弱起 0 3（弱起后有「|:」反复记号，摘引取一遍）+ 图面第一行 4 小节：3̇ 3. 3 2̇ 2̇ 0 3｜2̇ 3. 3 i̇ i̇ 0 i̇｜7 2̇. i̇ 7 6 5 6｜3 - - 0 3；首 3̇ 为高八度，“3.3”组与其余 3 均为中音；第 1/2 小节各含一个束内十六分休止；2̇⌒2̇、i̇⌒i̇ 为延音线（已合并）；含八度/七度/六度大跳标注）
+    file: assets/midi/contour-wave_seaport-first4_Bb_60bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: contour-wave
+    time_signature: 4/4（弱起 1 拍）
+    demo_tempo_bpm: 60
+    pickup_beats: 1
+    grace_notes_not_encoded: 0
+    provenance: 488 LESSON-REBUILD-1——按 483 读数重制（coord/runs/LESSON-READINGS-1/readings.yaml）：弱起 1 拍（八分休止+八分，读数原点平移 0.5 拍使弱起小节自 tick 0 起）+ 4 小节 4/4、共 17 拍；读数 22 音、延音线合并 2 处（2̇⌒2̇、i̇⌒i̇，各跨束内十六分休止前）后 20 音，FF58 4/4@0；速度/通道/力度沿 v1 原件（60 BPM、ch0、力度 80）；生成器 tools/build_from_readings.py
+    verification: coord/runs/LESSON-REBUILD-1/verification.json——独立对拍（tools/verify_from_readings.py，与生成器零共享代码）：逐音=读数（延音线合并后比较）、拍号事件序列、逐小节音符+休止=拍数、无同刻叠音、无空小节、元数据沿 v1 原件，11/11 检查 PASS
+    sound_check: not_performed
+    note: 音色未听核；status=generated_symbolic_checked 仅指与 483 读数对拍通过，最终确认须用户听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: analysis-huainian
+    title: 怀念战友
+    concepts: [同音反复, 级进与大跳, 切分与附点, 音乐语境]
+    printed_page: 27
+    pdf_page: 32
+    source_image: source/pages/pdf-032_book-027.png
+    excerpt: P27 创作示例《怀念战友》首句（1=♭B 2/4、3/4 混合（页头明示：第 1/4 小节 2/4、第 2/3 小节 3/4），图面 4 小节：0 22 5 5｜5. 6 7 i̇ 7｜6 6 i̇ 7 6｜5 -；歌词“天山脚下是我可爱的家乡”；上方小数字/分数标记未入 MIDI）
+    file: assets/midi/analysis-huainian_first4_Bb_72bpm.mid
+    status: transcribed_unverified
+    superseded_by: analysis-huainian-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——v1 完全没有第 4 小节（5 - 与倚音 7 缺失，缺 4 音）；第 2 小节后半起音符 scrambled（82/81/79 交错、重叠发音）；音高差 6、起点差 5、时值差 3、多余 3。资产保留作历史工件，不再消费
+  - id: analysis-huainian-v2
+    title: 怀念战友（v2 读数重制版）
+    concepts: [同音反复, 级进与大跳, 切分与附点, 音乐语境]
+    printed_page: 27
+    pdf_page: 32
+    source_image: source/pages/pdf-032_book-027.png
+    excerpt: P27 创作示例《怀念战友》首句（1=♭B 2/4、3/4 混合（页头明示：第 1/4 小节 2/4、第 2/3 小节 3/4），图面 4 小节：0 22 5 5｜5. 6 7 i̇ 7｜6 6 i̇ 7 6｜5 -；歌词“天山脚下是我可爱的家乡”；上方小数字/分数标记未入 MIDI）
+    file: assets/midi/analysis-huainian_first4_Bb_72bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: analysis-huainian
+    time_signature: 2/4、3/4 混合（第 2/3 小节 3/4）
+    demo_tempo_bpm: 72
+    pickup_beats: 0
+    grace_notes_not_encoded: 1
+    provenance: 488 LESSON-REBUILD-1——按 483 读数重制（coord/runs/LESSON-READINGS-1/readings.yaml）：4 小节 2/4、3/4、3/4、2/4 混合、共 10 拍；读数 16 音、1 个倚音（第 4 小节 7，dur=0）未编码，MIDI 15 音（无延音线入 ties；第 4 小节 5 跨小节延音线目标在摘引外）；第 1 小节首为八分休止，读数原点平移 0.5 拍使该小节自 tick 0 起；FF58 2/4@0、3/4@960、2/4@3840；速度/通道/力度沿 v1 原件（72 BPM、ch0、力度 80）；生成器 tools/build_from_readings.py
+    verification: coord/runs/LESSON-REBUILD-1/verification.json——独立对拍（tools/verify_from_readings.py，与生成器零共享代码）：逐音=读数（装饰音跳过）、拍号事件序列=混合拍号三点、逐小节音符+休止=拍数、无同刻叠音、无空小节、元数据沿 v1 原件，11/11 检查 PASS
+    sound_check: not_performed
+    note: 倚音未入 MIDI；音色未听核；status=generated_symbolic_checked 仅指与 483 读数对拍通过，最终确认须用户听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: analysis-xiaocao
+    title: 小草
+    concepts: [同音级进跳进结合, 均分切分, 重复与统一]
+    printed_page: 28
+    pdf_page: 33
+    source_image: source/pages/pdf-033_book-028.png
+    excerpt: P28 《小草》首句（1=G 2/4，图面第一行 8 小节：6̣6̣ 1 7̣｜6̣. 0｜6̣6̣ 3 2｜3. 0｜3 3 5 3｜2 2 1 7̣7̣｜6̣ 0 5｜3̣. 0；歌词“没有花香，没有树高，我是一棵无人知道的小草”）
+    file: assets/midi/analysis-xiaocao_first8_G_80bpm.mid
+    status: transcribed_unverified
+    superseded_by: analysis-xiaocao-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——1 处八度差：第 7 小节的 5̣，其余逐音一致。资产保留作历史工件，不再消费
+  - id: analysis-xiaocao-v2
+    title: 小草（v2 读数重制版）
+    concepts: [同音级进跳进结合, 均分切分, 重复与统一]
+    printed_page: 28
+    pdf_page: 33
+    source_image: source/pages/pdf-033_book-028.png
+    excerpt: P28 《小草》首句（1=G 2/4，图面第一行 8 小节：6̣6̣ 1 7̣｜6̣. 0｜6̣6̣ 3 2｜3. 0｜3 3 5 3｜2 2 1 7̣7̣｜6̣ 0 5｜3̣. 0；歌词“没有花香，没有树高，我是一棵无人知道的小草”）
+    file: assets/midi/analysis-xiaocao_first8_G_80bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: analysis-xiaocao
+    time_signature: 2/4
+    demo_tempo_bpm: 80
+    pickup_beats: 0
+    grace_notes_not_encoded: 0
+    provenance: 488 LESSON-REBUILD-1——按 483 读数重制（coord/runs/LESSON-READINGS-1/readings.yaml）：8 小节 2/4、共 16 拍 22 音（无装饰音、无延音线），FF58 2/4@0，速度/通道/力度沿 v1 原件（80 BPM、ch0、力度 80）；生成器 tools/build_from_readings.py
+    verification: coord/runs/LESSON-REBUILD-1/verification.json——独立对拍（tools/verify_from_readings.py，与生成器零共享代码）：逐音=读数（音高/起点/时值）、拍号事件序列、逐小节音符+休止=拍数、无同刻叠音、无空小节、元数据沿 v1 原件，11/11 检查 PASS
+    sound_check: not_performed
+    note: 音色未听核；status=generated_symbolic_checked 仅指与 483 读数对拍通过，最终确认须用户听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: develop-prototype
+    title: 实践2原型动机
+    concepts: [旋律发展原型]
+    printed_page: 29
+    pdf_page: 34
+    source_image: source/pages/pdf-034_book-029.png
+    excerpt: 原页两小节全段
+    file: assets/midi/exercise2-prototype_demo-C_80bpm.mid
+    status: generated_symbolic_checked
+    time_signature: 4/4
+    source_key: null
+    demo_key: C_major
+    source_tempo_bpm: null
+    demo_tempo_bpm: 80
+    instrument_hint: GM_program_0_piano_channel_1
+    sound_check: not_performed
+    note: 原页没有调号/BPM，C调和80BPM仅供演示
+  - id: develop-ornament
+    title: 实践2加花示例
+    concepts: [加花]
+    printed_page: 29
+    pdf_page: 34
+    source_image: source/pages/pdf-034_book-029.png
+    excerpt: P29 编创实践·即兴一 加花（1=C 4/4，图面 2 小节：1 2 3 1 2 5｜3 2 3 6 5 -；与原型 1 3 2 5｜3 6 5 - 配对）
+    file: assets/midi/develop-ornament_jiaxing1_C_80bpm.mid
+    status: transcribed_unverified
+    superseded_by: develop-ornament-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——与读数逐音完全一致，无音符级缺陷；由 develop-ornament-v2 按 483 读数统一重制（补记 pickup_beats 等代际字段），v1 保留作历史工件，不再消费
+  - id: develop-ornament-v2
+    title: 实践2加花示例（v2 读数重制版）
+    concepts: [加花]
+    printed_page: 29
+    pdf_page: 34
+    source_image: source/pages/pdf-034_book-029.png
+    excerpt: P29 编创实践·即兴一 加花（1=C 4/4，图面 2 小节：1 2 3 1 2 5｜3 2 3 6 5 -；与原型 1 3 2 5｜3 6 5 - 配对）
+    file: assets/midi/develop-ornament_jiaxing1_C_80bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: develop-ornament
+    time_signature: 4/4
+    demo_tempo_bpm: 80
+    pickup_beats: 0
+    grace_notes_not_encoded: 0
+    provenance: 488 LESSON-REBUILD-1——按 483 读数重制（coord/runs/LESSON-READINGS-1/readings.yaml）：2 小节 4/4、共 8 拍 11 音（无装饰音、无延音线），FF58 4/4@0，速度/通道/力度沿 v1 原件（80 BPM、ch0、力度 80）；生成器 tools/build_from_readings.py
+    verification: coord/runs/LESSON-REBUILD-1/verification.json——独立对拍（tools/verify_from_readings.py，与生成器零共享代码）：逐音=读数（音高/起点/时值）、拍号事件序列、逐小节音符+休止=拍数、无同刻叠音、无空小节、元数据沿 v1 原件，11/11 检查 PASS
+    sound_check: not_performed
+    note: 音色未听核；status=generated_symbolic_checked 仅指与 483 读数对拍通过，最终确认须用户听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: develop-rhythm
+    title: 实践2改变节奏示例
+    concepts: [改变节奏]
+    printed_page: 29
+    pdf_page: 34
+    source_image: source/pages/pdf-034_book-029.png
+    excerpt: P29 编创实践·即兴二 改变节奏（1=C 4/4，图面 2 小节：1 3 1 2 5.｜3 6 3 5 -；与原型配对）
+    file: assets/midi/develop-rhythm_change1_C_80bpm.mid
+    status: transcribed_unverified
+    superseded_by: develop-rhythm-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——与读数逐音完全一致，无音符级缺陷；由 develop-rhythm-v2 按 483 读数统一重制（补记 pickup_beats 等代际字段），v1 保留作历史工件，不再消费
+  - id: develop-rhythm-v2
+    title: 实践2改变节奏示例（v2 读数重制版）
+    concepts: [改变节奏]
+    printed_page: 29
+    pdf_page: 34
+    source_image: source/pages/pdf-034_book-029.png
+    excerpt: P29 编创实践·即兴二 改变节奏（1=C 4/4，图面 2 小节：1 3 1 2 5.｜3 6 3 5 -；与原型配对）
+    file: assets/midi/develop-rhythm_change1_C_80bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: develop-rhythm
+    time_signature: 4/4
+    demo_tempo_bpm: 80
+    pickup_beats: 0
+    grace_notes_not_encoded: 0
+    provenance: 488 LESSON-REBUILD-1——按 483 读数重制（coord/runs/LESSON-READINGS-1/readings.yaml）：2 小节 4/4、共 8 拍 9 音（无装饰音、无延音线），FF58 4/4@0，速度/通道/力度沿 v1 原件（80 BPM、ch0、力度 80）；生成器 tools/build_from_readings.py
+    verification: coord/runs/LESSON-REBUILD-1/verification.json——独立对拍（tools/verify_from_readings.py，与生成器零共享代码）：逐音=读数（音高/起点/时值）、拍号事件序列、逐小节音符+休止=拍数、无同刻叠音、无空小节、元数据沿 v1 原件，11/11 检查 PASS
+    sound_check: not_performed
+    note: 音色未听核；status=generated_symbolic_checked 仅指与 483 读数对拍通过，最终确认须用户听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: develop-augment-meter
+    title: 实践2节奏放大并改变节拍示例
+    concepts: [节奏放大, 改变节拍]
+    printed_page: 29
+    pdf_page: 34
+    source_image: source/pages/pdf-034_book-029.png
+    excerpt: P29 编创实践·即兴三 节奏放大并改变节拍（1=C 3/4，图面 7 小节：1 - -｜3 - 1｜2 - -｜5 - -｜3 - -｜6 - 3｜5 - -）
+    file: assets/midi/develop-augment-meter_3-4_C_80bpm.mid
+    status: transcribed_unverified
+    superseded_by: develop-augment-meter-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——与读数逐音完全一致，无音符级缺陷；由 develop-augment-meter-v2 按 483 读数统一重制（补记 pickup_beats 等代际字段），v1 保留作历史工件，不再消费
+  - id: develop-augment-meter-v2
+    title: 实践2节奏放大并改变节拍示例（v2 读数重制版）
+    concepts: [节奏放大, 改变节拍]
+    printed_page: 29
+    pdf_page: 34
+    source_image: source/pages/pdf-034_book-029.png
+    excerpt: P29 编创实践·即兴三 节奏放大并改变节拍（1=C 3/4，图面 7 小节：1 - -｜3 - 1｜2 - -｜5 - -｜3 - -｜6 - 3｜5 - -）
+    file: assets/midi/develop-augment-meter_3-4_C_80bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: develop-augment-meter
+    time_signature: 3/4
+    demo_tempo_bpm: 80
+    pickup_beats: 0
+    grace_notes_not_encoded: 0
+    provenance: 488 LESSON-REBUILD-1——按 483 读数重制（coord/runs/LESSON-READINGS-1/readings.yaml）：7 小节 3/4、共 21 拍 9 音（无装饰音、无延音线），FF58 3/4@0，速度/通道/力度沿 v1 原件（80 BPM、ch0、力度 80）；生成器 tools/build_from_readings.py
+    verification: coord/runs/LESSON-REBUILD-1/verification.json——独立对拍（tools/verify_from_readings.py，与生成器零共享代码）：逐音=读数（音高/起点/时值）、拍号事件序列、逐小节音符+休止=拍数、无同刻叠音、无空小节、元数据沿 v1 原件，11/11 检查 PASS
+    sound_check: not_performed
+    note: 音色未听核；status=generated_symbolic_checked 仅指与 483 读数对拍通过，最终确认须用户听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: develop-shift-rhythm
+    title: 实践2旋律移位并作节奏变化示例
+    concepts: [旋律移位, 节奏变化]
+    printed_page: 29
+    pdf_page: 34
+    source_image: source/pages/pdf-034_book-029.png
+    excerpt: P29 编创实践·即兴四 旋律移位并作节奏变化（1=C 4/4，图面 4 小节：1 3 2 5｜3 6 5 -｜4 6 4 5 i̇｜6̣ 2̇. i̇ -；第 4 小节首 6 带低八度点）
+    file: assets/midi/develop-shift-rhythm_yiwei1_C_80bpm.mid
+    status: transcribed_unverified
+    superseded_by: develop-shift-rhythm-v2
+    defect_note: 483 LESSON-READINGS-1 对拍差异（coord/runs/LESSON-READINGS-1/REPORT.md §4）——1 处八度差（第 4 小节的 6̣，页面带低八度点）与 1 处起点差（逐对见 coord/runs/LESSON-READINGS-1/diff.json），其余逐音一致。资产保留作历史工件，不再消费
+  - id: develop-shift-rhythm-v2
+    title: 实践2旋律移位并作节奏变化示例（v2 读数重制版）
+    concepts: [旋律移位, 节奏变化]
+    printed_page: 29
+    pdf_page: 34
+    source_image: source/pages/pdf-034_book-029.png
+    excerpt: P29 编创实践·即兴四 旋律移位并作节奏变化（1=C 4/4，图面 4 小节：1 3 2 5｜3 6 5 -｜4 6 4 5 i̇｜6̣ 2̇. i̇ -；第 4 小节首 6 带低八度点）
+    file: assets/midi/develop-shift-rhythm_yiwei1_C_80bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: develop-shift-rhythm
+    time_signature: 4/4
+    demo_tempo_bpm: 80
+    pickup_beats: 0
+    grace_notes_not_encoded: 0
+    provenance: 488 LESSON-REBUILD-1——按 483 读数重制（coord/runs/LESSON-READINGS-1/readings.yaml）：4 小节 4/4、共 16 拍 15 音（无装饰音、无延音线），FF58 4/4@0，速度/通道/力度沿 v1 原件（80 BPM、ch0、力度 80）；生成器 tools/build_from_readings.py
+    verification: coord/runs/LESSON-REBUILD-1/verification.json——独立对拍（tools/verify_from_readings.py，与生成器零共享代码）：逐音=读数（音高/起点/时值）、拍号事件序列、逐小节音符+休止=拍数、无同刻叠音、无空小节、元数据沿 v1 原件，11/11 检查 PASS
+    sound_check: not_performed
+    note: 音色未听核；status=generated_symbolic_checked 仅指与 483 读数对拍通过，最终确认须用户听核；入模板/装置消费链前需过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: reference-sanshilipu-melody
+    title: 三十里铺前两句原旋律
+    concepts: [节奏参照的原曲语境]
+    printed_page: 30
+    pdf_page: 35
+    source_image: source/pages/pdf-035_book-030.png
+    excerpt: P30 三十里铺（陕西民歌）前两句 8 小节（1=C 2/4：1̇2̇2̇｜5̇1̇6｜5.6 5 2｜5 - 重复两次；歌词“提起个家来家有名，家住绥德三十里铺村”）
+    file: assets/midi/reference-sanshilipu-melody_first8_C_80bpm.mid
+    status: transcribed_unverified
+    superseded_by: reference-sanshilipu-melody-v2
+    defect_note: SEED-MIDI-FIX-1——bar3 末两音 onset 晚一拍（5.0/5.5 错为 6.0/6.5）且 bar4 二分音与错位音同刻同音高碰撞（transcribe_batch4.py 节拍累加缺陷）；资产保留作历史工件，不再消费
+  - id: reference-sanshilipu-melody-v2
+    title: 三十里铺前两句原旋律（v2 节拍修正版）
+    concepts: [节奏参照的原曲语境]
+    printed_page: 30
+    pdf_page: 35
+    source_image: source/pages/pdf-035_book-030.png
+    excerpt: P30 三十里铺（陕西民歌）前两句 8 小节（1=C 2/4：1̇2̇2̇｜5̇1̇6｜5.6 5 2｜5 - 重复两次；歌词“提起个家来家有名，家住绥德三十里铺村”）
+    file: assets/midi/reference-sanshilipu-melody_first8_C_80bpm_v2.mid
+    status: generated_symbolic_checked
+    supersedes: reference-sanshilipu-melody
+    time_signature: 2/4
+    demo_tempo_bpm: 80
+    provenance: SEED-MIDI-FIX-1 重制——onset/时值锚定 checked 参照 sanshilipu-first8_rhythm-only_GM37_80bpm.mid（每句 0,0.5,1.5,2.0,2.5,3.5,4.0,4.75,5.0,5.5,6.0 ×2），音高取目录符号读数（1̇=72 2̇=74 5̇=79 6=69 5=67 2=62，bar4 末音二分）；生成器 tools/build_reference_melody_v2.py
+    verification: coord/runs/SEED-MIDI-FIX-1/verification_v2.json——独立对拍（tools/verify_reference_melody_v2.py）：对 checked 节奏版逐音 onset 断言+目录符号断言+总拍 16.0 断言，10/10 PASS
+    sound_check: not_performed
+    note: 音区候选（八度点读法）与最终音色仍待用户经 459 重渲听核裁定（SEED-MIDI-FIX-1 目标 4/5）；入模板/装置消费链前已过对拍门（coord/rulings/2026-11-21-unverified-transcription-gate.md）
+  - id: reference-sanshilipu-rhythm
+    title: 三十里铺前两句节奏
+    concepts: [八小节节奏参照]
+    printed_page: 30
+    pdf_page: 35
+    source_image: source/pages/pdf-035_book-030.png
+    excerpt: 前两句 8 小节（2/4、16 拍、22 音），只有节奏，不含原曲音高；节奏例，同音占位 C4（60）
+    file: assets/midi/sanshilipu-first8_rhythm-only_GM37_80bpm.mid
+    status: generated_symbolic_checked
+    time_signature: 2/4
+    source_tempo_text: 慢
+    source_tempo_bpm: null
+    demo_tempo_bpm: 80
+    pickup_beats: 0
+    instrument_hint: placeholder_C4_channel_10
+    pitch_placeholder: "C4 (MIDI 60)"
+    provenance: 589 LESSON-RHYTHM-AUDIO-1——音高正常化：节奏/时值/小节/起点/拍号/速度逐音不变，仅 MIDI 音高 37→60（C4 同音占位；文件名沿用历史 GM37 记号）；与 589 新增条目 sanshilipu-first-two-phrases-rhythm 为同一 MIDI（本条保留作 design.v1 的 music_region 定位条目）
+    verification: coord/runs/589-LESSON-RHYTHM-AUDIO-1/after/verification_589.json——独立对拍（verify_589_rhythm_pitch.py，与重写工具零共享代码）：22 音 onset/时值=seed-midi-manifest expected_notes、pitch 全 60；SMF 拍号 2/4、80 BPM、EOT 16 拍，PASS
+    sound_check: not_performed
+    note: 鼓键位和80BPM为演示设定（589 起音高为同音占位 C4）；音源仍需实际装载并听核
+
+  # 589 LESSON-RHYTHM-AUDIO-1：实践三（s18）参照节奏的运行时 ref 条目。id 即
+  # lesson-document/course.go 的 reference_key（sanshilipu-first-two-phrases-rhythm）；
+  # 与上一条 reference-sanshilipu-rhythm 指向同一 MIDI（历史/design 定位条目保留）。
+  # 加入本目录后 scripts/lesson_render_materials.py 才能把它纳入试听渲染与审计。
+  - id: sanshilipu-first-two-phrases-rhythm
+    title: 三十里铺前两句参照节奏（实践三参照键）
+    concepts: [八小节节奏参照]
+    printed_page: 30
+    pdf_page: 35
+    source_image: source/pages/pdf-035_book-030.png
+    excerpt: 实践三参照节奏：前两句 8 小节（2/4、16 拍、22 音），只有节奏、不含原曲音高；节奏例，同音占位 C4（60）
+    file: assets/midi/sanshilipu-first8_rhythm-only_GM37_80bpm.mid
+    status: generated_symbolic_checked
+    time_signature: 2/4
+    demo_tempo_bpm: 80
+    pickup_beats: 0
+    instrument_hint: placeholder_C4_channel_10
+    pitch_placeholder: "C4 (MIDI 60)"
+    provenance: 589 LESSON-RHYTHM-AUDIO-1——ref 键=课程 s18 的 reference_key；同一 MIDI 由 reference-sanshilipu-rhythm 历史条目承载（音高已按 589 统一为 C4 占位）。本条目只为试听渲染/审计寻址而补，不改课程文档
+    verification: coord/runs/589-LESSON-RHYTHM-AUDIO-1/after/verification_589.json——独立对拍：22 音 onset/时值=seed-midi-manifest expected_notes、pitch 全 60；SMF 拍号 2/4、80 BPM、EOT 16 拍，PASS
+    sound_check: not_performed
+    note: 节奏例，同音占位 C4（60）；MIDI 仍在 GM 打击乐通道 10（仅作节奏听辨）；试听 wav 由 513/589 装置（scripts/lesson_render_materials.py）产出，音色未听核

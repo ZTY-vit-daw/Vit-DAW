@@ -1,0 +1,23 @@
+# 477 TIMBRE-EAR-GATE-DEVICE-1：耳朵可用性门的渲染装置（复用勘察 → 最小扩展 → DryRun；零栈）
+- 发卡：GLM-5.4 / ZCode PC 主管决策流（2026-11-23 晚窗会话）/ 2026-11-23
+- 派发确认：已确认——同 476（用户 2026-11-23 晚窗提出音色模仿实验；主管裁定先过「耳朵可用性门」）。本卡只交付装置与 DryRun；**真栈跑腿由 lead 在租约窗口内执行，不在本卡执行范围**。
+- 验收负责人：GLM-5.4 PC 主管决策流
+- 优先级 / 预估 / 依赖：P2（实验线） / 零栈约 1–2 小时 / 无依赖（与 476 并行；本卡只产出 WAV 与 manifest）
+- 目标：在 473 装置同族上补齐耳朵门需要的两种渲染——**(a) 批量预设渲染**（同一刺激，每预设一个 WAV）与 **(b) 单参数扫描**（固定基底预设，覆盖单个参数到若干值后各渲染一次），并产出可供 476 分析器消费的 manifest。
+- 文件域（仅此两件，新建）：`scripts/timbre_ear_gate_device.py`、`scripts/run_timbre_ear_gate_smoke.ps1`；勘察笔记 `coord/runs/TIMBRE-EAR-GATE-DEVICE-1/RECON.md`。**不得修改** `scripts/presetlib473_keys_apply_render.py`、`scripts/run_presetlib473_keys_apply_render_smoke.ps1` 及任何既有脚本。
+- 并行与资源：worktree `D:/Vit_DAW_wt_pc477`、分支 `pc477-eargate`；不启栈、零 LLM；与 476 文件域不相交（476 在 `scripts/timbre_ear/`）。
+- 验收标准：
+  1. **先勘察后动手**：读 `scripts/presetlib473_keys_apply_render.py`（Leg S = Surge XT `.fxp` 经 459/467 通道：capture live surface → `vitsrcpreset` transcript + plan → typed writes + readback verify → 同段离线渲染）与其 ps1 生命周期脚本，把可复用的函数（装载预设、typed 写参、回读校验、构建旋律段、离线渲染、电平判定）及其行号写进 `RECON.md`；同时从 `agent/internal/instruments/adapters/surge-xt.manifest.json` 的别名表里选出扫描候选参数 id（滤波器 1 截止频率、放大器包络起音、振荡器失谐或 unison 宽度），**以 manifest 别名为准**。
+  2. `scripts/timbre_ear_gate_device.py` 通过 **import 复用** 473 装置的函数，两种模式：
+     - `--mode library`：`--catalog <json>`（默认 473 的 `coord/runs/PRESET-LIB-KEYS-1/catalog/surge_keyboard_shortlist.json`）、`--limit N`、`--stimulus sustain|melody` → 每预设一个 WAV，落 `<artifacts>/ear_gate/library/<preset_slug>.wav`；
+     - `--mode sweep`：`--base-preset <.fxp 路径>`、`--param <param id>`、`--values 0,0.25,0.5,0.75,1`、`--stimulus ...` → 每个值：载入基底预设 → 单参 typed 写入 → 回读校验 |delta| ≤ 1e-3 → 渲染 → `<artifacts>/ear_gate/sweeps/<param>/<value>/render.wav`。
+     - `--stimulus`：`melody` = 473/459 既有的 22 音旋律段（原样复用）；`sustain` = 单音（E4，3 秒，固定力度）——若装置的音符列表是参数化的就直接传入，否则停下上报。
+     - 每项产出写进 `manifest.json`（schema `timbre_ear_gate_manifest.v0`）：`items[]` = {id, kind = library|sweep, preset, param, value, stimulus, wav, render_verdict = NON-SILENT|SILENT, class = observation|command_defect|environment}。单项 command_defect 时矩阵继续、最终 exit 4；environment → exit 2；全部完成 → exit 0。
+  3. `scripts/run_timbre_ear_gate_smoke.ps1`：473 ps1 的同族兄弟脚本，**逐字复用**其 442 lease 门（`-LeaseOwner`/`-LeaseCard` 必填、空值 fail-closed）、351 隔离（`VIT_DAW_USER_CONFIG_DIR`）、recents 快照与强制还原、teardown 全零核对；`-DryRun` 只做参数校验与计划打印。
+  4. 零栈验收命令与期望：`python -m py_compile scripts/timbre_ear_gate_device.py` exit 0；`python scripts/timbre_ear_gate_device.py --help` exit 0；ps1 `-DryRun`（library 模式、limit=2）exit 0；ps1 `-DryRun`（sweep 模式、1 参 3 值）exit 0；DryRun 全程**不连接 ZMQ、不启动任何进程**（DryRun 输出里须有 `stack NOT started` 字样，且不得出现监听端口）。
+  5. 实现分支上形成一个 commit（消息含卡 ID 477），**不合入 main、不 push**。
+- 停止条件：473 装置没有可复用的「单参覆盖」入口、且不修改 473 文件就无法实现 → 停下，在 `RECON.md` 写明缺口与最小改法建议，不扩域修补；DryRun 需要连接栈才能通过 → 停下上报；ps1 纪律段无法逐字复用 → 停下上报。
+- 领取：2026-11-23 晚窗 / 领取时本地 main `a5dae8db`（origin 未同步：main 领先 188，push 候用户裁定）/ owner = GLM-5.3-Flash `flash-worker` · PC · ZCode 主管子代理 `eargate477` / 分支 `pc477-eargate` / worktree `D:/Vit_DAW_wt_pc477`
+- 回执：flash-worker `eargate477`，2026-11-23 晚窗；零栈。分支 `pc477-eargate` 三提交（`0c017463` / `436744c7` / `26a6efd1`）：`scripts/timbre_ear_gate_device.py`（992 行）、`scripts/run_timbre_ear_gate_smoke.ps1`（675 行，UTF-8 BOM）、`coord/runs/TIMBRE-EAR-GATE-DEVICE-1/RECON.md`（130 行）。RECON：复用 473 的 `build_fixture` 169-206、`capture_param_surface` 231-236、`write_param_normalized` 239-269（单参覆盖入口存在）、`run_vitsrcpreset` 755-760、`wav_max_abs` 146-162；扫描参数 `a_env1_attack`（别名→2005836581）、`a_filter1_cutoff`（需按面行 name 匹配）；失谐/unison 宽度不在 manifest，替代 `a_drift`。首轮按停止条件停报 sustain（473 音符表为模块常量）；主管裁定经模块属性覆盖实现、不改 473 文件，续任落地。子代理用量：两轮合计约 700 万 token / 65 次工具调用 / 1400 秒。
+- 验收：**零栈段 PASS**，GLM-5.4 主管 2026-11-23。主管复跑：`py_compile` 0、`--help` 0、DryRun library（melody / sustain）0、DryRun sweep（melody / sustain）0、`--self-check-stimulus` 0（9 checks）；DryRun 后 7878/5555/5556 无监听；按花括号配对核对 ps1 九个共有函数（含 442 租约门 `Get-StackLeaseVerdict` 75 行）与 473 逐字一致；473 两文件零改动。合入 main `693137eb`。**真栈跑腿未做**（留 lead 租约窗口：library + sweep 渲染 → 476 分析器 → 用户听感核对）。
+- 续任（独奏契约，2026-11-23 晚窗收工前）：主管发现耳朵门渲染走全工程 `start_render`、鼓轨混入（473 窗三段 LISTENING WAV 喂 476 分析器结果几乎相同即此因）。续任交付 `7f1085cc`：夹具 XML 只保留承载刺激 clip 的轨「我的八小节主题」（移除辅助律动、我的旋律、参考与示范、我的成曲版本四轨）；`use_master_plugins=false`；运行期移除目标轨非内建件并记 `removed_fx`；渲染前 `assert_solo_state()`。manifest 新增 `render_scope: solo_target`、`use_master_plugins`、`removed_fx`。主管复跑：`--self-check-stimulus` exit 0（21 checks）、DryRun library(sustain) 与 sweep(melody) exit 0、均含 `stack NOT started`；473 两文件零改动。合入 main。**未做边界**：FX 移除、关总线效果、渲染前断言三步属运行期行为，零栈不证，待 lead 真栈窗口验证。

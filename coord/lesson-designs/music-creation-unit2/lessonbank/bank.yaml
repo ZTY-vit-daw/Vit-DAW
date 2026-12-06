@@ -1,0 +1,397 @@
+# 519 LESSONBANK-CONTENT-1（课程线 D-4）：模拟课客观题内容卷。
+# schema 与加载三验：505 LESSONBANK-1 的 agent/internal/lessonbank（vit.lesson_question_bank.v0）。
+# 形态沿 testdata/unit2-sample-bank.yaml；题干措辞=LESSON-V2-DRAFT 定稿原样；
+# 答案登记值=「预期值」，出处逐题写在行尾注释（清单 §3 S 行 + 定稿逐板块出题），
+# 实际答案由加载三验按程序复算并比对（P4：LLM 不选谱例、不定题型、不写答案）。
+#
+# 覆盖：S1–S11 全部十一个知识点；清单 §2 题型行全部七种——
+#   ①选择题·听一段 ②选择题·听辨两条（甲、乙） ③选择题·看谱 ④选择题·听且同时出节拍器拍点
+#   ⑤谱面点选·点出所有满足条件的音 ⑥谱面点选·点出长的那一个音 ⑦谱面点选·点出最高与最低的音
+#   （另有 ⑧点出句首出现次数最多的音=s8 核心音题；七种口径的逐项对照见 run 目录覆盖表）
+# 负例：bank-negative-check.yaml（故意错答一处，验证三验拦截；不入本卷，否则整卷被拒）。
+# 高亮：521 LESSONBANK-ADDITIVE-1 已落字段（Question.highlight，可选；逐音集合口径=
+#   本目录 unit2-highlight-annex.yaml 逐条并入各题 highlight 行；无字段=整窗 fallback，
+#   D1 冻结口径不变；window_bars/click_answer_set 的集合由程序在加载/载荷时计算）。
+# S12《怀念战友》《小草》只讲不设题（清单 S12 行），展示条目另卷 unit2-s12-display.yaml。
+#
+# 原装不下四题（519 如实列报、未擅自凑装）已由 521 LESSONBANK-ADDITIVE-1 以纯
+# additive 规则/题型落地（只增不改，既有 28 题行为零变化，加载 [5] 高亮门新增）：
+#   - S2 备用《小白菜》下行级进主导 → 新规则 step_direction_dominant（519 §C G1）；
+#   - S2 点选「点出所有下行级进的音」 → 新规则 click_step_notes + direction 参数（§C G2）；
+#   - S3 备用术语题 → 新规则 leap_size_terminology + 新题型 choice_text（§C G3）；
+#   - S10 备用甲乙听辨「哪一条有大跳」 → 新规则 large_leap_pair_pick（§C G4）。
+schema_version: vit.lesson_question_bank.v0
+bank_id: unit2-content-519
+title: 模拟课客观题内容卷（旋律写作·教材第二单元；519 D-4 起草，521 additive 扩卷）
+# 听核门：P1 已过（2026-11-25 用户听核 19/19 旋律全过，含本卷全部材料）；
+# 本字段为 505 留位字段、本轮不参与拦截，取值沿用 505 样例卷的保守缺省。
+default_listen_gate: unverified
+questions:
+  # ---- S1 同音反复（《我向党来唱支歌》主用；点选 8；备用《烈士墓前》） ----
+  - id: s1-main-uniform-listen
+    knowledge_point: s1
+    type: choice_listen
+    prompt: 听开头四个音，音高是哪种情况？
+    options: {A: 逐个升高, B: 一样高, C: 逐个降低}
+    materials:
+      - {ref: pitch-repeat-v2, bars: [1, 4]}
+    rule: {name: first_notes_pitch_relation, params: {count: 4}}
+    registered_answer: B   # 预期值 B；出处：清单 S1 行「主用听辨题答案 B」+ 定稿板块一知识点 1 出题 1；复算口径：开头 4 音=5 5 5 5 同高（first_notes_pitch_relation count=4）
+    equivalent_question: s1-equiv-lieshimuqian-listen
+    hint: 再听一遍开头：这四个音是往上走、往下走，还是停在一个高度？
+    highlight: {mode: note_ordinals, material: pitch-repeat-v2, bars: [1, 4], ordinals: [1, 2, 3, 4]}   # 519 annex（定稿：老师高亮开头四个音说「这四个音一样高」）
+  - id: s1-click-same-as-previous
+    knowledge_point: s1
+    type: score_click
+    prompt: 点出所有「和前一个音一样高」的音。
+    materials:
+      - {ref: pitch-repeat-v2, bars: [1, 4]}
+    rule: {name: click_same_as_previous}
+    registered_click: {count: 8}   # 预期值 8；出处：清单 S1 行「点选题答案 8 个」+ 定稿板块一知识点 1 出题 2；复算口径：段内与前音同高的音（含跨小节线，口径一），15 音 14 对中同高 8 处
+    hint: 逐个音对着看：哪个音和它前面那个音一样高？
+    highlight: {mode: click_answer_set, material: pitch-repeat-v2, bars: [1, 4]}   # 519 annex（讲解对象=点选答案集合 8 处）
+  - id: s1-equiv-lieshimuqian-listen
+    knowledge_point: s1
+    type: choice_listen
+    prompt: 听开头三个音，音高是哪种情况？
+    options: {A: 逐个升高, B: 一样高, C: 逐个降低}
+    materials:
+      - {ref: pitch-repeat-lieshimuqian, bars: [1, 1]}
+    rule: {name: first_notes_pitch_relation, params: {count: 3}}
+    registered_answer: B   # 预期值 B；出处：清单 S1 行「备用题答案 B」+ 定稿板块一知识点 1 出题 3；复算口径：第 1 小节 3 音=5 5 5 同高（count=3）。【登记差异，见对账附表行 4】定稿写「问法同第 1 题」（四个音）；烈士墓前第 1 小节仅 3 音、第 4 音已换 6，四音窗复算题不适定（fail-closed）→ 按 count=3、播放区间=第 1 小节登记，待主管裁
+    hint: 再听一遍开头：这三个音是往上走、往下走，还是停在一个高度？
+    highlight: {mode: note_ordinals, material: pitch-repeat-lieshimuqian, bars: [1, 1], ordinals: [1, 2, 3]}   # 519 annex（同口径平移到备用材料第 1 小节 5 5 5）
+  # ---- S2 级进（《哆来咪》主用；备用《小白菜》下行主导与级进点选=521 additive 落地） ----
+  - id: s2-main-step-up-listen
+    knowledge_point: s2
+    type: choice_listen
+    prompt: 《哆来咪》取第一句，相邻的音怎么走？
+    options: {A: 一个音挨一个音往上走, B: 停在同一高度, C: 跳得很远}
+    materials:
+      - {ref: pitch-step-up-v2, bars: [1, 4]}
+    rule: {name: step_motion_dominant}
+    registered_answer: A   # 预期值 A；出处：清单 S2 行「主用答案 A」+ 定稿板块一知识点 2 出题 1；复算口径：第一句 6 对=上行级进 5（5→1 为下行五度大跳 1 对），级进主导且 5 对级进全上行 → A；610 修正三句首音八度（第 1/5/9 小节 67/69/71）后复算确认：级进仍 5/6 对、仅唯一大跳由上行四度变下行五度，登记值 A 不变；主用默认取第一句（无变化音，定稿材料状态行）
+    equivalent_question: s2-equiv-step-down-listen   # 521 接线：备用题原装不下、本卡落地后补注（登记面，不改三验/复算/载荷行为）
+    hint: 盯着谱子再听：每个音比前一个高一点点，还是低一点点？
+    highlight: {mode: teacher_choice, material: pitch-step-up-v2, bars: [1, 4], object: 相邻的两个音（级进）, ordinals: [2, 3]}   # 519 annex 建议默认（定稿只说「高亮相邻的两个音」，未定死哪一对）
+  # ---- S2 备用《小白菜》下行主导 + 级进点选（521 additive；519 §C G1/G2） ----
+  - id: s2-equiv-step-down-listen
+    knowledge_point: s2
+    type: choice_listen
+    prompt: 《小白菜》怎么走？
+    options: {A: 一个音挨一个音往下走, B: 往上走, C: 一样高}
+    materials:
+      - {ref: pitch-step-down, bars: [1, 4]}
+    rule: {name: step_direction_dominant}
+    registered_answer: A   # 预期值 A；出处：定稿板块一知识点 2 出题 2「《小白菜》怎么走？A 一个音挨一个音往下走 B 往上走 C 一样高。答案 A」+ 519 §C G1；复算口径：段内 18 对=同音 5／级进 9（全下行、上行 0）／小跳 1／大跳 3，同音不过半、级进≥半且全下行 → A（新规则 additive：同音过半→C；级进≥半全下行→A；级进≥半全上行→B；否则题不适定）
+    hint: 盯着谱子再听：每个音比前一个高一点点，还是低一点点？
+  - id: s2-click-step-notes
+    knowledge_point: s2
+    type: score_click
+    prompt: 点出所有下行级进的音。
+    materials:
+      - {ref: pitch-step-down, bars: [1, 4]}
+    rule: {name: click_step_notes, params: {direction: -1}}
+    registered_click: {count: 9}   # 预期值 9；出处：定稿板块一知识点 2 出题 3「点出所有上行级进 / 下行级进；答案由程序算，五声音阶的 6—1、3—5 按教材计入级进」+ 519 §C G2；复算口径：段内下行级进对的后音集合（五声三度计入级进、口径二；寻址与大跳落音/同音反复一致=后音），小白菜级进 9 处全下行 → 9；上行变体由同规则 direction=1 支持（本材料上行 0，无实例）
+    hint: 逐个音对着看：哪些音和前一个音挨着走、方向朝下？
+  # ---- S3 跳进（《东方之珠》主用；点选 9；备用术语题=521 additive 落地） ----
+  - id: s3-main-large-leap-listen
+    knowledge_point: s3
+    type: choice_listen
+    prompt: 《东方之珠》取一句，和前面的例子比，相邻两音的距离怎么样？
+    options: {A: 隔得很远，有大跳, B: 很近，一个音挨一个音}
+    materials:
+      - {ref: pitch-large-leap-v2, bars: [0, 4]}
+    rule: {name: large_leap_presence}
+    registered_answer: A   # 预期值 A；出处：清单 S3 行「主用答案 A」+ 定稿板块一知识点 3 出题 1；复算口径：弱起+4 小节内大跳（四度及以上）≥1（弱起跨界对计入相邻，口径一）
+    equivalent_question: s3-equiv-leap-terminology   # 532 E-2 窗补链（521 additive 术语题；缺此链则生产绑定派生缺 s3，lesson/start bank_integrity）
+    hint: 听着像走路还是像跨大步？
+    highlight: {mode: teacher_choice, material: pitch-large-leap-v2, bars: [0, 4], object: 一处大跳及其准备音, ordinals: [1, 2]}   # 519 annex 建议默认（首对=弱起→第 1 小节首音的四度，准备音=弱起音）
+  - id: s3-click-large-leap-landings
+    knowledge_point: s3
+    type: score_click
+    prompt: 在《东方之珠》里点出所有大跳的后一个音。
+    materials:
+      - {ref: pitch-large-leap-v2, bars: [0, 4]}
+    rule: {name: click_large_leap_landings}
+    registered_click: {count: 7}   # 预期值 7；2026-12-05 用户裁定 bar1 onset2 59→71 后，v2 读数复算大跳后音 7 处（原 483 读数 9 处；59→71 消除 2 处大跳）；复算口径：大跳（四度及以上）后音集合，弱起对计入
+    hint: 大跳就是隔得很远的两个音：找后面落下的那一个。
+    highlight: {mode: click_answer_set, material: pitch-large-leap-v2, bars: [0, 4]}   # 519 annex（点选答案集合 9 处落音）
+  # ---- S3 备用术语题（521 additive；519 §C G3：无材料规则 + choice_text 题型） ----
+  - id: s3-equiv-leap-terminology
+    knowledge_point: s3
+    type: choice_text
+    prompt: 三度的跳进叫什么，四度及以上叫什么？
+    options: {A: 小跳、大跳, B: 大跳、小跳}
+    rule: {name: leap_size_terminology}
+    registered_answer: A   # 预期值 A；出处：定稿板块一知识点 3 出题 2「三度的跳进叫什么，四度及以上叫什么？A 小跳、大跳 B 大跳、小跳。答案 A」+ 519 §C G3；复算口径：无材料术语题，键与语义的映射在程序侧（教材口径：三度=小跳、四度及以上=大跳 → 规范键 A），复算恒 A，登记值必须与之一致
+    hint: 回忆教材的说法：小跳和大跳，各是隔几度的跳进？
+  # ---- S4 均分（听辨两条主用 + 等价听辨两条 + 看谱并排三小节） ----
+  - id: s4-main-uniform-pair
+    knowledge_point: s4
+    type: choice_listen_pair
+    prompt: 听两条节奏（甲先放，乙后放）：甲 = 均分节奏例第 3 小节，乙 = 前长后短节奏例第 3 小节。哪一条里每个音的长短都一样？
+    options: {A: 甲, B: 乙}
+    materials:
+      - {ref: rhythm-even, bars: [3, 3]}
+      - {ref: rhythm-long-short-v2, bars: [3, 3]}
+    rule: {name: uniform_bar_identification}
+    registered_answer: A   # 预期值 A（甲）；出处：清单 S4 行「听辨两条答案甲」+ 定稿板块二知识点 4 出题 1；复算口径：甲=四个四分等时值（均分候选恰 1 个）
+    equivalent_question: s4-equiv-uniform-pair
+    hint: 再听一遍，跟着每个音点一下头，看步子是不是一样大。
+    highlight: {mode: window_bars, material: rhythm-even, bars: [3, 3]}   # 519 annex（高亮甲那一小节「每个音都一样长」；集合=程序按窗计算）
+  - id: s4-equiv-uniform-pair
+    knowledge_point: s4
+    type: choice_listen_pair
+    prompt: 听两条节奏（甲先放，乙后放）：甲 = 均分节奏例第 4 小节，乙 = 前短后长节奏例第 1 小节。哪一条里每个音的长短都一样？
+    options: {A: 甲, B: 乙}
+    materials:
+      - {ref: rhythm-even, bars: [4, 4]}
+      - {ref: rhythm-short-long-v2, bars: [1, 1]}
+    rule: {name: uniform_bar_identification}
+    registered_answer: A   # 预期值 A（甲）；出处：定稿板块二知识点 4 出题 2「备用（等价题·听辨两条）：甲 = 均分第 4 小节，乙 = 前短后长第 1 小节…答案：甲」；复算口径：甲=八个八分等时值，乙=0.5/0.5/3 不均分（均分候选恰 1 个）
+    hint: 再听一遍，跟着每个音点一下头，看步子是不是一样大。
+    highlight: {mode: window_bars, material: rhythm-even, bars: [4, 4]}   # 519 annex（同口径平移到备用甲）
+  - id: s4-score-uniform-bar
+    knowledge_point: s4
+    type: choice_score
+    prompt: 三小节并排看，哪一小节是均分节奏？
+    options: {A: 第一小节, B: 第二小节, C: 第三小节}
+    materials:
+      - {ref: rhythm-even, bars: [2, 2]}
+      - {ref: rhythm-long-short-v2, bars: [1, 1]}
+      - {ref: rhythm-short-long-v2, bars: [1, 1]}
+    rule: {name: uniform_bar_identification}
+    registered_answer: A   # 预期值 A（第一小节）；出处：清单 S4 行「看谱题答案第一小节」+ 定稿板块二知识点 4 出题 3；复算口径：三候选中均分恰 1 个（两二分等时值）
+    hint: 看每个音站的地方：哪一小节的音隔得完全一样远？
+    highlight: {mode: window_bars, material: rhythm-even, bars: [2, 2]}   # 519 annex（讲解对象=正确项第一小节）
+  # ---- S5 前长后短（主用第 1 小节；备用第 3 小节；点选长音） ----
+  - id: s5-main-long-short-listen
+    knowledge_point: s5
+    type: choice_listen
+    prompt: 听前长后短节奏例第 1 小节，长的音在前面还是后面？
+    options: {A: 前面长、后面短, B: 前面短、后面长, C: 每个音一样长}
+    materials:
+      - {ref: rhythm-long-short-v2, bars: [1, 1]}
+    rule: {name: long_short_position}
+    registered_answer: A   # 预期值 A；出处：清单 S5 行「主用答案 A」+ 定稿板块二知识点 5 出题 1；复算口径：首音 3 拍 > 末音 0.5 拍（长前短后）。第 4 小节未放大取证，出题不用（清单 P1、505 卷注）
+    equivalent_question: s5-equiv-long-short-listen
+    hint: 再听一遍：是先拖一个长音，再蹦出两个短音吗？
+    highlight: {mode: note_ordinals, material: rhythm-long-short-v2, bars: [1, 1], ordinals: [1]}   # 519 annex（高亮第 1 个音并数拍「1、2、3，然后两个短音」）
+  - id: s5-equiv-long-short-listen
+    knowledge_point: s5
+    type: choice_listen
+    prompt: 听前长后短节奏例第 3 小节，长的音在前面还是后面？
+    options: {A: 前面长、后面短, B: 前面短、后面长, C: 每个音一样长}
+    materials:
+      - {ref: rhythm-long-short-v2, bars: [3, 3]}
+    rule: {name: long_short_position}
+    registered_answer: A   # 预期值 A；出处：定稿板块二知识点 5 出题 2「备用（等价题·听）：听第 3 小节，问法与选项同上。答案 A」（第 3 小节主管已对页核实）；复算口径：首音 1.5 拍 > 末音 0.25 拍
+    hint: 再听一遍：是先拖一个长音，再蹦出两个短音吗？
+    highlight: {mode: note_ordinals, material: rhythm-long-short-v2, bars: [3, 3], ordinals: [1]}   # 519 annex（同口径平移到第 3 小节首音 1.5 拍）
+  - id: s5-click-longest
+    knowledge_point: s5
+    type: score_click
+    prompt: 在第 1 小节点出「长的那一个音」。
+    materials:
+      - {ref: rhythm-long-short-v2, bars: [1, 1]}
+    rule: {name: click_longest_note}
+    registered_click: {count: 1}   # 预期值 第 1 个音（计数 1）；出处：清单 S5 行「点选题答案第 1 个音」+ 定稿板块二知识点 5 出题 3（3 拍）；复算口径：段内最长音唯一（附点二分 3 拍=段内序 1）
+    hint: 哪个音站得最久？点它。
+    highlight: {mode: click_answer_set, material: rhythm-long-short-v2, bars: [1, 1]}   # 519 annex（点选答案集合=段内序 1）
+  # ---- S6 前短后长（主用第 1 小节；备用甲乙听辨；点选长音） ----
+  - id: s6-main-short-long-listen
+    knowledge_point: s6
+    type: choice_listen
+    prompt: 听前短后长节奏例第 1 小节，长的音在前面还是后面？
+    options: {A: 前面长、后面短, B: 前面短、后面长, C: 每个音一样长}
+    materials:
+      - {ref: rhythm-short-long-v2, bars: [1, 1]}
+    rule: {name: long_short_position}
+    registered_answer: B   # 预期值 B；出处：清单 S6 行「主用答案 B」+ 定稿板块二知识点 6 出题 1；复算口径：首音 0.5 拍 < 末音 3 拍（长后）
+    equivalent_question: s6-equiv-short-long-pair
+    hint: 再听一遍：开头是两个很快过去的短音，还是拖住的音？
+    highlight: {mode: note_ordinals, material: rhythm-short-long-v2, bars: [1, 1], ordinals: [3]}   # 519 annex（高亮最后那个音并数拍）
+  - id: s6-equiv-short-long-pair
+    knowledge_point: s6
+    type: choice_listen_pair
+    prompt: 哪一条是短音在前、长音在后？（甲先放，乙后放）
+    options: {A: 甲, B: 乙}
+    materials:
+      - {ref: rhythm-long-short-v2, bars: [1, 1]}
+      - {ref: rhythm-short-long-v2, bars: [1, 1]}
+    rule: {name: long_short_pair_pick}
+    registered_answer: B   # 预期值 B（乙）；出处：清单 S6 行「备用答案乙」+ 定稿板块二知识点 6 出题 2；复算口径：短前长后候选恰 1 个（乙：0.5/0.5/3）
+    hint: 先听开头：哪一条开头是很快过去的短音？
+    highlight: {mode: window_bars, material: rhythm-short-long-v2, bars: [1, 1]}   # 519 annex（讲解对象=正确项乙）
+  - id: s6-click-longest
+    knowledge_point: s6
+    type: score_click
+    prompt: 在第 1 小节点出「长的那一个音」。
+    materials:
+      - {ref: rhythm-short-long-v2, bars: [1, 1]}
+    rule: {name: click_longest_note}
+    registered_click: {count: 1}   # 预期值 第 3 个音（计数 1）；出处：清单 S6 行「点选题答案第 3 个音」+ 定稿板块二知识点 6 出题 3（3 拍）；复算口径：段内最长音唯一（附点二分 3 拍=段内序 3）
+    hint: 哪个音站得最久？点它。
+    highlight: {mode: click_answer_set, material: rhythm-short-long-v2, bars: [1, 1]}   # 519 annex（点选答案集合=段内序 3）
+  # ---- S7 切分（主用听+拍点〔拍点经内核出声属真栈腿 P3/S7〕；备用看谱） ----
+  - id: s7-main-syncopation-click-beat
+    knowledge_point: s7
+    type: choice_listen_click
+    prompt: 循环放切分节奏例第 1 小节（同时出节拍器拍点），拖长的那个音是从第几拍开始的？
+    options: {A: 第 1 拍, B: 第 2 拍, C: 第 3 拍}
+    materials:
+      - {ref: rhythm-syncopation-v2, bars: [1, 1]}
+    rule: {name: syncopated_note_start_beat}
+    registered_answer: B   # 预期值 B；出处：清单 S7 行「主用（听 + 拍点）答案 B，由音符起点算出」+ 定稿板块二知识点 7 出题 1；复算口径：段内最长音唯一（二分 2 拍=序 2），小节内起点 1.0 拍 → 第 2 拍（4/4 强拍位 {0,2}，弱拍起、越过第 3 强拍=切分在卷）
+    equivalent_question: s7-equiv-syncopation-score
+    hint: 跟着拍点数 1、2、3、4，听哪个音一直拖过了下一个拍点。
+    highlight: {mode: note_ordinals, material: rhythm-syncopation-v2, bars: [1, 1], ordinals: [2]}   # 519 annex（高亮二分音符「从弱拍开始、盖过强拍」）
+  - id: s7-equiv-syncopation-score
+    knowledge_point: s7
+    type: choice_score
+    prompt: 看切分节奏例第 1 小节，拖长的那个音是从第几拍开始的？
+    options: {A: 第 1 拍, B: 第 2 拍, C: 第 3 拍}
+    materials:
+      - {ref: rhythm-syncopation-v2, bars: [1, 1]}
+    rule: {name: syncopated_note_start_beat}
+    registered_answer: B   # 预期值 B；出处：定稿板块二知识点 7 出题 2「备用（等价题·看谱）：看第 1 小节，问法与选项同上。答案 B」；复算口径：同主用（最长音小节内起点 1.0 拍 → 第 2 拍）
+    hint: 跟着拍子数 1、2、3、4：哪个音从第 2 拍一直站过了第 3 拍？
+    highlight: {mode: note_ordinals, material: rhythm-syncopation-v2, bars: [1, 1], ordinals: [2]}   # 519 annex（同口径平移到看谱备用题）
+  # ---- S8 自由曲线（《二月里来》；备用看谱；点选核心音。装饰音不出题） ----
+  - id: s8-main-free-curve-listen
+    knowledge_point: s8
+    type: choice_listen
+    prompt: 听《二月里来》这一句，旋律的走向？
+    options: {A: 一直往上, B: 一直往下, C: 有上有下}
+    materials:
+      - {ref: contour-free-v2, bars: [1, 4]}
+    rule: {name: direction_change_class}
+    registered_answer: C   # 预期值 C；出处：清单 S8 行「主用答案 C（方向变化 ≥ 2）」+ 定稿板块三知识点 8 出题 1；复算口径：跳过同音对的方向事件翻转 14 次 ≥ 2。装饰音按 catalog 如实登记（grace_notes_not_encoded: 5；读数 grace_notes=[4,5,12,13,28]，dur=0 不进判定序列）——不出装饰音题，答案不计装饰音
+    equivalent_question: s8-equiv-free-curve-score
+    hint: 再听一遍，用手指在空中跟着音高画线：画出来是一条往一个方向去的直线吗？
+    highlight: {mode: window_bars, material: contour-free-v2, bars: [1, 2]}   # 519 annex（高亮前两小节「一会儿上一会儿下」；子窗集合=程序按窗计算）
+  - id: s8-equiv-free-curve-score
+    knowledge_point: s8
+    type: choice_score
+    prompt: 看谱：《二月里来》这一句，旋律的走向？
+    options: {A: 一直往上, B: 一直往下, C: 有上有下}
+    materials:
+      - {ref: contour-free-v2, bars: [1, 4]}
+    rule: {name: direction_change_class}
+    registered_answer: C   # 预期值 C；出处：定稿板块三知识点 8 出题 2「备用（等价题·看谱）：问法与选项同上」；复算口径：同主用（方向变化 14 ≥ 2）。装饰音不进判定序列（同主用注）
+    hint: 再听一遍，也看看谱：用手指跟着音高画线，是一条往一个方向去的直线吗？
+    highlight: {mode: window_bars, material: contour-free-v2, bars: [1, 2]}   # 519 annex（同口径平移到看谱备用题）
+  - id: s8-click-core-pitch
+    knowledge_point: s8
+    type: score_click
+    prompt: 点出句首出现次数最多的音（核心音）。
+    materials:
+      - {ref: contour-free-v2, bars: [1, 4]}
+    rule: {name: click_most_frequent_pitch}
+    registered_click: {pitch_degree: 2, pitch_octave: 0, count: 7}   # 预期值 核心音=2（出现 7 次）；出处：清单 S8 行「核心音点选题答案 2」+ 定稿板块三知识点 8 出题 3 + 板块三统计表「出现最多的音是 2（7 次）」；复算口径：段内（装饰音不计）出现最多且唯一的音高
+    hint: 数一数哪个音出现了最多次。
+    highlight: {mode: click_answer_set, material: contour-free-v2, bars: [1, 4]}   # 519 annex（核心音全部出现位 7 处）
+  # ---- S9 平直线（《乘胜追击》；备用看谱；点选同音 18） ----
+  - id: s9-main-flat-line-listen
+    knowledge_point: s9
+    type: choice_listen
+    prompt: 听《乘胜追击》这一句，音高是怎么走的？
+    options: {A: 大多停在同一个音上, B: 一个音挨一个音上下走, C: 上下大跳}
+    materials:
+      - {ref: contour-flat-v2, bars: [1, 8]}
+    rule: {name: flat_line_class}
+    registered_answer: A   # 预期值 A；出处：清单 S9 行「主用答案 A（同音过半）」+ 定稿板块三知识点 9 出题 1；复算口径：同音反复 18/23 对过半（含跨小节线 4 处，口径一）
+    equivalent_question: s9-equiv-flat-line-score
+    hint: 再听一遍：音高是在动，还是一直停在一个高度？
+    highlight: {mode: window_bars, material: contour-flat-v2, bars: [1, 2]}   # 519 annex（高亮前两小节「一直在 3 上」；子窗集合=程序按窗计算）
+  - id: s9-equiv-flat-line-score
+    knowledge_point: s9
+    type: choice_score
+    prompt: 看谱：《乘胜追击》这一句，音高是怎么走的？
+    options: {A: 大多停在同一个音上, B: 一个音挨一个音上下走, C: 上下大跳}
+    materials:
+      - {ref: contour-flat-v2, bars: [1, 8]}
+    rule: {name: flat_line_class}
+    registered_answer: A   # 预期值 A；出处：定稿板块三知识点 9 出题 2「备用（等价题·看谱）：问法与选项同上」；复算口径：同主用（同音 18/23 过半）
+    hint: 再听一遍，也看看谱：音高是在动，还是一直停在一个高度？
+    highlight: {mode: window_bars, material: contour-flat-v2, bars: [1, 2]}   # 519 annex（同口径平移到看谱备用题）
+  - id: s9-click-same-as-previous
+    knowledge_point: s9
+    type: score_click
+    prompt: 点出所有「和前一个音一样高」的音。
+    materials:
+      - {ref: contour-flat-v2, bars: [1, 8]}
+    rule: {name: click_same_as_previous}
+    registered_click: {count: 18}   # 预期值 18；出处：清单 S9 行「点选题答案 18」+ 定稿板块三知识点 9 出题 3（小节内 14 个，跨小节线 4 个）；复算口径：段内与前音同高的音（口径一含跨小节线）
+    hint: 逐个音对着看：哪个音和它前面那个音一样高？
+    highlight: {mode: click_answer_set, material: contour-flat-v2, bars: [1, 8]}   # 519 annex（点选答案集合 18 处）
+  # ---- S10 平缓进行（《早晨的问候》；备用甲乙听辨=521 additive 落地；点选最高最低） ----
+  - id: s10-main-smooth-range-listen
+    knowledge_point: s10
+    type: choice_listen
+    prompt: 听《早晨的问候》这一句，最高和最低的音离得远吗？
+    options: {A: 很近，在五度以内, B: 很远}
+    materials:
+      - {ref: contour-smooth, bars: [0, 4]}
+    rule: {name: range_within_fifth}
+    registered_answer: A   # 预期值 A；出处：清单 S10 行「主用答案 A（音域不超过五度）」+ 定稿板块三知识点 10 出题 1（483 读数显示句内有一处五度跳进，故不出「有没有跳得很远的音」）；复算口径：最高−最低=7 半音（五度）≤ 7
+    equivalent_question: s10-equiv-large-leap-pair   # 521 接线：备用题原装不下、本卡落地后补注（登记面，不改三验/复算/载荷行为）
+    hint: 再听一遍，也看看谱：最高的音和最低的音隔得远吗？
+    highlight: {mode: click_answer_set, material: contour-smooth, bars: [0, 4]}   # 519 annex（高亮最高最低=极值集合，程序跨引 s10-click-extremes 复算集合：3̇ 两处+6 一处）
+  # ---- S10 备用甲乙听辨（521 additive；519 §C G4：pair 版大跳规则） ----
+  - id: s10-equiv-large-leap-pair
+    knowledge_point: s10
+    type: choice_listen_pair
+    prompt: 听两条旋律（甲先放，乙后放）：甲 = 平缓进行，乙 = 跌宕起伏。哪一条有大跳？
+    options: {A: 甲, B: 乙}
+    materials:
+      - {ref: contour-smooth, bars: [0, 4]}
+      - {ref: contour-wave, bars: [0, 4]}
+    rule: {name: large_leap_pair_pick}
+    registered_answer: B   # 预期值 B（乙）；出处：定稿板块三知识点 10 出题 2「甲 = 平缓进行，乙 = 跌宕起伏。问『哪一条有大跳』。答案：乙」+ 519 §C G4；复算口径：「有大跳」=大跳 ≥2 处（跌宕起伏式大跳手法），乙 8 处、甲 1 处——甲的单处五度恰在五度框架边界，与定稿主用行「有一处五度跳进，不能出有没有跳得很远的音」同一边际；满足手法的候选恰 1 个 → B
+    hint: 再听一遍两条：哪一条里有大步跨出去、隔得很远的音？
+  - id: s10-click-extremes
+    knowledge_point: s10
+    type: score_click
+    prompt: 点出这句里最高的音和最低的音。
+    materials:
+      - {ref: contour-smooth, bars: [0, 4]}
+    rule: {name: click_extreme_pitch_notes}
+    registered_click: {max_degree: 3, max_octave: 1, min_degree: 6, min_octave: 0}   # 预期值 最高 3̇、最低 6；出处：清单 S10 行「点选题答案最高音与最低音」+ 505 复算（3̇ 两处、6 一处，共点 3 个音）；复算口径：段内极值音高的全部音（极值唯一即题适定）
+    hint: 找整句里站得最高的那个音，和站得最低的那个音。
+    highlight: {mode: click_answer_set, material: contour-smooth, bars: [0, 4]}   # 519 annex（点选答案集合=极值全部音）
+  # ---- S11 跌宕起伏（《海港之夜》；备用听辨；点选大跳落音 8） ----
+  - id: s11-main-wave-leap-reversal
+    knowledge_point: s11
+    type: choice_listen
+    prompt: 听《海港之夜》这一句，跳得很远之后，旋律接着怎么走？
+    options: {A: 折回来，往另一个方向跳, B: 顺着同一个方向继续跳}
+    materials:
+      - {ref: contour-wave, bars: [0, 4]}
+    rule: {name: leap_reversal_majority}
+    registered_answer: A   # 预期值 A；出处：清单 S11 行「主用答案 A（大跳后折回占多数）」+ 定稿板块三知识点 11 出题 1；复算口径：大跳 8 处、折回 7 处（折回口径=大跳后第一个方向事件与跳进反向，505 定死并成测试），7/8 占多数
+    equivalent_question: s11-equiv-large-leap-listen
+    hint: 再听一遍：是大步跨出去以后又折回来，还是一路往上冲？
+    highlight: {mode: teacher_choice, material: contour-wave, bars: [0, 4], object: 两处方向相反的大跳, ordinals: [1, 2, 3, 4]}   # 519 annex 建议默认（前两对大跳的跳进音与落音；具体哪两处定稿未定死）
+  - id: s11-equiv-large-leap-listen
+    knowledge_point: s11
+    type: choice_listen
+    prompt: 听《海港之夜》这一句，相邻两个音的距离怎么样？
+    options: {A: 隔得很远，有大跳, B: 很近，一个音挨一个音}
+    materials:
+      - {ref: contour-wave, bars: [0, 4]}
+    rule: {name: large_leap_presence}
+    registered_answer: A   # 预期值 A；出处：定稿板块三知识点 11 出题 2「备用（等价题·听）：问「相邻两个音的距离」…答案 A」；复算口径：段内大跳（四度及以上）≥1（8 处：八度 2、七度 4、六度 1、四度 1，按 483 读数）
+    hint: 听一听相邻的两个音：是跨大步，还是挨着走？
+    highlight: {mode: teacher_choice, material: contour-wave, bars: [0, 4], object: 一处大跳, ordinals: [1, 2]}   # 519 annex 建议默认（第一对）
+  - id: s11-click-large-leap-landings
+    knowledge_point: s11
+    type: score_click
+    prompt: 点出所有大跳的后一个音。
+    materials:
+      - {ref: contour-wave, bars: [0, 4]}
+    rule: {name: click_large_leap_landings}
+    registered_click: {count: 8}   # 预期值 8；出处：清单 S11 行「点选题答案 8 处（四度及以上，按 483 读数）」+ 定稿板块三知识点 11 出题 3；复算口径：大跳后音集合（弱起对计入，口径一）
+    hint: 大跳就是隔得很远的两个音：找后面落下的那一个。
+    highlight: {mode: click_answer_set, material: contour-wave, bars: [0, 4]}   # 519 annex（点选答案集合 8 处落音）

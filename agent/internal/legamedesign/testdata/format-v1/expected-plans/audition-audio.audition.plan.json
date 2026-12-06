@@ -1,0 +1,70 @@
+{
+  "schema_version": "vit.legame_audition_plan.v0",
+  "card_id": "audition-audio",
+  "produces_audio_asset": false,
+  "instruments": [],
+  "fx_chains": [
+    {
+      "id": "chain-eq",
+      "display_name": "轻均衡链",
+      "slots": [
+        {
+          "id": "slot-eq",
+          "plugin": "VST3-Pro-Q",
+          "params": {
+            "gain": 0
+          }
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "audio-track",
+      "name": "原曲参考",
+      "role": "reference",
+      "initial_material": "reference-audio",
+      "source_kind": "material_audio",
+      "material": "reference-audio",
+      "fx_chain": "chain-eq"
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "n1-listen-audio",
+      "audition": {
+        "source_kind": "material_audio",
+        "material": "reference-audio",
+        "chain": "chain-eq",
+        "transport": {
+          "loop": false,
+          "start_seconds": 0,
+          "end_seconds": 0,
+          "stop": "user"
+        },
+        "produces_audio_asset": false
+      }
+    }
+  ],
+  "assets": [
+    {
+      "material_id": "reference-audio",
+      "kind": "audio_clip",
+      "file": "assets/audio/reference.wav",
+      "sha256": "4f8734c5e13ac599e168cf247a51c1dd0758537ce00bf16d7fed1a3d14d07041"
+    }
+  ],
+  "runtime_operations": [
+    {
+      "id": "assemble-audio",
+      "kind": "assemble_track",
+      "node": "n1-listen-audio",
+      "track": "audio-track",
+      "commands": [
+        "add_track",
+        "rename_track",
+        "import_media_to_track"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+/*
+ * TUTOR-SIM-3（池序 437）：导师进度/步骤输入卡样式。
+ * 作用域 .v5-project 之下；令牌来自 src/styles/tokens.css（v5 基座）。
+ * 只服务这两个对话流内控件，不改既有 project.css / 组件库规则。
+ */
+
+.v5-project-tutor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v5-project-tutor-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--v5-ui-plate);
+  border: 1px solid var(--v5-ui-border);
+  border-radius: var(--v5-radius-control);
+  font-size: var(--v5-t-caption);
+  color: var(--v5-ui-text);
+}
+
+.v5-project-tutor-progress-label {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.v5-project-tutor-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--v5-read-bg);
+  border: 1px solid var(--v5-ui-border);
+  border-radius: 8px;
+}
+
+.v5-project-tutor-step-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.v5-project-tutor-step-title {
+  font-size: var(--v5-t-caption);
+  font-weight: 700;
+  color: var(--v5-ui-text);
+}
+
+.v5-project-tutor-step-done {
+  font-size: var(--v5-t-caption);
+  font-weight: 700;
+  color: var(--v5-ui-text);
+}
+
+.v5-project-tutor-step-prompt {
+  margin: 0;
+  font-size: var(--v5-t-secondary);
+  line-height: 1.5;
+  color: var(--v5-ui-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.v5-project-tutor-step-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.v5-project-tutor-step-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--v5-composer-edge);
+  border-radius: var(--v5-radius-control);
+  background: var(--v5-read-bg);
+  color: var(--v5-ui-text);
+  font: inherit;
+  font-size: var(--v5-t-secondary);
+}
+
+.v5-project-tutor-step-input:focus-visible {
+  outline: 2px solid var(--v5-anchored-blue);
+  outline-offset: 1px;
+}
+
+.v5-project-tutor-step-input:disabled {
+  background: var(--v5-ui-canvas);
+  color: var(--v5-ui-muted);
+}
+
+.v5-project-tutor-step-note {
+  margin: 0;
+  font-size: var(--v5-t-caption);
+  line-height: 1.5;
+  color: var(--v5-ui-muted);
+}
+
+/* TUTOR-SIM-4（池序 438）：brief 折叠块与材料卡。 */
+
+.v5-project-tutor-brief {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v5-project-tutor-brief-toggle {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border: 1px solid var(--v5-ui-border);
+  border-radius: var(--v5-radius-control);
+  background: var(--v5-ui-plate);
+  color: var(--v5-ui-muted);
+  font: inherit;
+  font-size: var(--v5-t-caption);
+  cursor: pointer;
+}
+
+.v5-project-tutor-brief-toggle:hover {
+  color: var(--v5-ui-text);
+}
+
+.v5-project-tutor-brief-text {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px dashed var(--v5-ui-border);
+  border-radius: 6px;
+  background: var(--v5-ui-plate);
+  font-size: var(--v5-t-caption);
+  line-height: 1.6;
+  color: var(--v5-ui-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.v5-project-tutor-material {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--v5-ui-plate);
+  border: 1px solid var(--v5-ui-border);
+  border-radius: var(--v5-radius-control);
+  font-size: var(--v5-t-caption);
+  color: var(--v5-ui-text);
+}
+
+/* SIM-WIDGET-MOUNT-1（471）：节奏环节区（BeatPad 挂载）——对齐材料卡的
+ * 面板内宽度形态；控件自身样式在 beatPad/beatPad.css，这里只做槽位约束。 */
+.v5-project-tutor .beatpad-rhythm-card {
+  max-width: 420px;
+}
+
+.v5-project-tutor-material--audio {
+  display: block;
+}
+
+.v5-project-tutor-material-name {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.v5-project-tutor-material-summary {
+  color: var(--v5-ui-muted);
+  overflow-wrap: anywhere;
+}
+
+.v5-project-tutor-material-load {
+  margin-left: auto;
+  padding: 2px 10px;
+  font-size: var(--v5-t-caption);
+}
+
+.v5-project-tutor-material-load:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.v5-project-tutor-material-instrument {
+  flex-basis: 100%;
+  color: var(--v5-ui-muted);
+  overflow-wrap: anywhere;
+}
+
+.v5-project-tutor-material-error {
+  flex-basis: 100%;
+  color: var(--v5-danger, #b45309);
+  overflow-wrap: anywhere;
+}
+
+/* ---- SIM-MUSIC-WIDGET-1（441）：材料卡内联谱面 ---- */
+
+.v5-project-tutor-material-score {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v5-project-tutor-material-score-toggle {
+  align-self: flex-start;
+  padding: 2px 8px;
+  font-size: var(--v5-t-caption);
+}
+
+.v5-project-tutor-score {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow: auto;
+  padding: 8px;
+  border: 1px solid var(--v5-ui-border, #d4d4d8);
+  border-radius: 8px;
+  background: var(--v5-ui-surface, #fafafa);
+}
+
+.v5-project-tutor-score-meta {
+  display: flex;
+  gap: 12px;
+  font-size: var(--v5-t-caption);
+  color: var(--v5-ui-muted);
+}
+
+.v5-project-tutor-score-svg {
+  line-height: 0;
+}
+
+.v5-project-tutor-score-svg svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.v5-project-tutor-score-error {
+  margin: 0;
+  color: var(--v5-danger, #b45309);
+  font-size: var(--v5-t-caption);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,61 @@
+# 617 v3 格式示例：教学流词汇最小正例（2–3 节点覆盖五类字段）。
+#
+# v3 增量（同一 schema_version，additive；旧字段缺省=既有行为）：
+#   - flow.nodes[].kind（8 值闭集）与 click_enabled（缺省 nil=false：该节点不出节拍器）；
+#   - flow.nodes[].answer.form（4 值闭集，实践一判定形态；仅 answer 内声明）；
+#   - flow.nodes[].auditions[]（每条 = 现有 audition 字段 + listen_for；与单数 audition 互斥）;
+#   - flow.nodes[].figures[]（{material, caption}；material 须 kind=image，caption 可选）。
+#
+# 预期诊断：0 E / 0 W / 3 I（evidence_recording/submission/completion 段缺省注入提示）。
+schema_version: vit.legame_design.v0
+id: format-v3-teaching-flow
+title: 教学流 v3 词汇最小示例
+
+materials:
+  - id: m-step-up
+    kind: midi
+    file: assets/midi/step-up.mid
+    purpose: 上行级进（s2 主听例）
+    source: 教材 P19
+  - id: m-step-down
+    kind: midi
+    file: assets/midi/step-down.mid
+    purpose: 下行级进（s2 备用听例）
+    source: 教材 P19
+  - id: m-page-019
+    kind: image
+    file: source/pages/pdf-019.png
+    purpose: 教材第 19 页：《小白菜》的下行级进
+    source: 教材取证图
+
+flow:
+  progression: ordered
+  nodes:
+    - id: s2
+      title: 知识点：级进
+      task: 听两条级进例并看教材页
+      lead: human
+      kind: knowledge
+      click_enabled: true
+      figures:
+        - {material: m-page-019, caption: "教材第 19 页：《小白菜》的下行级进。"}
+        - {material: m-page-019}
+      show:
+        - {material: m-step-up, bars: [1, 4]}
+      auditions:
+        - {source_kind: material_midi, material: m-step-up, bars: [1, 4], listen_for: 每个音是不是只比前一个高一点点}
+        - {source_kind: material_midi, material: m-step-down, listen_for: 下行级进的方向与平和的语感}
+    - id: s13
+      title: 实践一：自由曲线
+      task: 画出自己的自由曲线（4/4 拍第 1–2 小节）
+      lead: human
+      kind: practice1_form
+      click_enabled: false
+      answer:
+        grid: eighth
+        form: free_curve
+    - id: s21
+      title: 收束
+      task: 回顾本课的四种旋律线
+      lead: human
+      kind: closing

@@ -1,0 +1,5 @@
+# 530 LESSON-TEACH-MATERIAL-1（主管裁定：产品运行时材料入库）——本目录 19 枚
+# wav 与 manifest 为 513 听核通过稿的入库资产，豁免仓库根 *.wav 忽略规则
+# （根 .gitignore:48 面向运行时工件，对本目录不适用）。任一 gate 可否决移位。
+!*.wav
+!material-wav-manifest.json

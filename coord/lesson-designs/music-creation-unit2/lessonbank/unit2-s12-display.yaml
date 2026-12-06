@@ -1,0 +1,34 @@
+# 519 S12 展示条目卷（板块四《怀念战友》《小草》——只讲不设题）。
+# 依据：清单 §3 S12 行「只讲不设题：流程里没有任何题；两例能展示与试听
+# （《怀念战友》是谱内换拍号，依赖 P2）」+ 定稿板块四。
+# 505 题库 schema 的 knowledge_point 闭集是 s1..s11、每题必须带规则与答案——
+# 展示条目不是题，装不进题库卷，按内容卷附件另行登记（非 505 additive 项）。
+# 本卷是内容侧登记：展示/试听材料引用与区间、讲解口径出处；展示卡与试听控件
+# 的实现由后续实施卡消费（材料试听控件 W-4 已派）。
+schema_version: vit.lesson_display_entries.v0
+bank_id: unit2-s12-display-519
+title: 板块四创作示例分析展示条目（只讲不设题）
+entries:
+  - id: s12-huainian-zhanyou
+    knowledge_point: s12-display-only
+    title: 知识点 12《怀念战友》——几种手法合在一句里
+    materials:
+      - ref: analysis-huainian
+        bars: [1, 4]           # 首句 4 小节（弱起；「天山脚下是我可爱的家乡」）
+    meter_note: 拍号 2/4、3/4、3/4、2/4 混合（谱内换拍号；谱面显示依赖 P2 拍号表，P3 真栈未过前只展示、不带节拍器）
+    ornament_note: 1 个倚音未入 MIDI（catalog grace_notes_not_encoded: 1；读数 grace_notes=[14]）——展示讲解按原页口头提一句，不进任何判定
+    lecture_source: 定稿板块四知识点 12 讲什么（教材原文：同音反复贯穿、二度级进为主偶有大跳、切分与附点模仿手鼓节奏）；读数复核=15 音，同音 4、级进 8、三度 1、四度以上 1
+    questions: []              # 只讲不设题（用户 2026-11-24 裁定：教材原本无题）
+    listen_gate: passed_2026-11-25   # P1 听核 19/19 全过
+  - id: s12-xiaocao
+    knowledge_point: s12-display-only
+    title: 知识点 13《小草》——重复让主题加深
+    materials:
+      - ref: analysis-xiaocao
+        bars: [1, 8]           # 第一行 8 小节（「没有花香，没有树高，我是一棵无人知道的小草」）
+    meter_note: 2/4
+    ornament_note: 无装饰音、无延音线
+    lecture_source: 定稿板块四知识点 13 讲什么（教材原文：动机单一、结构规整、均分与切分都有运用、重复手法加深主题）；读数复核=22 音，同音 7、级进 9、三度 4、四度以上 1；节奏完全相同的小节=第 1/3/5 一组、第 2/4/8 一组
+    questions: []
+    listen_gate: passed_2026-11-25
+closing_note: 收束讲解（不设题）：教材——同样的手法与不同歌词结合，艺术效果完全不同；接下来学生自己写（定稿板块四收束段）。

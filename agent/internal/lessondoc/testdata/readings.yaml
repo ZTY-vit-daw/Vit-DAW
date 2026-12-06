@@ -1,0 +1,18 @@
+# LESSON-DOC-LOAD-1 夹具语料：一小节 4 个同音（复算=同音反复）。
+schema_version: vit.lesson_readings.v0
+source_root: .
+entries:
+  - id: fixture-material
+    title: fixture 材料
+    key_note_midi: 60
+    bars:
+      - index: 1
+        meter: "4/4"
+        pickup: false
+        beats: 4
+        notes:
+          - {onset: 0, dur: 1, degree: 5, octave: 0, accidental: null, beam: 0}
+          - {onset: 1, dur: 1, degree: 5, octave: 0, accidental: null, beam: 0}
+          - {onset: 2, dur: 1, degree: 5, octave: 0, accidental: null, beam: 0}
+          - {onset: 3, dur: 1, degree: 5, octave: 0, accidental: null, beam: 0}
+        rests: []

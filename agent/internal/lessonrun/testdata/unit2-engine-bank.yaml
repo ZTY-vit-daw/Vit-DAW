@@ -1,0 +1,29 @@
+# 511 LESSONRUN-1 引擎机制测试题库（vit.lesson_question_bank.v0）。
+# 只测引擎编排机制（载荷构造/判定分发/迁移），不测题库语义（那是 505 的验收面）。
+# 材料引用 pitch-repeat-v2 取自 ../lessonbank/testdata/unit2-core-materials.readings.yaml
+# （505 已三验在卷：开头四音同高 → 复算 B；同音反复点选 8 处）。
+schema_version: vit.lesson_question_bank.v0
+bank_id: lessonrun-engine-test
+title: 引擎机制测试题库
+default_listen_gate: unverified
+questions:
+  - id: k-main
+    knowledge_point: s1
+    type: choice_listen
+    prompt: 引擎测试主用题（听开头四个音）。
+    options: {A: 逐个升高, B: 一样高, C: 逐个降低}
+    materials:
+      - {ref: pitch-repeat-v2, bars: [1, 4]}
+    rule: {name: first_notes_pitch_relation, params: {count: 4}}
+    registered_answer: B
+    hint: 引擎测试提示：再听一遍开头四个音的高度关系。
+    equivalent_question: k-eq
+  - id: k-eq
+    knowledge_point: s1
+    type: score_click
+    prompt: 引擎测试等价题（点出所有和前一个音一样高的音）。
+    materials:
+      - {ref: pitch-repeat-v2, bars: [1, 4]}
+    rule: {name: click_same_as_previous}
+    registered_click: {count: 8}
+    hint: 引擎测试等价题提示。

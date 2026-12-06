@@ -1,0 +1,146 @@
+# -----------------------------
+# Core build/output artifacts
+# -----------------------------
+build/
+VitApp/build/
+VitApp/cmake-build-*/
+dist/
+out/
+bin/
+obj/
+cmake-build-*/
+
+# Exported app bundles/releases
+Export/
+*.zip
+*.7z
+
+# -----------------------------
+# Temporary/work directories
+# -----------------------------
+tmp/
+temp/
+cache/
+.cache/
+calibration_tmp/
+baked_tiles_test/
+tmp_sodium_check/
+tmp_sodium_cmake/
+
+# -----------------------------
+# Logs and diagnostics
+# -----------------------------
+*.log
+# 2026-10-24 主管裁定：coord/runs 工件证据日志豁免 *.log（179 分支日志静默漏提交同因；验收证据须可回指远端）
+!coord/runs/**/*.log
+VitApp/Workspace/Logs/
+diagnosis_*.png
+baker_diag.log
+/scripts/_eq_probe_diag_out/
+/*diag_apply*_out.txt
+/VitApp/Workspace/Settings/plugin_scan_dead_mans_pedal.txt
+
+# -----------------------------
+# Large generated test/media files
+# (remove patterns here if you want to version them)
+# -----------------------------
+*.exr
+*.wav
+Truth_*.png
+spectrum_data.exr
+test_*.wav
+
+# -----------------------------
+# IDE / OS noise
+# -----------------------------
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# -----------------------------
+# Python / Node / generic caches
+# -----------------------------
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# -----------------------------
+# Keep placeholder files if used
+# -----------------------------
+!.gitkeep
+# -----------------------------
+# Agent cleanup ADR: runtime/generated state
+# -----------------------------
+/artifacts/
+/.vit_history/
+/*.vit
+
+/.gocache/
+/.playwright-cli/
+# AUDITION-PLAY-1: agent-side runtime config (blind A/B tier switch etc.) is
+# runtime state, never committed.
+/VitApp/Workspace/agent_runtime_config.json
+/agent/backups/
+**/.vit_history/
+# MIXLAYER-M1-1: per-project agent store (mixboard decision ledger + free-state
+# conclusion store) is runtime state next to the project file, same class as
+# .vit_history — never committed.
+**/.vit_agent/
+/agent/.playwright-cli/
+/design/gui/.playwright-cli/
+/agent/output/
+/agent/*.json
+/agent/*.txt
+/agent/*.exe
+/agent/*.bak
+
+# -----------------------------
+# Godot GDExtension deps & build artifacts (external clones, 2026-09-26)
+# -----------------------------
+/godot-cpp/
+/extension/.sconsign.dblite
+/extension/src/*.obj
+
+# Large journey artifacts kept on disk only (coord/runs policy, 2026-09-29
+# after two accidental add -A inclusions)
+coord/runs/FIX-PCA-AUTOSWEEP-1/20260924_005622/journey/
+coord/runs/FIX-PCA-AUTOSWEEP-1/20260924_005622/journey2/
+coord/runs/FIX-PCA-EQCHANNEL-1/journey1/
+coord/runs/FIX-PCA-EQCHANNEL-1/journey2/
+coord/runs/FIX-PCA-EQCHANNEL-1/journey3/
+coord/runs/FIX-PCA-EQCHANNEL-1/journey4/
+
+# OPT-IMPL-2 采样器现场构建二进制不入库（run 工件留 JSON/日志）
+coord/runs/OPT-IMPL-2/samples_*/VitAgent.sample.exe
+
+# 2026-11-22 归档裁定：390 独立实验大 WAV 工件磁盘保留不入库（沿 journey 先例）
+coord/runs/YUE-INSTRUMENTAL-PATH-1/standalone_*/
+# 467 对拍现场二进制不入库（对拍 JSON 证据入库；沿 OPT-IMPL-2 先例）
+coord/runs/INSTRUMENT-ADAPTER-MANIFEST-1/duipai/bin/
+# 本机运行时/工具状态
+.vit_derived/
+.zcode/
+.zcodeignore
+
+# -----------------------------
+# 549 E2E-ARTIFACT-UNTRACK-1：e2e 运行工件按 run_<时间戳>/ 每次运行新目录落盘，
+# 一律不入 git（须置于上方 !coord/runs/**/*.log 豁免之后，后规则覆盖前规则）。
+# 534-D6A-CONV / 534-D6B1-CONV 两个场景目录的历史运行工件已 git rm --cached，
+# 仅保留 RUN.md / FINAL-GATES.md 裁定记录随库。
+# -----------------------------
+coord/runs/*/run_*/
+coord/runs/534-D6A-CONV/*.png
+coord/runs/534-D6A-CONV/*.log
+coord/runs/534-D6A-CONV/*.json
+coord/runs/534-D6B1-CONV/*.png
+coord/runs/534-D6B1-CONV/*.log
+coord/runs/534-D6B1-CONV/*.json
+# 549 补丁：vitest 全量 stdout（未静默 reporter 逐行 console 输出）可达 44MB，不入库
+coord/runs/549-E2E-ARTIFACT-UNTRACK-1/gate3-vitest-stdout.log

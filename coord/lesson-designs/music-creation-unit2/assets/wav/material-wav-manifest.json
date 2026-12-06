@@ -1,0 +1,227 @@
+{
+ "schema_version": "vit.lesson_material_wav_manifest.v0",
+ "generated_at": "2026-11-26",
+ "generator": "530 LESSON-TEACH-MATERIAL-1 资产腿（手动装置：TempDir 脚本，见 coord/runs/LESSON-TEACH-MATERIAL-1/wav-manifest-verification.json）",
+ "source_note": "19 枚 wav 复制自 coord/runs/LESSON-RENDER-MATERIALS-1/LISTENING/（513 用户听核 19/19 通过稿）；逐枚 sha256 与 513 渲染报告（run2 18 枚 + run3 补渲 1 枚）及 HASH-MANIFEST.json（单枚在卷）交叉核对一致。589 LESSON-RHYTHM-AUDIO-1 追加两条占位条目（rhythm-even、sanshilipu-first-two-phrases-rhythm）：渲染由 lead 栈窗口跑 scripts/run_lesson_render_materials.ps1（MATERIAL_SOURCES 已含两条）后回填 sha256/bytes；file 相对本 manifest 目录。",
+ "alias_note": "alias 键=bank.yaml 发题 ref（catalog supersedes 链的 v1 名），指向其现役 -v2 渲染件；rhythm-even 与 sanshilipu-first-two-phrases-rhythm 为 589 预置条目（wav 未在盘前该键自动缺席，面板如实显示试听未就绪=fail-honest；渲染后由 lead 回填 sha256/bytes）。",
+ "materials": {
+  "analysis-huainian-v2": {
+   "file": "analysis-huainian-v2.wav",
+   "sha256": "969f8974bab52b3c5cb3af6dea2e19a58d1f4574278f10bdcdba9f8ed680a588",
+   "duration_seconds": 8.333,
+   "bytes": 1600784,
+   "recorded_source": "run_20261125_200607(515 修复后补渲)"
+  },
+  "analysis-xiaocao-v2": {
+   "file": "analysis-xiaocao-v2.wav",
+   "sha256": "89489015cc6ac189e89f18f1a534cc4f649d6b1f9dd6b9377246c21df2a4852e",
+   "duration_seconds": 11.625,
+   "bytes": 2232784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "contour-flat-v2": {
+   "file": "contour-flat-v2.wav",
+   "sha256": "ffb244fb671454b04f0ed481dcaa509de3efc9ed0e56c857b7e06b971b3a17a8",
+   "duration_seconds": 7.5,
+   "bytes": 1440784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "contour-free-v2": {
+   "file": "contour-free-v2.wav",
+   "sha256": "34a67d3e29c69eac6ab092762034207b52af63d4c560ec9df2e78cbcd440c889",
+   "duration_seconds": 13.333,
+   "bytes": 2560784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "contour-smooth-v2": {
+   "file": "contour-smooth-v2.wav",
+   "sha256": "4ccc371acdbf77589d52b381fba20d4c582c6e52e3e60aae97ba9579dcfa1f17",
+   "duration_seconds": 9.583,
+   "bytes": 1840784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "contour-wave-v2": {
+   "file": "contour-wave-v2.wav",
+   "sha256": "568b6b00c8d8e976cd86743a23ed3b89e68be333381b9b831d670765885c02c2",
+   "duration_seconds": 17.0,
+   "bytes": 3264784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "develop-augment-meter-v2": {
+   "file": "develop-augment-meter-v2.wav",
+   "sha256": "1df0ef332a4015f851e551f05429ce0f6b78d828869e868a77326b5b75eee764",
+   "duration_seconds": 15.75,
+   "bytes": 3024784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "develop-ornament-v2": {
+   "file": "develop-ornament-v2.wav",
+   "sha256": "27b66bcb51b562b28dff5487b968618cf2a4678ce8d9ac28dd8ad120ef3f72b2",
+   "duration_seconds": 6.0,
+   "bytes": 1152784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "develop-rhythm-v2": {
+   "file": "develop-rhythm-v2.wav",
+   "sha256": "d4c18c1ebadf1bb7ea22e95e2527e9f0e3d784e82f5b428c1ba45514d357724a",
+   "duration_seconds": 6.0,
+   "bytes": 1152784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "develop-shift-rhythm-v2": {
+   "file": "develop-shift-rhythm-v2.wav",
+   "sha256": "efe98aa89b205e51a6d3dcd151195de8e0ed6c480b95d4ef2bd5ccd580898716",
+   "duration_seconds": 12.0,
+   "bytes": 2304784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "pitch-large-leap-v2": {
+   "file": "pitch-large-leap-v2.wav",
+   "sha256": "87b613070479d25f23f7a273690a9148e47074eddc23c927c4bb51a06e268f3c",
+   "duration_seconds": 14.167,
+   "bytes": 2720784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "pitch-repeat-lieshimuqian": {
+   "file": "pitch-repeat-lieshimuqian.wav",
+   "sha256": "6a307670d5b0b9ec63f58e9d78420f5061a0640ba9ff8bd2f3bb318a326d0123",
+   "duration_seconds": 5.625,
+   "bytes": 1080784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "pitch-repeat-v2": {
+   "file": "pitch-repeat-v2.wav",
+   "sha256": "9239ad1599e66426e82f70eed547916db2bf776bb44c4e7ae76ce3643bd07690",
+   "duration_seconds": 5.625,
+   "bytes": 1080784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "pitch-small-leap-v2": {
+   "file": "pitch-small-leap-v2.wav",
+   "sha256": "0ef733d26b8c84541ec9f741d61f1a751f1b28fd2c50224596e99532fc1edce2",
+   "duration_seconds": 9.6,
+   "bytes": 1843984,
+   "recorded_source": "run_20261125_194457"
+  },
+  "pitch-step-down-v2": {
+   "file": "pitch-step-down-v2.wav",
+   "sha256": "a9a00952807562795e355f1ccaebf5345837fd4206d0120b454f355ff91726d2",
+   "duration_seconds": 20.0,
+   "bytes": 3840784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "pitch-step-up-v2": {
+   "file": "pitch-step-up-v2.wav",
+   "sha256": "bacc7bb49fa7ff60014d317f5e9bdce4e13521644f1ad57cc9e900e1291e2ccf",
+   "duration_seconds": 15.0,
+   "bytes": 2880784,
+   "recorded_source": "run_20261204_182218 (610 首音八度修正后重渲)"
+  },
+  "rhythm-even": {
+   "file": "rhythm-even.wav",
+   "sha256": "1887fbf7384e04aa5960701903d1814d5674e6f3f9dc7c6b5135fd0941bf2276",
+   "duration_seconds": 12.0,
+   "bytes": 2304784,
+   "recorded_source": "run_20261201_203732"
+  },
+  "rhythm-long-short-v2": {
+   "file": "rhythm-long-short-v2.wav",
+   "sha256": "3235dc6059b81284aa89973f9be025c0f5a817102c8ebdaa01d241c4b9c24380",
+   "duration_seconds": 12.0,
+   "bytes": 2304784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "rhythm-short-long-v2": {
+   "file": "rhythm-short-long-v2.wav",
+   "sha256": "a5afd1f71eaeb2036b53fd7df30bd1e2a6b47ecb671803c99060b638b6a83539",
+   "duration_seconds": 12.0,
+   "bytes": 2304784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "rhythm-syncopation-v2": {
+   "file": "rhythm-syncopation-v2.wav",
+   "sha256": "f97b84e0c0997f77ae877617d258b1441d7d60901e2f0dc38f4982e53ac1b00d",
+   "duration_seconds": 12.0,
+   "bytes": 2304784,
+   "recorded_source": "run_20261125_194457"
+  },
+  "contour-free": {
+   "file": "contour-free-v2.wav",
+   "sha256": "34a67d3e29c69eac6ab092762034207b52af63d4c560ec9df2e78cbcd440c889",
+   "duration_seconds": 13.333,
+   "bytes": 2560784,
+   "recorded_source": "run_20261125_194457",
+   "alias_of": "contour-free-v2"
+  },
+  "contour-smooth": {
+   "file": "contour-smooth-v2.wav",
+   "sha256": "4ccc371acdbf77589d52b381fba20d4c582c6e52e3e60aae97ba9579dcfa1f17",
+   "duration_seconds": 9.583,
+   "bytes": 1840784,
+   "recorded_source": "run_20261125_194457",
+   "alias_of": "contour-smooth-v2"
+  },
+  "contour-wave": {
+   "file": "contour-wave-v2.wav",
+   "sha256": "568b6b00c8d8e976cd86743a23ed3b89e68be333381b9b831d670765885c02c2",
+   "duration_seconds": 17.0,
+   "bytes": 3264784,
+   "recorded_source": "run_20261125_194457",
+   "alias_of": "contour-wave-v2"
+  },
+  "pitch-large-leap": {
+   "file": "pitch-large-leap-v2.wav",
+   "sha256": "87b613070479d25f23f7a273690a9148e47074eddc23c927c4bb51a06e268f3c",
+   "duration_seconds": 14.167,
+   "bytes": 2720784,
+   "recorded_source": "run_20261125_194457",
+   "alias_of": "pitch-large-leap-v2"
+  },
+  "pitch-small-leap": {
+   "file": "pitch-small-leap-v2.wav",
+   "sha256": "0ef733d26b8c84541ec9f741d61f1a751f1b28fd2c50224596e99532fc1edce2",
+   "duration_seconds": 9.6,
+   "bytes": 1843984,
+   "recorded_source": "run_20261125_194457",
+   "alias_of": "pitch-small-leap-v2"
+  },
+  "pitch-step-down": {
+   "file": "pitch-step-down-v2.wav",
+   "sha256": "a9a00952807562795e355f1ccaebf5345837fd4206d0120b454f355ff91726d2",
+   "duration_seconds": 20.0,
+   "bytes": 3840784,
+   "recorded_source": "run_20261125_194457",
+   "alias_of": "pitch-step-down-v2"
+  },
+  "rhythm-short-long": {
+   "file": "rhythm-short-long-v2.wav",
+   "sha256": "a5afd1f71eaeb2036b53fd7df30bd1e2a6b47ecb671803c99060b638b6a83539",
+   "duration_seconds": 12.0,
+   "bytes": 2304784,
+   "recorded_source": "run_20261125_194457",
+   "alias_of": "rhythm-short-long-v2"
+  },
+  "rhythm-syncopation": {
+   "file": "rhythm-syncopation-v2.wav",
+   "sha256": "f97b84e0c0997f77ae877617d258b1441d7d60901e2f0dc38f4982e53ac1b00d",
+   "duration_seconds": 12.0,
+   "bytes": 2304784,
+   "recorded_source": "run_20261125_194457",
+   "alias_of": "rhythm-syncopation-v2"
+  },
+  "sanshilipu-first-two-phrases-rhythm": {
+   "file": "sanshilipu-first-two-phrases-rhythm.wav",
+   "sha256": "0f17146e337d129cb5a4d256a66eb6db22b18217c225f2b596606a8d45c14ecc",
+   "duration_seconds": 12.0,
+   "bytes": 2304784,
+   "recorded_source": "run_20261201_203732"
+  },
+  "reference-sanshilipu-melody-v2": {
+   "file": "reference-sanshilipu-melody-v2.wav",
+   "sha256": "b27c63a6b34960ee926bca97389ba41c718640f12f7e1969ddbd260a48df889e",
+   "duration_seconds": 12.0,
+   "bytes": 2304784,
+   "recorded_source": "run_20261201_214635"
+  }
+ }
+}

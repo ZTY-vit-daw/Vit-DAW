@@ -1,0 +1,78 @@
+# 519 LESSONBANK-CONTENT-1 补充读数卷（vit.lesson_readings.v0，与
+# coord/runs/LESSON-READINGS-1/readings.yaml 同 schema）。
+#
+# 覆盖 S1 等价题（备用题）材料《烈士墓前》——它不在 483 readings.yaml（14 条
+# 显式条目）也不在 505 testdata 补充卷（5 条）里；505 PROGRESS 差异台账第 3 条
+# 明示「烈士墓前属 S1 备用/等价题材料，等价题选材属 D-4」——本卡（D-4）按
+# 505 同一做法补录入卷。
+#
+# 逐音来源（零猜测）：
+#   - tools/verify_lesson_fix_482_r3.py 的 PAGE_LIESHI 页面读数期望表
+#     （0.0,67,0.75)(0.75,67,0.25)(1.0,67,0.5)…，独立回读 5/5 PASS，
+#     见 coord/runs/LESSON-MATERIAL-FIX-1/verification_482_r3.json；
+#   - 对应 MIDI：assets/midi/pitch-repeat_lieshimuqian_C_80bpm.mid
+#     （13 音符、4 小节 2/4、总拍 8.0，482 R1 生成）；
+#   - 用户听核：P1 材料门 2026-11-25 过（19/19 旋律全过，听核表第 12 行）。
+# 音级/八度按 key_note_midi=60（1=C）换算：67=5(0) 69=6(0) 72=1̇(1) 76=3̇(1)
+# 74=2̇(1)。第 4 小节为三个八分 + 八分休止（附点形态只在前三小节，482 R3
+# 页面读数与定稿 §五 材料状态行一致）。
+schema_version: vit.lesson_readings.v0
+source_root: coord/lesson-designs/music-creation-unit2/assets
+entries:
+  - id: pitch-repeat-lieshimuqian
+    title: 烈士墓前（首句 4 小节，同音反复备用题材料）
+    source_image: source/pages/pdf-022_book-017.png
+    printed_page: 17
+    key_note_midi: 60        # 1=C
+    bars:
+      - index: 1
+        meter: "2/4"
+        pickup: false
+        beats: 2
+        notes:
+          - {onset: 0, dur: 0.75, degree: 5, octave: 0, accidental: null, beam: 1}
+          - {onset: 0.75, dur: 0.25, degree: 5, octave: 0, accidental: null, beam: 2}
+          - {onset: 1, dur: 0.5, degree: 5, octave: 0, accidental: null, beam: 1}
+        rests:
+          - {onset: 1.5, dur: 0.5}
+      - index: 2
+        meter: "2/4"
+        pickup: false
+        beats: 2
+        notes:
+          - {onset: 2, dur: 0.75, degree: 6, octave: 0, accidental: null, beam: 1}
+          - {onset: 2.75, dur: 0.25, degree: 6, octave: 0, accidental: null, beam: 2}
+          - {onset: 3, dur: 0.5, degree: 6, octave: 0, accidental: null, beam: 1}
+        rests:
+          - {onset: 3.5, dur: 0.5}
+      - index: 3
+        meter: "2/4"
+        pickup: false
+        beats: 2
+        notes:
+          - {onset: 4, dur: 0.75, degree: 1, octave: 1, accidental: null, beam: 1}
+          - {onset: 4.75, dur: 0.25, degree: 1, octave: 1, accidental: null, beam: 2}
+          - {onset: 5, dur: 0.5, degree: 1, octave: 1, accidental: null, beam: 1}
+          - {onset: 5.5, dur: 0.5, degree: 6, octave: 0, accidental: null, beam: 1}
+        rests: []
+      - index: 4
+        meter: "2/4"
+        pickup: false
+        beats: 2
+        notes:
+          - {onset: 6, dur: 0.5, degree: 3, octave: 1, accidental: null, beam: 1}
+          - {onset: 6.5, dur: 0.5, degree: 1, octave: 1, accidental: null, beam: 1}
+          - {onset: 7, dur: 0.5, degree: 2, octave: 1, accidental: null, beam: 1}
+        rests:
+          - {onset: 7.5, dur: 0.5}
+    ties: []
+    slurs: []
+    tuplets: []
+    grace_notes: []
+    uncertain: []
+    evidence:
+      - coord/lesson-designs/music-creation-unit2/assets/catalog.yaml#pitch-repeat-lieshimuqian
+      - coord/runs/LESSON-MATERIAL-FIX-1/verification_482_r3.json
+      - coord/lesson-designs/music-creation-unit2/tools/verify_lesson_fix_482_r3.py
+      - coord/runs/LESSON-RENDER-MATERIALS-1/LISTENING-SHEET.md
+    comments: "13 音逐音转录自 482 R3 页面读数期望表（PAGE_LIESHI，独立回读 5/5 PASS，与 MIDI 一致）；P1 听核 2026-11-25 过。三处同音反复标注=第 1/2/3 小节的前两音对（5. 5／6. 6／i. i）。全卷相邻走法（505 三口径，程序复算）：同音 6、级进 4（严格级进 2：5→6、1̇→2̇；五声三度 2：第 6 对 6→1̇、第 9 对 1̇→6，均 6—1 形态按口径二计级进）、三度小跳 1（3̇→1̇，跳过的 2 在五声集内）、大跳 1（6→3̇ 五度），共 12 对——定稿板块一表该行级进记 3、行内和 11，差的对=第 9 对（1̇→6 下行五声三度），对账附表行 2 已列。"

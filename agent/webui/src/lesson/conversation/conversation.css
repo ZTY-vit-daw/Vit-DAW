@@ -1,0 +1,520 @@
+/* 534-D6A：乐局会话面（课程内容在工程对话流里）样式。
+ *
+ * 呈现纪律（lead 2026-11-27 裁定）：
+ *   · 节点正文=Vit 的一段话（与其它消息同一套正文/消息语言），不做面板卡片、
+ *     不出可见栏目标题（标题只进 aria-label / 圆点无障碍名）；
+ *   · 讲稿正文第一人称台词；要点 ≤3 条短语；谱例/试听/题目是这条消息里的附件块；
+ *   · 不出现「听点」「常见错误」「继续（出题）」等面板栏目标签；
+ *   · 534-D6B1-RAIL-2（用户手测反馈）：轨迹条贴工程对话区右缘（不再挤在 680px
+ *     正文列里），细刻度 + hover/聚焦摘要卡；窗口 <900px 回退到正文列内旧形态。
+ *
+ * 内层消息复用 v5-message / lesson.css；本文件只加会话面排布、讲稿轻量正文与
+ * 轨迹条。 */
+
+/* 534-D6B S3：gate 挂载容器锚（data-lesson-surface 的宿主）。display:contents
+ * 让包装层不生成盒子——会话面/旧面板的布局与直接挂载逐字节等价；两条路径下
+ * 本层都存在（属性=panel 时是 kill switch 回退的挂载容器）。 */
+.lesson-surface-host {
+  display: contents;
+}
+
+.lesson-conv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: stretch;
+  width: 100%;
+  margin: 2px 0 12px;
+}
+
+/* RAIL-2 窄屏回退（matchMedia <900px，见 LessonDotRail.tsx）：退回正文列内的旧
+ * 形态——会话面限宽 680，轨迹条跟在正文列内，不贴工程对话区右缘、不遮正文。
+ * 578：fallback（含实践步编辑器）在窄屏也占满 100%，由内层文字块自限 680 阅读宽。 */
+.lesson-conv:has([data-lesson-conv-dots-narrow="true"]) {
+  width: min(680px, 100%);
+  align-self: flex-start;
+}
+
+.lesson-conv--fallback:has([data-lesson-conv-dots-narrow="true"]) {
+  width: 100%;
+  align-self: stretch;
+}
+
+.lesson-conv-layout {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* 正文列保持 680px 阅读宽度；剩余宽度交给轨迹条（margin-left:auto 贴右缘）。 */
+.lesson-conv-stream {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: min(680px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 558 SCORE-EDITOR-REVEAL-1：对话流尾部净空（只加 fallback 变体——实践编辑器
+ * 嵌在流尾）。底部固定输入框（工程面 frame 的 .v5-project-composer）贴在滚动
+ * 容器下方；净空让滚入视野（block:center，内容不足时被滚动边界 clamp）与滚到
+ * 流底的实践卡片（含编辑器与提交按钮）完整停在输入框上方（e2e 实测 center
+ * clamp 后底边距输入框顶还差 32px → 取 144 = 96 + 48 余量）。
+ * ready/persona 相位与旧面板路径、谱面卡不受影响。 */
+.lesson-conv--fallback {
+  margin-bottom: 144px;
+}
+
+/* 578 SCORE-ADAPTIVE-WIDTH-1：实践步（fallback 流尾嵌入编辑器）突破 680px
+ * 栏宽上限，让谱面编辑器随窗口自适应拉伸（上限 1200px 见 scoreworkbench.css）；
+ * 同一流内的对话文字节点/错误提示仍保持 min(680px, 100%) 阅读宽度。 */
+.lesson-conv--fallback .lesson-conv-stream {
+  max-width: 100%;
+}
+
+.lesson-conv--fallback .lesson-conv-stream > :not(.lesson-conv-embedded) {
+  max-width: min(680px, 100%);
+}
+
+/* 教学节点 = 一条 Vit 消息：无卡片底、无可见标题。宽度上限跟正文列一致
+ *（覆盖 .v5-design .v5-message 的 36em 上限——附件/谱面需要更宽）。 */
+.v5-design .lesson-conv .lesson-conv-node {
+  max-width: min(680px, 100%);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 讲稿正文（对话面 variant）：第一人称台词 + ≤3 条短语要点。 */
+.lesson-conv-teach-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lesson-conv-speech {
+  margin: 0;
+}
+
+.lesson-conv-points {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lesson-conv-points li {
+  line-height: 1.6;
+}
+
+/* 附件块：谱例/试听/材料作为这条消息里的附件，不套栏目标题。 */
+.lesson-conv-attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lesson-conv-attachment {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lesson-conv-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lesson-conv-line,
+.lesson-conv-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lesson-conv-review-badge {
+  align-self: flex-start;
+  background: #e0f2fe;
+  color: #075985;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12px;
+}
+
+/* 题目 = 时间轴上的独立消息项（question_presented 时刻入流）：附件式排布，
+ * 不套表单卡边框、不做表单卡标题。 */
+.lesson-conv-question {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-self: flex-start;
+  width: min(560px, 100%);
+}
+
+.lesson-conv-question-pending {
+  margin: 0;
+  color: #71717a;
+  font-size: 13px;
+}
+
+.lesson-conv-question-result {
+  margin: 0;
+  color: #166534;
+  font-size: 13px;
+}
+
+.lesson-conv-action {
+  align-self: flex-start;
+}
+
+.lesson-conv-complete,
+.lesson-conv-unknown {
+  margin: 0;
+  color: #71717a;
+  font-size: 13px;
+}
+
+/* 轨迹条（RAIL-2）：贴工程对话区右缘（右内边距 10px = 刻度离对话区右缘 8–12px）；
+ * margin-left:auto 吃掉正文列以外的空白，不再挤在 680px 列里。
+ * 注意：不能用 overflow 裁剪——摘要卡要绝对定位溢出到刻度左侧。 */
+.lesson-conv-dots {
+  flex: 0 0 auto;
+  margin-left: auto;
+  width: 36px;
+  padding: 12px 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  position: sticky;
+  top: 12px;
+  align-self: flex-start;
+  /* FIX-LESSON-REVIEW-ENTRY-1：轨迹条/摘要卡必须高于工程主内容区（真栈
+   * elementFromPoint 曾命中 .v5-project-main，卡内按钮收不到 click）。 */
+  z-index: 40;
+}
+
+/* 每个刻度的行（14px 高）提供稳定的悬停/点击命中带，避免相邻刻度命中区重叠。 */
+.lesson-conv-dot-wrap {
+  position: relative;
+  width: 26px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* 细刻度：普通消息 18×2 灰；关键节点 24×3 深灰；测验 18×2 空心；当前 22×3 绿
+ * + 3px 淡绿外发光；回看 2px 蓝外圈（不覆盖当前绿）。hover/focus 延长到 26px
+ * 并加深（120ms）。 */
+.lesson-conv-dot {
+  appearance: none;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  position: relative;
+  width: 18px;
+  height: 2px;
+  border: none;
+  border-radius: 1px;
+  background-color: #a1a1aa;
+  transition:
+    width 120ms ease,
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+/* 刻度可视高度仅 2–3px：用伪元素把命中区扩到整行（不改变布局尺寸）。 */
+.lesson-conv-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
+
+.lesson-conv-dot--small {
+  width: 18px;
+  height: 2px;
+  background-color: #a1a1aa;
+}
+
+.lesson-conv-dot--large {
+  width: 24px;
+  height: 3px;
+  background-color: #52525b;
+}
+
+.lesson-conv-dot--hollow {
+  width: 18px;
+  height: 2px;
+  background-color: transparent;
+  border: 1px solid #71717a;
+}
+
+/* 绿色 = 进度权威指向的当前节点。 */
+.lesson-conv-dot--current {
+  width: 22px;
+  height: 3px;
+  background-color: #16a34a;
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+
+/* 外圈 = 学生正在回看的位置（不抢当前进度的绿色）。 */
+.lesson-conv-dot--reviewing {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+.lesson-conv-dot:hover,
+.lesson-conv-dot:focus-visible {
+  width: 26px;
+}
+
+.lesson-conv-dot:hover {
+  background-color: #71717a;
+}
+
+.lesson-conv-dot--hollow:hover {
+  background-color: transparent;
+  border-color: #3f3f46;
+}
+
+.lesson-conv-dot--current:hover,
+.lesson-conv-dot--current:focus-visible {
+  background-color: #15803d;
+}
+
+.lesson-conv-dot:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* 摘要卡：打开态（hover/focus）弹在刻度左侧的小卡；绝对定位、不引起布局位移。
+ * FIX-LESSON-REVIEW-ENTRY-1：卡片可交互——打开后 pointer-events:auto，且鼠标
+ * 移入卡片（wrap 子节点）不关闭；关闭由组件 250ms 离开缓冲 + Esc 控制。 */
+.lesson-conv-dot-card {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+  z-index: 30;
+  width: 260px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(17, 19, 24, 0.16);
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 120ms ease,
+    visibility 120ms ease;
+}
+
+/* 第一项的卡片与轨迹条顶对齐（避免被工程对话区上缘裁掉）。 */
+.lesson-conv-dot-wrap:first-child .lesson-conv-dot-card {
+  top: 0;
+  transform: none;
+}
+
+/* 打开态由 CSS :hover / :focus-within 决定（FIX-LESSON-REVIEW-ENTRY-1 真栈修复：
+ * 不再用 JS 定时器开合——卡片动作按钮常挂载，避免点击瞬间被重渲染卸载）。
+ * ::before 是跨过刻度↔卡片 10px 间隙的透明桥：指针在间隙里仍属卡片 hover，
+ * 移入卡片不会闪没。 */
+.lesson-conv-dot-card::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  right: -12px;
+  width: 14px;
+}
+
+.lesson-conv-dot-wrap:hover > .lesson-conv-dot-card,
+.lesson-conv-dot-wrap:focus-within > .lesson-conv-dot-card {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Esc 关闭：抑制到下一次移入/聚焦（焦点还回刻度时不会立刻重开）。 */
+.lesson-conv-dot-wrap[data-lesson-conv-dot-card-dismissed="true"] > .lesson-conv-dot-card {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 卡内动作：点击卡片/刻度=回看（onSelect）；重做是显式按钮+二次确认。 */
+.lesson-conv-dot-card-hint {
+  font-size: 11px;
+  color: #a1a1aa;
+}
+
+.lesson-conv-dot-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px solid #f4f4f5;
+}
+
+.lesson-conv-dot-card-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #7c2d12;
+}
+
+.lesson-conv-dot-card-confirm-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lesson-conv-dot-card-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lesson-conv-dot-card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #18181b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lesson-conv-dot-card-text {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #52525b;
+  display: -webkit-box;
+  /* 572：至多三行节选（末行超长截断）；行间用换行分隔（white-space: pre-line）。 */
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: pre-line;
+}
+
+.lesson-conv-dot-card-badge {
+  flex: 0 0 auto;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1.6;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.lesson-conv-dot-card-badge[data-lesson-conv-dot-card-badge="reviewing"] {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+/* 窄屏回退（<900px，data 属性由 LessonDotRail 的 matchMedia 判定）：轨迹条回到
+ * 正文列内旧位置，不贴右缘；会话面整体限宽 680。 */
+.lesson-conv:has([data-lesson-conv-dots-narrow="true"]) .lesson-conv-layout {
+  gap: 10px;
+}
+
+.lesson-conv:has([data-lesson-conv-dots-narrow="true"]) .lesson-conv-dots {
+  width: 26px;
+  padding: 8px 0 0;
+  margin-left: 0;
+}
+
+/* 534-D6B1：流尾嵌入面板容器——与消息流同宽；面板自身由 .lesson-panel--embedded
+ * 去壳（lesson.css）。只保留「当前步正文与动作」，不再有可见接缝提示。 */
+.lesson-conv-embedded {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+/* 会话面激活（ready/fallback）时，同一 data-project-thread 里的裸消息由会话面
+ * 统一按时间轴渲染——隐藏外层原始消息，避免同一句话出现两遍。开关关闭时本面
+ * 不在 DOM，选择器不命中（默认路径零变化）。 */
+.v5-project-thread:has([data-lesson-conversation][data-lesson-conv-phase="ready"]) > .v5-message,
+.v5-project-thread:has([data-lesson-conversation][data-lesson-conv-phase="fallback"]) > .v5-message,
+.v5-project-thread:has([data-lesson-conversation][data-lesson-conv-phase="persona"]) > .v5-message {
+  display: none;
+}
+
+/* 537 LEGAME-PERSONA-1：前置对话选项行（直接开始/先聊两句/跳过）——与消息流
+ * 同宽的横向动作排。 */
+.lesson-conv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 0 8px;
+}
+
+/* 534-D6B S1：成曲两版步卡——流内附件形态：去面板卡片壳（边框/底色/内边距），
+ * 内容跟随消息流；复用组件（FinalStep/试听/偏好钮）的锚点与排版类保持原样。 */
+.lesson-conv-step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.lesson-conv-step-card .lesson-step {
+  border: none;
+  background: transparent;
+  padding: 0;
+  gap: 8px;
+}
+
+.lesson-conv-step-card .lesson-versions {
+  gap: 10px;
+}
+
+.lesson-conv-step-card .lesson-version {
+  flex-wrap: wrap;
+}
+
+.lesson-conv-step-card .lesson-preference {
+  row-gap: 6px;
+}
+
+.lesson-conv-step-card .lesson-closing {
+  row-gap: 6px;
+}
+
+/* S2 收局回看：E12 摘要取不到时的 fail-honest 披露行（不编造摘要行）。 */
+.lesson-conv-summary-missing {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 12px;
+}
+
+/* S2 收局保存失败：步卡域驻留披露（重试前不清；不落共享 error 槽）。 */
+.lesson-conv-close-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 12px;
+}
+

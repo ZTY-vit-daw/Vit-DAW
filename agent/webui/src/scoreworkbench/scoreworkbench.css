@@ -1,0 +1,454 @@
+/* SCORE-WORKBENCH-1 M2：谱面工作台面板样式（styles.css 既有文件不动——域栅栏）。 */
+
+.score-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  min-height: 0;
+  position: relative;
+  /* 558：滚入视野（scrollIntoView block:end）时为底部固定输入框留边——
+     end 对齐把元素底边停在「滚动容器可视底 - 此值」处，不被 composer 区盖住。 */
+  scroll-margin-bottom: 96px;
+}
+
+/* 451：谱面主区（stage + 草稿侧栏的横向容器）。 */
+.score-main {
+  display: flex;
+  gap: 8px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.score-main .score-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.score-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.score-tool-group {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  border-radius: 8px;
+}
+
+.score-tool {
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.score-tool:hover:not(:disabled) {
+  background: rgba(127, 127, 127, 0.18);
+}
+
+.score-tool.active {
+  background: rgba(96, 165, 250, 0.28);
+  border-color: rgba(96, 165, 250, 0.7);
+}
+
+.score-tool:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* 615 SCORE-TIE-GESTURE-1：可发现性提示态——「延音接续」未选中时弱化但仍可点击
+   （点击=状态行提示「先点选一个音符再建立延音」；悬停 title 说明手势）。 */
+.score-tool--hint {
+  opacity: 0.6;
+}
+
+.score-tool--hint:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.score-tool.primary {
+  background: rgba(59, 130, 246, 0.85);
+  color: #fff;
+}
+
+.score-tool.secondary {
+  border-color: rgba(127, 127, 127, 0.5);
+}
+
+.score-pitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.score-pitch select {
+  font-size: 12px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid rgba(127, 127, 127, 0.5);
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+
+.score-stage {
+  /* 578 SCORE-ADAPTIVE-WIDTH-1：安全宽度上限常量（便于调整或移除）；超过时在
+     .score-main 内水平居中、两侧留白；低于最小可读宽时由 SVG 自身宽度触发横向滚动。 */
+  --score-stage-max-width: 1200px;
+  position: relative;
+  width: 100%;
+  max-width: var(--score-stage-max-width);
+  margin-inline: auto;
+  box-sizing: border-box;
+  /* 565 返修三：纵向溢出不得冒竖滚动条——真栈内容偶尔比容器高 1-2px（caret 等
+     覆盖子元素 poke 出 SVG 底；SVG 字形盒 ink），竖滚动条把容器挤窄 15px → 谱面
+     SVG 宽度 644↔659 抖动 → 位置点整体移动、虚影与落下的音符错位 12.85px。
+     编辑器按 558 设计整块可见：纵向不滚动（SVG 底部本有 8px 空白边，越界的
+     1-2px 覆盖元素尖端不可见内容，裁掉不影响显示）；横向滚动保留（578 窄窗不硬挤）。 */
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  min-height: 180px;
+}
+
+/* 565：svg-host 是虚影/光标线/随谱游标的定位原点——与 SVG 同一原点（4px 内边距
+   已移除：它曾让这些元素比真实位置高 4px）。 */
+.score-svg-host {
+  position: relative;
+}
+
+.score-svg-host svg {
+  display: block;
+}
+
+.score-overlay {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* 555 工具图标（currentColor 描边，浅色/深色主题均清晰；文字名称并排） */
+.score-tool-icon {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+
+/* 555 选中信息读数（第 N 小节第 X 拍起 · 长 Y 拍 · 音高；无选中=空） */
+.score-selection-info {
+  font-size: 12px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+/* 568：选中信息独立恒高行（工具栏 fieldset 与谱面之间）——空时占位、有内容
+   也不超过一行（nowrap），高度与内容无关。真栈：行内放时「选中信息」把工具栏
+   撑高一行 → 谱表下移 46px → 指针相对谱面跳高约 9 音级 → 单击改音高。 */
+.score-selection-line {
+  min-height: 16px;
+  height: 16px;
+  margin: 2px 0;
+  overflow: hidden;
+  line-height: 16px;
+}
+
+/* 555 编辑器上方提示行（样式按卡面落在 scoreworkbench.css，不碰 lesson.css） */
+.lesson-editor-hint {
+  margin: 0 0 8px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* 555 提交说明行（canceled/failed 时出现在提交按钮旁；applied 路径不渲染） */
+.lesson-submit-note {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #f59e0b;
+}
+
+.score-statusline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* 580 SCORE-SPLIT-UX-1：悬停在音符上时的右键拆分提示（单行省略，不引起布局抖动）。 */
+.score-hover-hint {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: rgba(37, 99, 235, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.score-hover-hint:empty {
+  display: none;
+}
+
+/* 580：悬停音符时的淡淡高亮（覆盖该音时值区间，绝不撑出滚动条、不阻挡指针）。 */
+.score-split-highlight {
+  position: absolute;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.score-split-highlight--splittable {
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+}
+
+.score-split-highlight--locked {
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+}
+
+.score-diff[data-diff="true"] {
+  color: #f59e0b;
+}
+
+.score-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.score-confirm {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  background: rgba(15, 18, 24, 0.86);
+  border-radius: 8px;
+  z-index: 5;
+  /* 557 并入（主管真栈截图）：深色半透明底上显式设浅色文字——说明段/用途行
+     （写入内核并提交本步）继承本色，不再深字压深底。写入/清空/草稿三确认框共用。 */
+  color: #e5e7eb;
+}
+
+/* 确认框内次要按钮在深底上可见（浅字+亮描边+淡底）；primary 蓝底白字不动。 */
+.score-confirm .score-tool.secondary {
+  color: #e5e7eb;
+  border-color: rgba(229, 231, 235, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.score-confirm p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.score-confirm-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* M4 随谱游标（playhead 竖线，jsdom/浏览器均无脚本动画） */
+.score-cursor {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  background: rgba(239, 68, 68, 0.9);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 554 输入光标线（落音后=该音末尾；蓝竖线与随谱游标红竖线视觉区分） */
+.score-caret {
+  position: absolute;
+  width: 2px;
+  background: rgba(96, 165, 250, 0.85);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* 554/565 悬停虚影（零尺寸锚点容器；中心=落点音符头中心）+ 半透明符头圆点。
+   延音链近似（所选时值从半拍起被记谱写成延音链）：两个符头 + 虚线连线。 */
+.score-preview {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.score-preview-head {
+  position: absolute;
+  width: 12px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(96, 165, 250, 0.4);
+  border: 1px solid rgba(96, 165, 250, 0.7);
+}
+
+.score-preview-tie {
+  position: absolute;
+  height: 0;
+  transform: translateY(-50%);
+  border-top: 1px dashed rgba(96, 165, 250, 0.7);
+}
+
+/* 565 落点参考线（贯穿谱表的细竖线）+ 拍位标签（「第 N 小节第 X 拍」） */
+.score-drop-line {
+  position: absolute;
+  width: 1px;
+  background: rgba(96, 165, 250, 0.45);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 577 SCORE-DROP-LABEL-OVERFLOW-1：不再用 translate(-50%, -100%)——由 panel 按
+   容器宽高与实测标签尺寸直接计算左上角坐标（靠右翻左、靠左翻右、靠顶放内侧），
+   layout 盒与绘制盒完全一致，绝不把 .score-stage 撑出横向滚动条。 */
+.score-drop-label {
+  position: absolute;
+  font-size: 11px;
+  line-height: 14px;
+  color: rgba(59, 130, 246, 0.95);
+  background: rgba(255, 255, 255, 0.88);
+  padding: 0 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* SCORE-ENTRY-REACH-1 (D4)：渲染期错误边界的降级 UI（错误显形+重试，不卸载面板） */
+.score-panel-error {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+.score-panel-error-title {
+  margin: 0;
+  font-weight: 600;
+}
+.score-panel-error-detail {
+  margin: 0;
+  opacity: 0.85;
+  word-break: break-all;
+}
+
+/* 397: keep the established score paper and blue selection; identity is a
+   persistent track spine, separate from the notation and its editing tools. */
+.score-track-workbench {
+  display: grid;
+  grid-template-columns: minmax(104px, 23%) minmax(0, 1fr);
+  position: relative;
+  min-height: 240px;
+  font-size: 13px;
+}
+.score-track-list { border-right: 1px solid rgba(127, 127, 127, .3); padding: 8px; }
+.score-track-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 8px; flex-wrap: wrap; }
+.score-track-item { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; margin: 0 0 5px; padding: 9px 8px; color: inherit; background: transparent; border: 1px solid transparent; border-left: 3px solid transparent; border-radius: 5px; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.score-track-item small { font-size: 12px; opacity: .8; }
+.score-track-item:hover:not(:disabled) { background: rgba(127, 127, 127, .12); }
+.score-track-item[aria-pressed="true"] { background: rgba(96, 165, 250, .15); border-left-color: #60a5fa; }
+.score-track-item:disabled { cursor: wait; opacity: .65; }
+.score-track-editor { min-width: 0; }
+.score-binding-heading { display: flex; flex-direction: column; gap: 4px; padding: 12px 10px; border-bottom: 1px solid rgba(127, 127, 127, .25); overflow-wrap: anywhere; }
+.score-binding-heading small, .score-binding-heading span { font-size: 12px; opacity: .8; }
+.score-binding-heading strong { font-size: 14px; }
+.score-binding-message { margin: 8px 10px; line-height: 1.6; overflow-wrap: anywhere; }
+.score-binding-empty { padding: 24px 12px; margin: 0; line-height: 1.7; }
+.score-clip-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; }
+.score-clip-picker select { min-width: 0; max-width: 100%; padding: 5px; font: inherit; color: inherit; background: transparent; border: 1px solid rgba(127, 127, 127, .5); border-radius: 6px; }
+.score-binding-switch { position: absolute; inset: 0; z-index: 8; display: flex; flex-direction: column; justify-content: center; padding: 20px; border-radius: 8px; background: rgba(15, 18, 24, .97); color: #f1f5f9; line-height: 1.7; }
+.score-binding-switch p { overflow-wrap: anywhere; }
+.score-track-workbench button:focus-visible, .score-track-workbench select:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+.score-overlay[aria-disabled="true"] { cursor: default; }
+/* 615 SCORE-TIE-GESTURE-1：音尾热区悬停光标——横向拖拽延长语义（抓符头/符杆仍是
+   移动，默认 crosshair 不变）。 */
+.score-workbench[data-score-tie-tail]:not([data-score-tie-tail=""]) .score-overlay {
+  cursor: col-resize;
+}
+
+/* 615：延音拖接提示高亮——hover=拖接中可连接目标（绿系，与拆分蓝/选中蓝/游标红
+   可区分）；reject=非法落点后「下一个音」引导（红系虚线）。不阻挡指针。 */
+.score-tie-hint {
+  position: absolute;
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.score-tie-hint--hover {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.5);
+}
+
+.score-tie-hint--reject {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px dashed rgba(239, 68, 68, 0.5);
+}
+/* SCORE-DRAFT-UI-1 (451)：草稿侧栏（stage 右侧窄轨；data-score-draft-* 为
+   渲染面烟测/单测锚点）。侧栏只是草稿库入口——没有任何写轨路径。 */
+.score-drafts {
+  flex: 0 0 212px;
+  width: 212px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 8px;
+  min-height: 0;
+  overflow: auto;
+  font-size: 12px;
+}
+.score-drafts-heading { display: flex; align-items: center; gap: 6px; }
+.score-drafts-heading strong { font-size: 13px; }
+.score-drafts-count { opacity: 0.8; }
+.score-drafts-heading .score-tool { margin-left: auto; }
+.score-drafts-note, .score-draft-promote-note { margin: 0; opacity: 0.75; line-height: 1.5; overflow-wrap: anywhere; }
+.score-drafts-empty { margin: 0; opacity: 0.8; line-height: 1.6; }
+.score-drafts-error { margin: 0; color: #f59e0b; line-height: 1.5; overflow-wrap: anywhere; }
+.score-draft-usage-over { margin: 0; color: #f59e0b; line-height: 1.5; overflow-wrap: anywhere; }
+.score-draft-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.score-draft-row { display: flex; flex-direction: column; gap: 3px; padding: 6px; border: 1px solid rgba(127, 127, 127, 0.3); border-radius: 6px; }
+.score-draft-row[data-score-draft-active="true"] { border-color: rgba(96, 165, 250, 0.7); background: rgba(96, 165, 250, 0.12); }
+.score-draft-row-name { font-weight: 600; overflow-wrap: anywhere; }
+.score-draft-row small { opacity: 0.8; line-height: 1.45; overflow-wrap: anywhere; }
+.score-draft-row .score-draft-warn { color: #f59e0b; opacity: 1; }
+.score-draft-row-actions { display: flex; gap: 4px; }
+.score-draft-save { display: flex; flex-direction: column; gap: 5px; margin-top: auto; padding-top: 6px; border-top: 1px solid rgba(127, 127, 127, 0.3); }
+.score-draft-field { display: flex; flex-direction: column; gap: 2px; }
+.score-draft-field input { font: inherit; color: inherit; background: transparent; border: 1px solid rgba(127, 127, 127, 0.5); border-radius: 6px; padding: 3px 5px; min-width: 0; }
+.score-draft-actions-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+@media (max-width: 480px) {
+  .score-track-workbench { grid-template-columns: 104px minmax(0, 1fr); }
+  .score-track-list { padding: 5px; }
+  .score-binding-switch .score-confirm-buttons { flex-wrap: wrap; }
+  /* 451：窄视口草稿侧栏落到谱面下方，不挤压记谱宽度。 */
+  .score-main { flex-direction: column; }
+  .score-drafts { flex: 0 0 auto; width: auto; }
+}

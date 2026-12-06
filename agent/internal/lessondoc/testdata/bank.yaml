@@ -1,0 +1,25 @@
+# LESSON-DOC-LOAD-1 夹具题库（两道题同材料同规则；程序复算=同音反复 B）。
+schema_version: vit.lesson_question_bank.v0
+bank_id: lessondoc-test-bank
+title: lessondoc fixture bank
+default_listen_gate: unverified
+questions:
+  - id: q-main
+    knowledge_point: s1
+    type: choice_listen
+    prompt: 开头四个音的高度关系？
+    options: {A: 逐个升高, B: 一样高, C: 逐个降低}
+    materials:
+      - {ref: fixture-material, bars: [1, 1]}
+    rule: {name: first_notes_pitch_relation, params: {count: 4}}
+    registered_answer: B
+    equivalent_question: q-equiv
+  - id: q-equiv
+    knowledge_point: s1
+    type: choice_listen
+    prompt: 再听一遍：开头四个音？
+    options: {A: 逐个升高, B: 一样高, C: 逐个降低}
+    materials:
+      - {ref: fixture-material, bars: [1, 1]}
+    rule: {name: first_notes_pitch_relation, params: {count: 4}}
+    registered_answer: B

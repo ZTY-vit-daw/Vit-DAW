@@ -1,0 +1,200 @@
+# LESSON-DOC-LOAD-1 单测夹具：21 步课程骨架 + 题库/语料/材料引用（全为测试
+# fixture，不代表真实课程内容）。正例=原样；负例在临时副本上做定点替换。
+schema_version: vit.lesson_document.v0
+id: fixture-lesson
+revision: 1
+title: 单测用乐局文档
+lesson_id: unit2
+created_from: test
+materials:
+  catalog: materials/catalog.yaml
+  wav_manifest: materials/wav/manifest.json
+  readings:
+    - readings.yaml
+  textbook_images: pages/
+bank:
+  file: bank.yaml
+course:
+  steps:
+    - id: s0_opening
+      kind: opening
+      title: 开场讲解
+      teach:
+        points:
+          - 先听、再说、再写
+    - id: s1
+      kind: knowledge
+      knowledge_point: s1
+      title: 知识点 1
+      question: { main: q-main, equivalent: q-equiv }
+      teach:
+        points:
+          - 知识点 1 的讲解
+    - id: s2
+      kind: knowledge
+      knowledge_point: s2
+      title: 知识点 2
+      question: { main: q-main, equivalent: q-equiv }
+      teach:
+        points:
+          - 知识点 2 的讲解
+    - id: s3
+      kind: knowledge
+      knowledge_point: s3
+      title: 知识点 3
+      question: { main: q-main, equivalent: q-equiv }
+      teach:
+        points:
+          - 知识点 3 的讲解
+    - id: s4
+      kind: knowledge
+      knowledge_point: s4
+      title: 知识点 4
+      question: { main: q-main, equivalent: q-equiv }
+      teach:
+        points:
+          - 知识点 4 的讲解
+    - id: s5
+      kind: knowledge
+      knowledge_point: s5
+      title: 知识点 5
+      question: { main: q-main, equivalent: q-equiv }
+      teach:
+        points:
+          - 知识点 5 的讲解
+    - id: s6
+      kind: knowledge
+      knowledge_point: s6
+      title: 知识点 6
+      question: { main: q-main, equivalent: q-equiv }
+      teach:
+        points:
+          - 知识点 6 的讲解
+    - id: s7
+      kind: knowledge
+      knowledge_point: s7
+      title: 知识点 7
+      question: { main: q-main, equivalent: q-equiv }
+      teach:
+        points:
+          - 知识点 7 的讲解
+    - id: s8
+      kind: knowledge
+      knowledge_point: s8
+      title: 知识点 8
+      question: { main: q-main, equivalent: q-equiv }
+      teach:
+        points:
+          - 知识点 8 的讲解
+    - id: s9
+      kind: knowledge
+      knowledge_point: s9
+      title: 知识点 9
+      question: { main: q-main, equivalent: q-equiv }
+      teach:
+        points:
+          - 知识点 9 的讲解
+    - id: s10
+      kind: knowledge
+      knowledge_point: s10
+      title: 知识点 10
+      question: { main: q-main, equivalent: q-equiv }
+      teach:
+        points:
+          - 知识点 10 的讲解
+    - id: s11
+      kind: knowledge
+      knowledge_point: s11
+      title: 知识点 11
+      question: { main: q-main, equivalent: q-equiv }
+      teach:
+        points:
+          - 知识点 11 的讲解
+    - id: s12_listen
+      kind: listen_only
+      title: 板块四赏析
+      teach:
+        points:
+          - 只讲不设题
+    - id: s13_form_free_curve
+      kind: practice1_form
+      form: free_curve
+      title: 实践一·自由曲线
+      answer_track: 答题一
+      meter: 4/4
+      window: [0, 8]
+      teach:
+        points:
+          - 按形状写两小节
+    - id: s14_form_flat_line
+      kind: practice1_form
+      form: flat_line
+      title: 实践一·平直线
+      answer_track: 答题一
+      meter: 4/4
+      window: [8, 16]
+      teach:
+        points:
+          - 按形状写两小节
+    - id: s15_form_gentle_motion
+      kind: practice1_form
+      form: gentle_motion
+      title: 实践一·平缓进行
+      answer_track: 答题一
+      meter: 4/4
+      window: [16, 24]
+      teach:
+        points:
+          - 按形状写两小节
+    - id: s16_form_undulating
+      kind: practice1_form
+      form: undulating
+      title: 实践一·跌宕起伏
+      answer_track: 答题一
+      meter: 4/4
+      window: [24, 32]
+      teach:
+        points:
+          - 按形状写两小节
+    - id: s17_technique
+      kind: practice2_technique
+      title: 实践二·发展一段旋律
+      answer_track: 答题二
+      meter: 4/4
+      window: [0, 0]
+      reference_key: exercise2-prototype
+      techniques: [ornament, rhythm_change]
+      teach:
+        points:
+          - 选一种手法发展
+    - id: s18_reference
+      kind: practice3_reference
+      title: 实践三·参照节奏写八小节
+      answer_track: 答题三
+      meter: 2/4
+      window: [0, 16]
+      reference_key: sanshilipu-rhythm
+      teach:
+        points:
+          - 照节奏写八小节
+    - id: s19_versions
+      kind: final_versions
+      title: 成曲两版比较
+      versions:
+        version_a: { preset: soft_keys_384, label: 中性键盘音色 }
+        version_b: { preset: ep1_factory, label: EP 1 }
+      teach:
+        points:
+          - 两版比较
+    - id: s20_closing
+      kind: closing
+      title: 收局
+      teach:
+        points:
+          - 命名、保存、摘要
+assessment:
+  judge: deterministic
+teaching_loop:
+  mode: agent_mediated
+completion:
+  save_gate: true

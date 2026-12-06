@@ -1,0 +1,53 @@
+# 613-C v2 示例：乐器声明带音色库（instruments[].soundfont）。
+#
+# 口径（613-C 卡 + 2026-12-03-legame-format-v2-draft.md §2.4）：
+#   - instruments[].soundfont 是可选字段：包内采样器音色库相对路径（MAT-PATH 同口径：
+#     POSIX 斜杠、禁绝对路径/'..'/反斜杠；扩展名 .sf2/.sf3；存在性归 ValidateAssetFiles）；
+#   - 缺省 = 不声明音色库，运行时不动插件状态（旧设计源行为不变）；仅采样器类乐器声明；
+#   - instruments[].params 的数值项编译进试听侧车，运行时按 set_plugin_param 设 bank /
+#     音色号（键=内核参数标识；Juicy SF 3.1.0 的 bank/preset 自动化参数 id 见 613 报告）。
+# 资产为占位 stub（.vst3/.sf2 是文本占位、dongfang.mid 为可解析 SMF 占位），仅供
+# ValidateAssetFiles 存在性检查与示例展示，不是真实插件/音色。
+schema_version: vit.legame_design.v0
+id: format-v2-soundfont
+title: 教学乐局 v2 音色库乐器示例
+materials:
+  - id: dongfang-midi
+    kind: midi
+    file: assets/midi/dongfang.mid
+    purpose: 主线谱例与试听（看到的=听到的）
+    source: 教材配套
+instruments:
+  - id: gm-piano
+    plugin: plugins/juicysf/JuicySF.vst3
+    display_name: 钢琴（Juicy SF + 音色库）
+    soundfont: assets/soundfonts/GeneralUser_GS.sf2
+    params:
+      "3016252": 0      # bank（Juicy SF 3.1.0 的 bank 自动化参数 id）
+      "1167385311": 2   # preset：bank 0 / program 2 = Electric Grand Piano（613 默认钢琴裁定）
+fx_chains:
+  - id: chain-clean
+    display_name: 直通链
+    slots: []
+workspace:
+  timing: {time_signature: 4/4, tempo_bpm: 88}
+  tracks:
+    - id: t-melody
+      name: 主线
+      role: reference
+      initial_material: dongfang-midi
+      instrument: gm-piano
+      fx_chain: chain-clean
+flow:
+  progression: ordered
+  nodes:
+    - id: s1
+      title: 听钢琴音色
+      task: 播放参考动机，听带音色库的钢琴音色
+      lead: human
+      audition:
+        source_kind: material_midi
+        material: dongfang-midi
+        instrument: gm-piano
+        chain: chain-clean
+        transport: {loop: true, stop: user}

@@ -1,0 +1,88 @@
+# 609-B v2 格式示例：教学乐局分区全量正例（覆盖 v2 全部新词汇，0 E）。
+#
+# v2 增量（同一 schema_version，additive；骨架与 v1 相同）：
+#   - bank.sources[]：题库区（题源索引，不内联题目；asks.ref 用 <题源 id>#<题 id>）；
+#   - materials[].pickup_beats：弱起量逐材料登记（show/audition.bars 是 1 基页面
+#     小节号，弱起不占号；换算语义归编译桥接，本示例只登记）；
+#   - instruments[].params + 随包插件路径形态 plugin（.vst3 包内相对路径）；
+#   - flow.nodes[].show[]（谱例面：材料 + 1 基小节窗）/ locks（节点加锁闭集
+#     {instrument, fx, question, metronome, tempo}）/ timing（set_timing 取值来源）；
+#   - runtime_operations 增 kind=set_timing（set_time_signature/set_tempo 取值在
+#     目标节点 timing 上；set_time_signature_table 仅登记 → W-CHK 降级）。
+# 预期诊断：0 E / 1 W（set_time_signature_table 的 W-CHK）/ 5 I
+#   （evidence_recording/submission/completion 段缺省注入提示、runtime_operations
+#   计数提示、s19 audition.switchable 的「v2 起缺省可切换，声明仅作备注」）。
+schema_version: vit.legame_design.v0
+id: format-v2-demo
+title: 教学乐局 v2 词汇全量正例
+bank:
+  sources:
+    - {id: unit2-questions, kind: question_bank, file: lessonbank/bank.yaml}
+    - {id: unit2-readings, kind: readings, file: lessonbank/unit2.readings.yaml}
+    - {id: unit2-seed, kind: seed_manifest, file: assets/seed/seed-midi-manifest.json}
+materials:
+  - id: dongfang-midi
+    kind: midi
+    file: assets/midi/dongfang.mid
+    purpose: 主线谱例与试听（看到的=听到的）
+    source: 教材配套
+    pickup_beats: 1
+  - {id: contour-ref, kind: symbolic_reference, file: assets/symbolic/contour.json, purpose: 轮廓参照, source: 教学示例}
+instruments:
+  - id: gm-piano
+    plugin: plugins/juicysf/JuicySF.vst3
+    display_name: 钢琴
+    params: {soundfont: assets/soundfonts/GeneralUser_GS.sf2, bank: 0, preset: 0}
+  - id: keys-soft
+    plugin: "VST3-Surge XT-1e1bcfb-190e4fbd"
+    display_name: 中性键盘
+fx_chains:
+  - id: chain-clean
+    display_name: 直通链
+    slots: []
+workspace:
+  timing: {time_signature: 4/4, tempo_bpm: 88}
+  tracks:
+    - id: t-melody
+      name: 主线
+      role: reference
+      instrument: gm-piano
+      fx_chain: chain-clean
+runtime_operations:
+  - {id: op-s18-meter, kind: set_timing, node: s18, commands: [set_time_signature, set_tempo]}
+  - {id: op-s19-table, kind: set_timing, node: s19, commands: [set_time_signature, set_time_signature_table]}
+  - {id: op-assemble, kind: assemble_track, track: t-melody, commands: [add_track, rename_track]}
+flow:
+  progression: ordered
+  nodes:
+    - id: s18
+      title: 知识点：拍号变换
+      task: 听 2/4 拍版本并对照谱例
+      lead: human
+      timing: {time_signature: 2/4, tempo_bpm: 84}
+      show:
+        - {material: dongfang-midi, bars: [1, 4]}
+      audition:
+        source_kind: material_midi
+        material: dongfang-midi
+        instrument: gm-piano
+        chain: chain-clean
+      locks: [instrument, fx, question]
+      asks:
+        - {id: q1, ref: "unit2-questions#s18-main-contour"}
+    - id: s19
+      title: 谱例并排与加锁示意
+      task: 两段谱例并排看；节拍器与速度固定
+      lead: human
+      timing: {time_signature: 2/4}
+      show:
+        - {material: dongfang-midi, bars: [1, 8]}
+        - {material: contour-ref}
+      audition:
+        source_kind: material_midi
+        material: dongfang-midi
+        instrument: keys-soft
+        chain: chain-clean
+        switchable:
+          - {id: sw-fx, kind: fx_load, options: [chain-clean]}
+      locks: [metronome, tempo]

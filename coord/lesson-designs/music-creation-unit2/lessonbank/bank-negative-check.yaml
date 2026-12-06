@@ -1,0 +1,19 @@
+# 519 负例卷（P4「故意放一道错题的负例必须被拦下」）——不是课堂内容。
+# 本卷把 s1-main-uniform-listen 的预期值故意登记错（B→C）：加载三验应拒绝整卷，
+# 拒绝原因须披露 [2] 答案不一致：程序复算 B，备课登记 C。
+# 用途：加载校验自检（见 run 目录三验命令与输出）；不进课堂、不发载荷。
+schema_version: vit.lesson_question_bank.v0
+bank_id: unit2-content-negative-check
+title: 负例自检卷（故意错答一处；验证三验拦截）
+default_listen_gate: unverified
+questions:
+  - id: negative-s1-wrong-answer
+    knowledge_point: s1
+    type: choice_listen
+    prompt: 听开头四个音，音高是哪种情况？
+    options: {A: 逐个升高, B: 一样高, C: 逐个降低}
+    materials:
+      - {ref: pitch-repeat-v2, bars: [1, 4]}
+    rule: {name: first_notes_pitch_relation, params: {count: 4}}
+    registered_answer: C   # 负例：故意登记错。正确预期值为 B（开头 4 音=5 5 5 5 同高）；程序复算 B ≠ 登记 C → 必须被 [2] 拦截
+    hint: 负例题，不用于课堂。

@@ -1,0 +1,76 @@
+{
+  "schema_version": "vit.legame_audition_plan.v0",
+  "card_id": "audition-answer-track",
+  "produces_audio_asset": false,
+  "instruments": [
+    {
+      "id": "keys-soft",
+      "plugin": "VST3-Surge XT-1e1bcfb-190e4fbd",
+      "display_name": "中性键盘"
+    }
+  ],
+  "fx_chains": [
+    {
+      "id": "chain-clean",
+      "display_name": "直通链",
+      "slots": []
+    },
+    {
+      "id": "chain-hall",
+      "display_name": "大厅混响链",
+      "slots": [
+        {
+          "id": "slot-hall",
+          "plugin": "VST3-Pro-R",
+          "params": {
+            "mix": 0.25
+          }
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "reference-track",
+      "name": "参考与示范",
+      "role": "reference"
+    },
+    {
+      "id": "answer-track",
+      "name": "我的旋律",
+      "role": "user_work",
+      "instrument": "keys-soft",
+      "fx_chain": "chain-clean"
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "n2-listen-back",
+      "audition": {
+        "source_kind": "answer_track",
+        "step": "n1-write",
+        "instrument": "keys-soft",
+        "chain": "chain-hall",
+        "transport": {
+          "loop": true,
+          "start_seconds": 0,
+          "end_seconds": 0,
+          "stop": "user"
+        },
+        "switchable": [
+          {
+            "id": "sw-chain",
+            "kind": "fx_load",
+            "options": [
+              "chain-clean",
+              "chain-hall"
+            ]
+          }
+        ],
+        "produces_audio_asset": false
+      }
+    }
+  ],
+  "assets": [],
+  "runtime_operations": []
+}

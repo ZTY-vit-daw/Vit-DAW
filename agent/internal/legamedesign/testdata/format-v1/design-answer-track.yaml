@@ -1,0 +1,71 @@
+# 603 S1 格式示例③：实践后 answer_track 返听设计源（MIDI 答题轨 + 乐器 + FX）。
+#
+# 口径（2026-12-02 21:3x 用户更正）：
+#   - 返听 = 直接播放工程内答题轨的 MIDI clip + 乐器/FX 链，不渲染 wav；
+#   - answer_track 来源必须引用 workspace.tracks[] 中的答题轨；
+#   - switchable.kind v0 只接受 fx_load（instrument_preset/fx_bypass 出 W 降级诊断）。
+schema_version: vit.legame_design.v0
+id: audition-answer-track
+title: 答题轨返听
+brief:
+  music_task: 写两小节旋律并返听比较两条效果器链
+materials:
+  - id: answer-template
+    kind: symbolic_reference
+    file: assets/symbolic/answer-template.json
+    purpose: 答题轨形状示范（符号数据，不是音频）
+    source: 教学示例
+instruments:
+  - id: keys-soft
+    plugin: "VST3-Surge XT-1e1bcfb-190e4fbd"
+    display_name: 中性键盘
+fx_chains:
+  - id: chain-clean
+    display_name: 直通链
+    slots: []
+  - id: chain-hall
+    display_name: 大厅混响链
+    slots:
+      - id: slot-hall
+        plugin: VST3-Pro-R
+        params: {mix: 0.25}
+workspace:
+  timing:
+    time_signature: 2/4
+    key_signature: C
+    tempo_bpm: 80
+  tracks:
+    - id: reference-track
+      name: 参考与示范
+      role: reference
+    - id: answer-track
+      name: 我的旋律
+      role: user_work
+      instrument: keys-soft
+      fx_chain: chain-clean
+      editable_by_user: true
+flow:
+  progression: ordered
+  nodes:
+    - id: n1-write
+      title: 写两小节旋律
+      task: 在答题轨写两小节旋律
+      lead: human
+      answer: {grid: eighth, durations: [quarter, eighth]}
+    - id: n2-listen-back
+      title: 返听自己的答题轨
+      task: 直接播放答题轨上的 MIDI clip，切换直通/混响链比较
+      lead: human
+      audition:
+        # answer_track 返听：step 指向产生 AnswerClip 的答题步骤（运行期按步骤定位，
+        # 直接播工程内答题轨 + 乐器/FX，不渲染 wav、不产音频资产）。
+        source_kind: answer_track
+        step: n1-write
+        instrument: keys-soft
+        chain: chain-hall
+        transport: {loop: true, stop: user}
+        switchable:
+          - {id: sw-chain, kind: fx_load, options: [chain-clean, chain-hall]}
+      asks:
+        - id: q1
+          question: 加了混响之后，你的旋律听起来更远还是更近？

@@ -1,0 +1,227 @@
+# 505 LESSONBANK-1 样例题库（vit.lesson_question_bank.v0）。
+# 机制样例：S1–S11 每知识点的主用题与清单写明的点选题；答案登记值全部取自
+# 验收清单 S 行（用户 2026-11-25 确认稿），加载三验时与程序复算值对照。
+# 题干措辞为 LESSON-V2-DRAFT 草稿原样，正式内容（措辞、等价题选材）属 D-4 内容卡。
+schema_version: vit.lesson_question_bank.v0
+bank_id: unit2-sample-505
+title: 模拟课样例题库（505 复算样例）
+default_listen_gate: unverified
+questions:
+  # ---- S1 同音反复 ----
+  - id: s1-main-uniform-listen
+    knowledge_point: s1
+    type: choice_listen
+    prompt: 听开头四个音，音高是哪种情况？
+    options: {A: 逐个升高, B: 一样高, C: 逐个降低}
+    materials:
+      - {ref: pitch-repeat-v2, bars: [1, 4]}
+    rule: {name: first_notes_pitch_relation, params: {count: 4}}
+    registered_answer: B
+    hint: 再听一遍开头：这四个音是往上走、往下走，还是停在一个高度？
+  - id: s1-click-same-as-previous
+    knowledge_point: s1
+    type: score_click
+    prompt: 点出所有「和前一个音一样高」的音。
+    materials:
+      - {ref: pitch-repeat-v2, bars: [1, 4]}
+    rule: {name: click_same_as_previous}
+    registered_click: {count: 8}
+    hint: 逐个音对着看：哪个音和它前面那个音一样高？
+  # ---- S2 级进 ----
+  - id: s2-main-step-up-listen
+    knowledge_point: s2
+    type: choice_listen
+    prompt: 《哆来咪》取第一句，相邻的音怎么走？
+    options: {A: 一个音挨一个音往上走, B: 停在同一高度, C: 跳得很远}
+    materials:
+      - {ref: pitch-step-up-v2, bars: [1, 4]}
+    rule: {name: step_motion_dominant}
+    registered_answer: A
+    hint: 盯着谱子再听：每个音比前一个高一点点，还是低一点点？
+  # ---- S3 跳进 ----
+  - id: s3-main-large-leap-listen
+    knowledge_point: s3
+    type: choice_listen
+    prompt: 《东方之珠》取一句，和前面的例子比，相邻两音的距离怎么样？
+    options: {A: 隔得很远，有大跳, B: 很近，一个音挨一个音}
+    materials:
+      - {ref: pitch-large-leap, bars: [0, 4]}
+    rule: {name: large_leap_presence}
+    registered_answer: A
+    hint: 听着像走路还是像跨大步？
+  - id: s3-click-large-leap-landings
+    knowledge_point: s3
+    type: score_click
+    prompt: 在《东方之珠》里点出所有大跳的后一个音。
+    materials:
+      - {ref: pitch-large-leap, bars: [0, 4]}
+    rule: {name: click_large_leap_landings}
+    registered_click: {count: 9}
+    hint: 大跳就是隔得很远的两个音：找后面落下的那一个。
+  # ---- S4 均分 ----
+  - id: s4-main-uniform-pair
+    knowledge_point: s4
+    type: choice_listen_pair
+    prompt: 哪一条里每个音的长短都一样？（甲先放，乙后放）
+    options: {A: 甲, B: 乙}
+    materials:
+      - {ref: rhythm-even, bars: [3, 3]}
+      - {ref: rhythm-long-short-v2, bars: [3, 3]}
+    rule: {name: uniform_bar_identification}
+    registered_answer: A
+    hint: 再听一遍，跟着每个音点一下头，看步子是不是一样大。
+  - id: s4-score-uniform-bar
+    knowledge_point: s4
+    type: choice_score
+    prompt: 三小节并排看，哪一小节是均分节奏？
+    options: {A: 第一小节, B: 第二小节, C: 第三小节}
+    materials:
+      - {ref: rhythm-even, bars: [2, 2]}
+      - {ref: rhythm-long-short-v2, bars: [1, 1]}
+      - {ref: rhythm-short-long, bars: [1, 1]}
+    rule: {name: uniform_bar_identification}
+    registered_answer: A
+    hint: 看每个音站的地方：哪一小节的音隔得完全一样远？
+  # ---- S5 前长后短 ----
+  - id: s5-main-long-short-listen
+    knowledge_point: s5
+    type: choice_listen
+    prompt: 听前长后短节奏例第 1 小节，长的音在前面还是后面？
+    options: {A: 前面长、后面短, B: 前面短、后面长, C: 每个音一样长}
+    materials:
+      - {ref: rhythm-long-short-v2, bars: [1, 1]}
+    rule: {name: long_short_position}
+    registered_answer: A
+    hint: 再听一遍：是先拖一个长音，再蹦出两个短音吗？
+  - id: s5-click-longest
+    knowledge_point: s5
+    type: score_click
+    prompt: 在第 1 小节点出「长的那一个音」。
+    materials:
+      - {ref: rhythm-long-short-v2, bars: [1, 1]}
+    rule: {name: click_longest_note}
+    registered_click: {count: 1}
+    hint: 哪个音站得最久？点它。
+  # ---- S6 前短后长 ----
+  - id: s6-main-short-long-listen
+    knowledge_point: s6
+    type: choice_listen
+    prompt: 听前短后长节奏例第 1 小节，长的音在前面还是后面？
+    options: {A: 前面长、后面短, B: 前面短、后面长, C: 每个音一样长}
+    materials:
+      - {ref: rhythm-short-long, bars: [1, 1]}
+    rule: {name: long_short_position}
+    registered_answer: B
+    equivalent_question: s6-equiv-short-long-pair
+    hint: 再听一遍：开头是两个很快过去的短音，还是拖住的音？
+  - id: s6-equiv-short-long-pair
+    knowledge_point: s6
+    type: choice_listen_pair
+    prompt: 哪一条是短音在前、长音在后？（甲先放，乙后放）
+    options: {A: 甲, B: 乙}
+    materials:
+      - {ref: rhythm-long-short-v2, bars: [1, 1]}
+      - {ref: rhythm-short-long, bars: [1, 1]}
+    rule: {name: long_short_pair_pick}
+    registered_answer: B
+    hint: 先听开头：哪一条开头是很快过去的短音？
+  - id: s6-click-longest
+    knowledge_point: s6
+    type: score_click
+    prompt: 在第 1 小节点出「长的那一个音」。
+    materials:
+      - {ref: rhythm-short-long, bars: [1, 1]}
+    rule: {name: click_longest_note}
+    registered_click: {count: 1}
+    hint: 哪个音站得最久？点它。
+  # ---- S7 切分（听 + 拍点；拍点经内核出声属真栈腿） ----
+  - id: s7-main-syncopation-click-beat
+    knowledge_point: s7
+    type: choice_listen_click
+    prompt: 循环放切分节奏例第 1 小节（同时出节拍器拍点），拖长的那个音是从第几拍开始的？
+    options: {A: 第 1 拍, B: 第 2 拍, C: 第 3 拍}
+    materials:
+      - {ref: rhythm-syncopation, bars: [1, 1]}
+    rule: {name: syncopated_note_start_beat}
+    registered_answer: B
+    hint: 跟着拍点数 1、2、3、4，听哪个音一直拖过了下一个拍点。
+  # ---- S8 自由曲线 ----
+  - id: s8-main-free-curve-listen
+    knowledge_point: s8
+    type: choice_listen
+    prompt: 听《二月里来》这一句，旋律的走向？
+    options: {A: 一直往上, B: 一直往下, C: 有上有下}
+    materials:
+      - {ref: contour-free, bars: [1, 4]}
+    rule: {name: direction_change_class}
+    registered_answer: C
+    hint: 再听一遍，用手指在空中跟着音高画线：画出来是一条往一个方向去的直线吗？
+  - id: s8-click-core-pitch
+    knowledge_point: s8
+    type: score_click
+    prompt: 点出句首出现次数最多的音（核心音）。
+    materials:
+      - {ref: contour-free, bars: [1, 4]}
+    rule: {name: click_most_frequent_pitch}
+    registered_click: {pitch_degree: 2, pitch_octave: 0, count: 7}
+    hint: 数一数哪个音出现了最多次。
+  # ---- S9 平直线 ----
+  - id: s9-main-flat-line-listen
+    knowledge_point: s9
+    type: choice_listen
+    prompt: 听《乘胜追击》这一句，音高是怎么走的？
+    options: {A: 大多停在同一个音上, B: 一个音挨一个音上下走, C: 上下大跳}
+    materials:
+      - {ref: contour-flat-v2, bars: [1, 8]}
+    rule: {name: flat_line_class}
+    registered_answer: A
+    hint: 再听一遍：音高是在动，还是一直停在一个高度？
+  - id: s9-click-same-as-previous
+    knowledge_point: s9
+    type: score_click
+    prompt: 点出所有「和前一个音一样高」的音。
+    materials:
+      - {ref: contour-flat-v2, bars: [1, 8]}
+    rule: {name: click_same_as_previous}
+    registered_click: {count: 18}
+    hint: 逐个音对着看：哪个音和它前面那个音一样高？
+  # ---- S10 平缓进行 ----
+  - id: s10-main-smooth-range-listen
+    knowledge_point: s10
+    type: choice_listen
+    prompt: 听《早晨的问候》这一句，最高和最低的音离得远吗？
+    options: {A: 很近，在五度以内, B: 很远}
+    materials:
+      - {ref: contour-smooth, bars: [0, 4]}
+    rule: {name: range_within_fifth}
+    registered_answer: A
+    hint: 再听一遍，也看看谱：最高的音和最低的音隔得远吗？
+  - id: s10-click-extremes
+    knowledge_point: s10
+    type: score_click
+    prompt: 点出这句里最高的音和最低的音。
+    materials:
+      - {ref: contour-smooth, bars: [0, 4]}
+    rule: {name: click_extreme_pitch_notes}
+    registered_click: {max_degree: 3, max_octave: 1, min_degree: 6, min_octave: 0}
+    hint: 找整句里站得最高的那个音，和站得最低的那个音。
+  # ---- S11 跌宕起伏 ----
+  - id: s11-main-wave-leap-reversal
+    knowledge_point: s11
+    type: choice_listen
+    prompt: 听《海港之夜》这一句，跳得很远之后，旋律接着怎么走？
+    options: {A: 折回来，往另一个方向跳, B: 顺着同一个方向继续跳}
+    materials:
+      - {ref: contour-wave, bars: [0, 4]}
+    rule: {name: leap_reversal_majority}
+    registered_answer: A
+    hint: 再听一遍：是大步跨出去以后又折回来，还是一路往上冲？
+  - id: s11-click-large-leap-landings
+    knowledge_point: s11
+    type: score_click
+    prompt: 点出所有大跳的后一个音。
+    materials:
+      - {ref: contour-wave, bars: [0, 4]}
+    rule: {name: click_large_leap_landings}
+    registered_click: {count: 8}
+    hint: 大跳就是隔得很远的两个音：找后面落下的那一个。

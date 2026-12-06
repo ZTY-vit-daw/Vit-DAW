@@ -1,0 +1,836 @@
+/* 520 LESSON-PANEL-1：课程面板样式（工程面卡片域；复用 v5-btn 体系）。 */
+
+.lesson-panel {
+  border: 1px solid #d4d4d8;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 8px 0;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lesson-entry,
+.lesson-step,
+.lesson-summary-panel,
+.lesson-snapshots,
+.lesson-confirm {
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  padding: 10px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lesson-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lesson-resumed-badge {
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+}
+
+.lesson-progress {
+  color: #52525b;
+  font-size: 13px;
+}
+
+.lesson-preset-notice,
+.lesson-notice {
+  background: #f4f4f5;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 13px;
+  color: #3f3f46;
+}
+
+.lesson-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.lesson-error[data-lesson-error=""] {
+  display: none;
+}
+
+.lesson-step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.lesson-step-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.lesson-redo {
+  font-size: 12px;
+}
+
+.lesson-review-badge {
+  background: #e0e7ff;
+  color: #3730a3;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+  align-self: flex-start;
+}
+
+.lesson-hint {
+  background: #fef9c3;
+  border: 1px solid #fde047;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.lesson-result-banner {
+  background: #dcfce7;
+  color: #14532d;
+  border-radius: 4px;
+  padding: 6px 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lesson-result-banner[data-lesson-result="failed"] {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* FIX-LESSON-REVIEW-ENTRY-1：completed/review 步的显式重做入口（二次确认）。 */
+.lesson-step-redo {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #f4f4f5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.lesson-step-redo-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #7c2d12;
+}
+
+.lesson-step-redo-confirm-text {
+  margin: 0;
+}
+
+.lesson-step-redo-confirm-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lesson-options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lesson-option-key {
+  margin-right: 4px;
+}
+
+.lesson-question {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lesson-materials {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.lesson-material {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lesson-audition {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lesson-audition-gate {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.lesson-click-pulse {
+  font-size: 12px;
+  color: #0369a1;
+  background: #e0f2fe;
+  border-radius: 4px;
+  padding: 2px 6px;
+  align-self: flex-start;
+}
+
+.lesson-score-card {
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  padding: 6px;
+  position: relative;
+}
+
+.lesson-score-card[data-lesson-score-window="true"] {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+/* FIX-PRACTICE-UI-2：材料变化先清旧谱面（loading）——中性占位，非错误。 */
+.lesson-score-loading {
+  border-style: dashed;
+  color: #71717a;
+}
+
+.lesson-score-window-flag,
+.lesson-score-meta {
+  font-size: 12px;
+  color: #71717a;
+  margin-bottom: 4px;
+}
+
+.lesson-score-error,
+.lesson-editor-placeholder {
+  background: #fff7ed;
+  border: 1px dashed #fdba74;
+  color: #9a3412;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.lesson-score-click {
+  position: relative;
+  display: inline-block;
+}
+
+.lesson-score-click .lesson-score-host {
+  position: relative;
+}
+
+.lesson-click-target {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px dashed #a1a1aa;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.lesson-click-target:hover {
+  background: rgba(245, 158, 11, 0.18);
+}
+
+.lesson-click-target[data-lesson-score-click-selected="true"] {
+  border: 2px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.28);
+}
+
+.lesson-click-summary {
+  font-size: 13px;
+  color: #52525b;
+}
+
+.lesson-conditions {
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lesson-condition[data-lesson-condition-pass="false"] {
+  color: #b91c1c;
+}
+
+.lesson-condition[data-lesson-condition-pass="true"] {
+  color: #15803d;
+}
+
+.lesson-condition-fact {
+  color: #71717a;
+  font-size: 12px;
+}
+
+.lesson-snapshot-toast {
+  background: #ecfdf5;
+  color: #065f46;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.lesson-soft-review {
+  border: 1px solid #e4e4e7;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lesson-soft-review-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lesson-versions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lesson-version {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.lesson-version-audition {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.lesson-version-meta {
+  font-size: 12px;
+  color: #71717a;
+}
+
+/* FIX-S19-YUE2-SINGLE-1：单版成曲生成态（同步 YuE2；可取消）与失败诚实披露面 */
+.lesson-versions-preparing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #a16207;
+}
+
+.lesson-versions-error {
+  font-size: 12px;
+  color: #b91c1c;
+}
+
+/* FIX-S19-YUE2-SINGLE-1：单版成曲「我听过了」确认行（不拦播放，只记完成）。 */
+.lesson-versions-listened-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* FIX-S19-YUE2-SINGLE-1 补：生成按钮置灰的可见原因（回看只读/加载中/答题三空）。 */
+.lesson-versions-disabled-reason {
+  margin: 0;
+  font-size: 12px;
+  color: #a16207;
+}
+
+.lesson-techniques {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.lesson-summary-row {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  border-bottom: 1px solid #f4f4f5;
+  padding: 3px 0;
+  flex-wrap: wrap;
+}
+
+.lesson-summary-head {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: #52525b;
+}
+
+.lesson-confirm {
+  border: 2px solid #f59e0b;
+  background: #fffbeb;
+}
+
+.lesson-confirm-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lesson-confirm-badge {
+  background: #f59e0b;
+  color: #fff;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+}
+
+.lesson-confirm-conversation {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+.lesson-confirm-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---- 530 teach 相位材料卡（讲解材料：只读谱面 + 试听两态） ---- */
+.lesson-teach-materials {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.lesson-teach-material {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--v5-border, #d0d3d8);
+  border-radius: 6px;
+}
+
+.lesson-teach-audition-missing {
+  font-size: 12px;
+  color: var(--v5-text-muted, #8a8f98);
+}
+
+/* ---- LESSON-TEACH-IMAGE-1 教材页图（登记图才渲染；失败换未就绪文案） ---- */
+.lesson-teach-images {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.lesson-teach-image {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lesson-teach-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--v5-border, #d0d3d8);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.lesson-teach-image figcaption {
+  font-size: 12px;
+  color: var(--v5-text-muted, #8a8f98);
+}
+
+.lesson-teach-image-missing {
+  margin: 0;
+  font-size: 12px;
+  color: var(--v5-text-muted, #8a8f98);
+}
+
+/* ---- 534-D6B1 会话面流尾嵌入形态（chrome="none"） ----
+ * 只去壳：不渲染标题/入口卡/步骤导航/面板级提示，当前步正文与动作跟随会话流。
+ * 默认面板（class 无 lesson-panel--embedded）不命中本段，既有样式逐字不变。 */
+.lesson-panel--embedded {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  align-self: stretch;
+}
+
+.lesson-panel--embedded .lesson-step-stage,
+.lesson-panel--embedded .lesson-practice-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.lesson-panel--embedded .lesson-step {
+  border: none;
+  background: transparent;
+  padding: 0;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* 578 SCORE-ADAPTIVE-WIDTH-1：嵌入实践步中，谱面工作台突破 680px 随窗口拉伸，
+ * 而讲稿/题面/说明/条件白话等文字块继续保持 680px 舒适阅读宽度。 */
+.lesson-panel--embedded .lesson-teach-body,
+.lesson-panel--embedded .lesson-step-title,
+.lesson-panel--embedded .lesson-exercise,
+.lesson-panel--embedded .lesson-editor-hint,
+.lesson-panel--embedded .lesson-brief,
+.lesson-panel--embedded .lesson-techniques,
+.lesson-panel--embedded .lesson-explanation,
+.lesson-panel--embedded .lesson-conditions,
+.lesson-panel--embedded .lesson-result-banner,
+.lesson-panel--embedded .lesson-snapshot-toast,
+.lesson-panel--embedded .lesson-soft-review,
+.lesson-panel--embedded .lesson-submit-note {
+  max-width: min(680px, 100%);
+}
+
+.lesson-panel--embedded [data-lesson-submit-practice] {
+  align-self: flex-start;
+}
+
+.lesson-panel--embedded .lesson-step-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3f3f46;
+}
+
+.lesson-embedded-status {
+  margin: 0;
+  color: #71717a;
+  font-size: 13px;
+}
+
+.lesson-panel--embedded .lesson-error[data-lesson-error] {
+  align-self: stretch;
+}
+
+/* ---- 556 LESSON-EXERCISE-STATEMENT-1 实践步题面（ExerciseStatement） ----
+ * 纯追加新类名；既有选择器零改动。数据源=StepView.exercise（文档 exercise 块）。 */
+.lesson-exercise {
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #fffbeb;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lesson-exercise-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lesson-exercise-badge {
+  background: #fde68a;
+  color: #92400e;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+}
+
+.lesson-exercise-scope {
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+}
+
+.lesson-exercise-task {
+  margin: 0;
+  font-size: 14px;
+  color: #3f3f46;
+  line-height: 1.5;
+}
+
+.lesson-exercise-reference {
+  margin: 0;
+  font-size: 12px;
+  color: #71717a;
+}
+
+.lesson-exercise-criteria {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lesson-exercise-criteria-label {
+  font-size: 12px;
+  color: #52525b;
+  font-weight: 600;
+}
+
+.lesson-exercise-criteria-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lesson-exercise-criterion {
+  font-size: 13px;
+  color: #3f3f46;
+  line-height: 1.4;
+}
+
+/* ---- 581 SCORE-FOCUS-MODE-1：实践编辑器卡片 + 「放大 / 聚焦」浮层 ----
+ * 同一个编辑器实例搬家：聚焦只切卡片容器的定位（position:fixed inset:0 覆盖整个
+ * 应用窗口，z-index 高于左栏/对话流/底部输入框），DOM 与 React 实例不重挂——
+ * 未写入缓冲/选中/撤销栈/时值选择保留；关闭还原定位并把焦点交回「放大」按钮。
+ * 流内形态只加一圈卡片壳与标题行，谱面宽度上限仍是 578 的 1200px。 */
+.lesson-editor-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  /* 横向零占位：卡片壳不改变编辑器（谱面）的可用宽度——579 的每行小节数
+     阈值不受本卡影响（边框用 inset 阴影、横向 padding 归 0，只有标题行内缩）。 */
+  padding: 6px 0;
+  border: none;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px #e4e4e7;
+  background: #fff;
+}
+
+.lesson-editor-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  padding: 0 8px;
+}
+
+.lesson-editor-card-title {
+  font-size: 12px;
+  color: #71717a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lesson-editor-card-toggle {
+  flex: 0 0 auto;
+  min-height: 24px;
+  padding: 2px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.lesson-editor-card-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* 浮层形态：铺满应用窗口（对话流与侧栏被盖住），内容超高时浮层内滚动。 */
+.lesson-editor-card[data-lesson-editor-focus="true"] {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: auto;
+  height: auto;
+  padding: 10px 14px 14px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--v5-read-bg, #fff);
+  overflow: auto;
+}
+
+.lesson-editor-card[data-lesson-editor-focus="true"] .lesson-editor-card-head {
+  flex: 0 0 auto;
+}
+
+.lesson-editor-card[data-lesson-editor-focus="true"] .lesson-editor-card-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* 浮层期间占位：保留卡片进入浮层前的高度，对话流布局不塌缩（滚动位置不被夹逼）。 */
+.lesson-editor-card-spacer {
+  flex: 0 0 auto;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* ---- 586 PRACTICE2-PROTOTYPE-SEED-1 实践二原型卡（只读原型 + 一键放入） ----
+ * 纯追加新类名；参考讲稿材料卡的浅底卡片语义。 */
+.lesson-prototype {
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: min(680px, 100%);
+}
+
+.lesson-prototype-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lesson-prototype-badge {
+  background: #0f766e;
+  color: #fff;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+}
+
+.lesson-prototype-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3f3f46;
+}
+
+.lesson-prototype-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 13px;
+  color: #52525b;
+}
+
+.lesson-prototype-note {
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-prototype-rule {
+  margin: 0;
+  font-size: 13px;
+  color: #7c2d12;
+}
+
+.lesson-prototype-hint {
+  margin: 0;
+  font-size: 12px;
+  color: #71717a;
+}
+
+.lesson-prototype-status {
+  margin: 0;
+  font-size: 12px;
+  color: #166534;
+}
+
+.lesson-prototype-status[data-lesson-prototype-status-failed="true"] {
+  color: #b91c1c;
+}
+
+/* FIX-PRACTICE3-REFERENCE-TEXT-1：实践三参照卡改文字题面（不再逐音 22 行）——
+ * 一行摘要 + 题面/要求正文（design/document s18 task 透传）。 */
+.lesson-reference-summary {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #7c2d12;
+}
+
+.lesson-reference-task {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #3f3f46;
+}
+
+/* FIX-PRACTICE-UI-2：目录 loading 时的进度行——未就绪≠失败（中性色，非错误）。 */
+.lesson-prototype-loading {
+  margin: 0;
+  font-size: 12px;
+  color: #71717a;
+}
+
+/* ---- 588/593 PRACTICE3-REFERENCE-CARD-1 实践三参照节奏卡 ----
+ * 沿用 586 卡片类名，只追加变体差异：参照卡 22 音按自适应两列排（比纯 flex
+ * 换行更易读）。593 起参照节奏卡只用于「放进答题轨」写作，卡内无试听控件
+ * （试听位=前面的原旋律区）。 */
+.lesson-prototype[data-lesson-reference-card="reference"] .lesson-prototype-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 4px 12px;
+}
+
+.lesson-prototype[data-lesson-reference-card="reference"] .lesson-prototype-badge {
+  background: #b45309;
+}
+
+/* ---- 593 PRACTICE3-LISTEN-RHYTHM-USE-1 实践三「先听原旋律」试听位 ----
+ * 参照区顺序：原旋律试听（510 材料试听控件）在前，参照节奏卡（写作用、无试听）
+ * 在后。控件本体样式由 widget-audio 提供，不复制；缺件如实披露。 */
+.lesson-reference-melody {
+  max-width: min(360px, 100%);
+  padding: 6px 8px;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  background: #fbfbfc;
+}
+
+.lesson-reference-melody .widget-audio {
+  max-width: 100%;
+}
+
+.lesson-reference-melody-missing {
+  margin: 0;
+  font-size: 12px;
+  color: #9a3412;
+}
+
+.lesson-panel--embedded .lesson-prototype {
+  max-width: min(680px, 100%);
+}

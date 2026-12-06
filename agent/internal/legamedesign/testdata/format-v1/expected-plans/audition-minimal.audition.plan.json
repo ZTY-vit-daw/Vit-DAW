@@ -1,0 +1,99 @@
+{
+  "schema_version": "vit.legame_audition_plan.v0",
+  "card_id": "audition-minimal",
+  "produces_audio_asset": false,
+  "instruments": [
+    {
+      "id": "keys-soft",
+      "plugin": "VST3-Surge XT-1e1bcfb-190e4fbd",
+      "preset_file": "assets/presets/soft-keys.fxp",
+      "preset_sha256": "6719eee4c9b2bc3f86d4bcefd9b1d1f9563c0278f9b10fe695b2ead08cae38b9",
+      "display_name": "中性键盘"
+    }
+  ],
+  "fx_chains": [
+    {
+      "id": "chain-clean",
+      "display_name": "直通链（无效果器）",
+      "slots": []
+    },
+    {
+      "id": "chain-hall",
+      "display_name": "大厅混响链",
+      "slots": [
+        {
+          "id": "slot-reverb",
+          "plugin": "VST3-FabFilter Pro-R-4a9c6a0",
+          "preset_file": "assets/presets/pro-r-hall.fxp",
+          "preset_sha256": "b89943768a2b88009a62bf24db39e25b5b47edbaaec45bbfc819ebf634d07e8f",
+          "params": {
+            "mix": 0.3
+          }
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "reference-track",
+      "name": "参考与示范",
+      "role": "reference",
+      "initial_material": "motif-midi",
+      "source_kind": "material_midi",
+      "material": "motif-midi",
+      "instrument": "keys-soft",
+      "fx_chain": "chain-clean"
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "n1-listen",
+      "audition": {
+        "source_kind": "material_midi",
+        "material": "motif-midi",
+        "instrument": "keys-soft",
+        "chain": "chain-clean",
+        "transport": {
+          "loop": true,
+          "start_seconds": 0,
+          "end_seconds": 0,
+          "stop": "user"
+        },
+        "switchable": [
+          {
+            "id": "sw-chain",
+            "kind": "fx_load",
+            "options": [
+              "chain-clean",
+              "chain-hall"
+            ]
+          }
+        ],
+        "produces_audio_asset": false
+      }
+    }
+  ],
+  "assets": [
+    {
+      "material_id": "motif-midi",
+      "kind": "midi_reference",
+      "file": "assets/midi/motif.mid",
+      "sha256": "3f7974e0dbf55c8268b88235a6ea7dbddb7a13b6c33e8b505099daca8b5588e1"
+    }
+  ],
+  "runtime_operations": [
+    {
+      "id": "assemble-audition",
+      "kind": "assemble_track",
+      "node": "n1-listen",
+      "track": "reference-track",
+      "commands": [
+        "add_track",
+        "import_midi_to_track",
+        "instantiate_plugin",
+        "rack_add_node",
+        "set_plugin_param"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "schema_version": "vit.course_template.v1",
+  "id": "melody-drum44-v1",
+  "card": "LESSON-DRUM44-1",
+  "derived_from": {
+    "template": "melody-drum-v1",
+    "relationship": "4/4 同构兄弟模板（非覆盖）：5 轨布局、Surge fixture 与双 craft state、GM 记谱声明、占位 scaffold 概念逐项同血统；仅工作区拍号（2/4→4/4）、clip 尺寸与鼓 groove 内容按 S13–S16 4/4 需求重排。melody-drum-v1 本体未改动（其 2/4 语义与在卷证据链不动）。",
+    "reason": "工作区拍号是 EDIT 级全局 pin（TIMESIG@numerator），扩入 4/4 会翻转既有 2/4 课程的工程拍号语义；503 勘察报告 §6 已预登记「4/4 需新鼓模板」。",
+    "card_ref": "coord/runs/LESSON-ACCEPT-RECON-1/REPORT.md（503，§6 D-2 行）"
+  },
+  "lesson_design": {
+    "source": "../../../design.v1.yaml",
+    "schema": "vit.legame_design.v0",
+    "design_id": "music-creation-unit2-demo",
+    "revision": 3,
+    "note": "S13–S16 实践一面为 4/4（design.v1.yaml 判据行 216/363「四条…4/4」；503 勘察 D-2 行预登记 4/4 鼓模板）。design workspace.timing 名义 2/4 仍由 melody-drum-v1 承载；本模板只服务 4/4 实践面，设计档拍号字段不动。"
+  },
+  "template_file": "template.v1.xml",
+  "template_sha256": "9a7e5830936fe2f0d43e9c61e02e83a1a06e16263032f9db6de4c038a9477350",
+  "template_project_uuid": "vitproj_srctemplate1melodydrum44v1a0000000001",
+  "format": {
+    "kind": "tracktion_clear_xml",
+    "note": "clear-XML Tracktion EDIT；open/save/reopen 走内核正常 clear-XML 分支（同 melody-drum-v1 形态）。MIDICLIP start/length=秒（tracktion TimePosition 直读；16 拍=12.0s / 32 拍=24.0s@80bpm，builder 按 tempo 换算生成）。rhythm 轨两个 groove clip 背靠背：groove-4-4-basic@0.0s、groove-4-4-fill@12.0s。",
+    "portability": "零音频媒体引用（纯 MIDI clip，无 source/file 路径面）→无本机绝对路径依赖；VST 插件经 VST3 uniqueId(190e4fbd)+uid(f3b82eb0) 由宿主插件管理器解析，PLUGIN filename 属性仅为提示（advisory），非装载依据。"
+  },
+  "sources": {
+    "melody_voice": {
+      "track": "melody-track",
+      "track_name": "我的旋律",
+      "plugin": {
+        "name": "Surge XT",
+        "identifier": "VST3-Surge XT-1e1bcfb-190e4fbd",
+        "unique_id": "190e4fbd",
+        "uid": "f3b82eb0",
+        "manufacturer": "Surge Synth Team",
+        "state_sha256": "b9daa1f85040bae52bcc643ffe099486e6c46ed9f89974f4044bbbb87051a463",
+        "state_provenance": "state=384 腿D真栈 craft 采集产物，本模板 states/melody_soft_keys_v1.state.txt 为 melody-drum-v1 同名文件的逐字复制（sha256 亲证一致，507 零栈卡未重新采集）；采集链见 melody-drum-v1/template_manifest.json melody_voice.plugin.state_provenance（kernel a5947361，states 逐字固化，异于 init b42e1e53…）。"
+      },
+      "midi_channel": 1,
+      "gm_mapping": {
+        "kind": "soft_key_approximation_declaration",
+        "gm_program": 1,
+        "gm_name": "Acoustic Grand Piano",
+        "note": "同 melody-drum-v1：Surge XT patch 内参数柔化合成键近似（单振荡+低通 0.38+延音 0.55）；GM 键位/音色分离声明+M2 人耳复听节点裁定继续有效。"
+      }
+    },
+    "theme_voice": {
+      "track": "theme-track",
+      "track_name": "我的八小节主题",
+      "plugin_ref": "melody_voice",
+      "midi_channel": 1,
+      "gm_mapping_ref": "melody_voice"
+    },
+    "groove_voice": {
+      "track": "rhythm-track",
+      "track_name": "辅助律动（鼓）",
+      "midi_channel": 10,
+      "gm_mapping": {
+        "kind": "percussion_notation_declaration",
+        "percussion_keys": {
+          "36": "kick",
+          "38": "snare",
+          "42": "closed_hat",
+          "46": "open_hat"
+        },
+        "note": "同 melody-drum-v1 血统：GM 打击键位记谱（channel 10）；音色=Surge patch 内参数打击化 craft（chromatic 近似——短包络+噪声分量，非 GM 鼓采样；键位/音色分离声明维持，M2 人耳复听节点裁定）。4/4 重记谱：每小节 kick@0+hat@0.5+snare@1+hat@1.5+kick@2+hat@2.5+snare@3+open-hat@3.5；fill 变体第 4 小节见 grooves 数组。"
+      },
+      "plugin": {
+        "name": "Surge XT",
+        "identifier": "VST3-Surge XT-1e1bcfb-190e4fbd",
+        "unique_id": "190e4fbd",
+        "uid": "f3b82eb0",
+        "manufacturer": "Surge Synth Team",
+        "state_sha256": "8ec4a56d5b6dc9b69d884abd6c42f8606d9b4c6ed4bce44e3c047c75855cf8c1",
+        "state_provenance": "state=384 腿D真栈 craft 采集产物，本模板 states/groove_percussion_v1.state.txt 为 melody-drum-v1 同名文件的逐字复制（sha256 亲证一致，507 零栈卡未重新采集）；patch 内参数打击化（attack 0/decay 0.18/sustain 0/release 0.08/噪声 0.4/低通 0.5），异于 init 与 melody state。"
+      }
+    }
+  },
+  "grooves": [
+    {
+      "id": "groove-4-4-basic",
+      "clip_alias": "groove-4-4-basic",
+      "track": "rhythm-track",
+      "time_signature": "4/4",
+      "bars": 4,
+      "beats": 16,
+      "pattern_summary": "四小节同型 steady backbeat：每小节 kick@0+hat@0.5+snare@1+hat@1.5+kick@2+hat@2.5+snare@3+open-hat@3.5",
+      "note_count": 32
+    },
+    {
+      "id": "groove-4-4-fill",
+      "clip_alias": "groove-4-4-fill",
+      "track": "rhythm-track",
+      "time_signature": "4/4",
+      "bars": 4,
+      "beats": 16,
+      "pattern_summary": "前三小节同 groove-4-4-basic；第 4 小节 snare 三击填充（3.0/3.25/3.5，力度 80/85/90 递升）+open-hat@3.75 收尾",
+      "note_count": 34
+    }
+  ],
+  "clips": [
+    {
+      "alias": "rhythm-lab-4-4",
+      "track": "melody-track",
+      "time_signature": "4/4",
+      "bars": 4,
+      "beats": 16,
+      "kind": "placeholder_pitch",
+      "placeholder_pitch": 60,
+      "note": "占位音高 scaffold（4/4 四小节，节奏稿=旋律轨 clip 裁定）；学生改音即 B4 编辑面"
+    },
+    {
+      "alias": "eight-bar-theme-4-4",
+      "track": "theme-track",
+      "time_signature": "4/4",
+      "bars": 8,
+      "beats": 32,
+      "kind": "placeholder_pitch",
+      "placeholder_pitch": 60,
+      "note": "八小节主题 scaffold（4/4，先节奏后音高同 clip）"
+    }
+  ],
+  "workspace_timing": {
+    "time_signature": "4/4",
+    "key_signature": "C",
+    "tempo_bpm": 80.0,
+    "pickup_beats": 0,
+    "tempo_provenance": "同 melody-drum-v1：design.v1.yaml tempo_bpm=null → 模板取缺省 80（R5：null=编译期覆盖参数）；W01 编译器可在乐局创建时覆盖。time_signature=4/4 为 S13–S16 实践面预登记需求（503 §6 D-2），非 design workspace.timing（其名义 2/4 留给 melody-drum-v1）。"
+  },
+  "w01_seam": {
+    "contract": "docs/LEGAME_DESIGN_CONTRACT_V0.md workspace.timing 字段（G0-LEGAME-CONTRACT-1，池序 370）",
+    "binding_target": "W01-C 工程包装配绑定卡（G0-LEGAME-BIND-1 草案；impl-cards-draft.md）；4/4 模板的乐局创建装配随 W01-C 另行接线，本卡零栈不接线",
+    "field_map": [
+      {
+        "design_field": "workspace.timing.time_signature",
+        "template_pin": "EDIT/TEMPOSEQUENCE/TIMESIG@numerator=4,@denominator=4",
+        "apply_at_creation": "无需命令——模板已固化（内核无生产 set_time_signature 命令，审计 H4；两层拍号语义材料侧自带覆盖）"
+      },
+      {
+        "design_field": "workspace.timing.key_signature",
+        "template_pin": "EDIT@vit_music_key_signature=C",
+        "apply_at_creation": "模板已固化；如需变更走内核 set_project_key 命令（CommandDispatcher.cpp:2699，root/scale 语义）"
+      },
+      {
+        "design_field": "workspace.timing.tempo_bpm",
+        "template_pin": "EDIT/TEMPOSEQUENCE/TEMPO@bpm=80.0",
+        "apply_at_creation": "模板取缺省 80；W01 编译器按 R5 覆盖时走内核 set_tempo 命令（set_tempo 持久化已修：KERNEL-SETTEMPO-PERSIST-1）"
+      },
+      {
+        "design_field": "workspace.timing.pickup_beats",
+        "template_pin": "（未固化=0）",
+        "apply_at_creation": "本课 pickup=0；非零 pickup 的模板支持待 W01-C 需要时另行裁定"
+      }
+    ],
+    "track_map": [
+      {
+        "design_track": "reference-track",
+        "track_name": "参考与示范",
+        "instrument": false
+      },
+      {
+        "design_track": "melody-track",
+        "track_name": "我的旋律",
+        "instrument": true
+      },
+      {
+        "design_track": "rhythm-track",
+        "track_name": "辅助律动（鼓）",
+        "instrument": true
+      },
+      {
+        "design_track": "theme-track",
+        "track_name": "我的八小节主题",
+        "instrument": true
+      },
+      {
+        "design_track": "result-track",
+        "track_name": "我的成曲版本",
+        "instrument": false
+      }
+    ],
+    "out_of_scope": "q1 四条 2/4 轮廓 clip 属 melody-drum-v1 面；S13–S16 谱面/判定/材料区引用与 checks 绑定不在本模板（W01-C 装配面/谱面域另卡）"
+  },
+  "exclusions": {
+    "waves_family": "Waves WaveShell1-VST3 全系乐器不采纳（309 M1=RT-SILENT 四 harness 全静音，授权/壳层闭源面未修）",
+    "fake_preset_switching": "不虚构 preset/program 切换参数（298 证 automatable 面 0 个 preset/program 参数）"
+  },
+  "gate": {
+    "id": "DG1-B",
+    "spec": "docs/STACKGATE_DG1_DG3_V1.md §3.2（B1-B7）",
+    "device": "scripts/src_template_smoke.py 现行断言面锚定 melody-drum-v1（B6 pin TIMESIG 2/4、CLIP_SECONDS=6.0）；4/4 模板真栈挂腿未在本卡范围（LESSON-DRUM44-1 零栈卡），需要时以扩参数/新腿装置另开卡。",
+    "status": "真栈腿未跑——本卡交付面为确定性生成+幂等+manifest 离线校验；听感=演示态设定未听核（M2 人耳复听节点归 P1 门）"
+  },
+  "built_by": "scripts/src_template_build.py --template melody-drum44-v1（确定性生成：固定 item id+md5 note id（prefix src-template44-v1/）；同输入→同 sha256；拍→秒换算@80bpm；复用 384 腿D双 craft state 逐字拷贝装配）",
+  "built_at": "2026-11-25"
+}

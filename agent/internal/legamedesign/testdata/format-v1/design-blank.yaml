@@ -1,0 +1,16 @@
+# 603 S1 格式示例：空白白页（flow.nodes = 0，合法）。
+#
+# 格式最小骨架（603 卡）：schema_version / id / title / materials（非空）必填；
+# flow 0..N 节点（白页合法）、其余段全部可缺省；不强制固定环节模板/固定版式。
+schema_version: vit.legame_design.v0
+id: blank-whiteboard
+title: 空白白页
+materials:
+  - id: blank-note
+    kind: text
+    file: notes.md
+    purpose: 白页说明（留白，由用户/模型决定接下来做什么）
+    source: 用户提供
+flow:
+  progression: ordered
+  nodes: []

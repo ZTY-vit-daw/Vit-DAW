@@ -1,0 +1,109 @@
+/* SCORE-CLIP-STRIP-1（399）：轨内 clip 时间小条局部样式。
+   既有 scoreworkbench.css 不动（卡片文件域栅栏）；类名沿用 score-* 前缀。 */
+
+.score-clip-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+  min-width: 0;
+}
+
+.score-clip-strip-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.score-clip-strip-heading small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.score-clip-strip-message {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+.score-clip-strip-message[role="alert"] {
+  opacity: 1;
+}
+
+.score-clip-strip-lane {
+  position: relative;
+  height: 34px;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  border-radius: 6px;
+  background: rgba(127, 127, 127, 0.12);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.score-clip-strip-bar {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  min-width: 8px;
+  max-width: 100%;
+  border: 1px solid rgba(96, 165, 250, 0.7);
+  border-radius: 4px;
+  background: rgba(59, 130, 246, 0.45);
+  color: inherit;
+  font-size: 12px;
+  padding: 0 4px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.score-clip-strip-bar[data-score-clip-overlap="true"] {
+  border-color: rgba(251, 191, 36, 0.9);
+  background: rgba(245, 158, 11, 0.4);
+}
+
+.score-clip-strip-bar.is-selected {
+  border-color: rgba(147, 197, 253, 1);
+  background: rgba(59, 130, 246, 0.85);
+  color: #fff;
+}
+
+.score-clip-strip-bar:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.score-clip-strip-unknown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.score-clip-strip-unknown-chip {
+  border: 1px dashed rgba(127, 127, 127, 0.6);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.score-clip-strip-unknown-chip.is-selected,
+.score-clip-strip-unknown-chip[aria-pressed="true"] {
+  border-color: rgba(147, 197, 253, 1);
+  background: rgba(59, 130, 246, 0.45);
+}
+
+.score-clip-strip-unknown-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

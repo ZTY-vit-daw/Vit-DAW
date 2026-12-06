@@ -1,0 +1,11 @@
+{
+  "schema_version": "vit.legame_audition_plan.v0",
+  "card_id": "blank-whiteboard",
+  "produces_audio_asset": false,
+  "instruments": [],
+  "fx_chains": [],
+  "tracks": [],
+  "nodes": [],
+  "assets": [],
+  "runtime_operations": []
+}

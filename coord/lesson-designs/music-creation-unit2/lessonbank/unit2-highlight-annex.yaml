@@ -1,0 +1,101 @@
+# 519 高亮集合附卷（Q5：第二次答错 → 老师在谱上高亮并讲解，换等价题复验）。
+# D1 裁定：高亮=逐音集合，作为可选字段 highlight 登记。505 schema v0 的 Question
+# 无 highlight 字段且解析 fail-closed（未知字段拒收）——本附卷先把逐音集合口径
+# 定死，待 505 additive 落字段后逐条并入 bank.yaml；届时加载三验按「程序算出的
+# 高亮集合与登记一致」核对（清单 Q5 行）。
+# 【521 状态】字段已落（Question.highlight，[5] 高亮门），本卷 28 条已逐条并入
+# bank.yaml 各题 highlight 行；本卷留作口径定死的原始记录，不再随实现维护。
+# 注：卷首旧记「29 条」为行文计数偏差一条，实测 `- question:` 条目=28（覆盖 28 题每题一条）。
+# 口径三类：
+#   note_ordinals   逐音集合（1-based 段内序，与点选集合同一寻址）
+#   window_bars     小节窗（该窗内全部判定音）
+#   teacher_choice  定稿只说「高亮一处/两处…」未定死哪个 → 登记讲解对象与建议默认，
+#                   实施卡定交互时与主管确认
+schema_version: vit.lesson_highlight_annex.v0
+bank_id: unit2-highlight-annex-519
+title: Q5 老师高亮集合登记（预期值口径）
+highlights:
+  - question: s1-main-uniform-listen
+    highlight: {mode: note_ordinals, material: pitch-repeat-v2, bars: [1, 4], ordinals: [1, 2, 3, 4]}
+    source: 定稿板块一知识点 1「第二次，老师在谱上高亮开头四个音并说『这四个音一样高，这叫同音反复』」
+  - question: s1-equiv-lieshimuqian-listen
+    highlight: {mode: note_ordinals, material: pitch-repeat-lieshimuqian, bars: [1, 1], ordinals: [1, 2, 3]}
+    source: 同上口径平移到备用材料第 1 小节（5 5 5 一样高）
+  - question: s2-main-step-up-listen
+    highlight: {mode: teacher_choice, material: pitch-step-up-v2, bars: [1, 4], object: 相邻的两个音（级进）, suggested_default: {ordinals: [2, 3]}}
+    source: 定稿板块一知识点 2「第二次，老师高亮相邻的两个音」（未定死哪一对）
+  - question: s3-main-large-leap-listen
+    highlight: {mode: teacher_choice, material: pitch-large-leap, bars: [0, 4], object: 一处大跳及其准备音, suggested_default: {ordinals: [1, 2]}}
+    source: 定稿板块一知识点 3「第二次，老师高亮一处大跳，并说它前一个音是怎么做准备的」（首对即弱起→第 1 小节首音的四度，准备音=弱起音）
+  - question: s4-main-uniform-pair
+    highlight: {mode: window_bars, material: rhythm-even, bars: [3, 3]}
+    source: 定稿板块二知识点 4「第二次，老师高亮甲那一小节并说『这一小节每个音都一样长，这叫均分』」
+  - question: s4-equiv-uniform-pair
+    highlight: {mode: window_bars, material: rhythm-even, bars: [4, 4]}
+    source: 同上口径平移到备用甲（均分第 4 小节）
+  - question: s4-score-uniform-bar
+    highlight: {mode: window_bars, material: rhythm-even, bars: [2, 2]}
+    source: 看谱题讲解对象=正确项（第一小节）
+  - question: s5-main-long-short-listen
+    highlight: {mode: note_ordinals, material: rhythm-long-short-v2, bars: [1, 1], ordinals: [1]}
+    source: 定稿板块二知识点 5「老师高亮第 1 个音并数拍『1、2、3，然后两个短音』」
+  - question: s5-equiv-long-short-listen
+    highlight: {mode: note_ordinals, material: rhythm-long-short-v2, bars: [3, 3], ordinals: [1]}
+    source: 同上口径平移到第 3 小节（首音 1.5 拍）
+  - question: s5-click-longest
+    highlight: {mode: click_answer_set, material: rhythm-long-short-v2, bars: [1, 1]}
+    source: 点选题讲解对象=点选答案集合（段内序 1）
+  - question: s6-main-short-long-listen
+    highlight: {mode: note_ordinals, material: rhythm-short-long, bars: [1, 1], ordinals: [3]}
+    source: 定稿板块二知识点 6「老师高亮最后那个音并数『两个短音合起来一拍，后面这个音站了三拍』」
+  - question: s6-equiv-short-long-pair
+    highlight: {mode: window_bars, material: rhythm-short-long, bars: [1, 1]}
+    source: 备用甲乙听辨讲解对象=正确项（乙）
+  - question: s6-click-longest
+    highlight: {mode: click_answer_set, material: rhythm-short-long, bars: [1, 1]}
+    source: 点选答案集合（段内序 3）
+  - question: s7-main-syncopation-click-beat
+    highlight: {mode: note_ordinals, material: rhythm-syncopation, bars: [1, 1], ordinals: [2]}
+    source: 定稿板块二知识点 7「老师高亮二分音符并讲『它从弱拍开始，盖过了后面的强拍，这就是切分』」
+  - question: s7-equiv-syncopation-score
+    highlight: {mode: note_ordinals, material: rhythm-syncopation, bars: [1, 1], ordinals: [2]}
+    source: 同上口径平移到看谱备用题
+  - question: s8-main-free-curve-listen
+    highlight: {mode: window_bars, material: contour-free, bars: [1, 2]}
+    source: 定稿板块三知识点 8「老师高亮前两小节并说『一会儿上一会儿下，方向不受限制，这叫自由曲线』」
+  - question: s8-equiv-free-curve-score
+    highlight: {mode: window_bars, material: contour-free, bars: [1, 2]}
+    source: 同上口径平移到看谱备用题
+  - question: s8-click-core-pitch
+    highlight: {mode: click_answer_set, material: contour-free, bars: [1, 4]}
+    source: 核心音讲解对象=核心音全部出现位（段内 7 处）
+  - question: s9-main-flat-line-listen
+    highlight: {mode: window_bars, material: contour-flat-v2, bars: [1, 2]}
+    source: 定稿板块三知识点 9「老师高亮前两小节并说『这几小节一直在 3 上，这叫平直线』」
+  - question: s9-equiv-flat-line-score
+    highlight: {mode: window_bars, material: contour-flat-v2, bars: [1, 2]}
+    source: 同上口径平移到看谱备用题
+  - question: s9-click-same-as-previous
+    highlight: {mode: click_answer_set, material: contour-flat-v2, bars: [1, 8]}
+    source: 点选答案集合（18 处）
+  - question: s10-main-smooth-range-listen
+    highlight: {mode: click_answer_set, material: contour-smooth, bars: [0, 4]}
+    source: 定稿板块三知识点 10「老师高亮最高音和最低音并说『最高和最低只差五度，中间大多挨着走，这叫平缓进行』」=极值集合（3̇ 两处 + 6 一处）
+  - question: s10-click-extremes
+    highlight: {mode: click_answer_set, material: contour-smooth, bars: [0, 4]}
+    source: 点选答案集合（极值全部音）
+  - question: s11-main-wave-leap-reversal
+    highlight: {mode: teacher_choice, material: contour-wave, bars: [0, 4], object: 两处方向相反的大跳, suggested_default: {ordinals: [1, 2, 3, 4]}}
+    source: 定稿板块三知识点 11「老师高亮两处方向相反的大跳并说『上去又下来，来回大幅起伏，这叫跌宕起伏』」（具体哪两处未定死；建议默认=前两对大跳的跳进音与落音）
+  - question: s11-equiv-large-leap-listen
+    highlight: {mode: teacher_choice, material: contour-wave, bars: [0, 4], object: 一处大跳, suggested_default: {ordinals: [1, 2]}}
+    source: 备用听辨讲解对象=任一处大跳（建议默认=第一对）
+  - question: s11-click-large-leap-landings
+    highlight: {mode: click_answer_set, material: contour-wave, bars: [0, 4]}
+    source: 点选答案集合（8 处落音）
+  - question: s1-click-same-as-previous
+    highlight: {mode: click_answer_set, material: pitch-repeat-v2, bars: [1, 4]}
+    source: 点选答案集合（8 处）
+  - question: s3-click-large-leap-landings
+    highlight: {mode: click_answer_set, material: pitch-large-leap, bars: [0, 4]}
+    source: 点选答案集合（9 处落音）

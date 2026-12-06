@@ -1,0 +1,84 @@
+# 603 S1 格式示例①：最小“MIDI 材料 + 工程轨 + 乐器 + FX 链 + audition 节点”设计源。
+#
+# 口径（603 卡 / 584 报告 / 2026-12-02 21:3x 用户更正）：
+#   - 试听 = DAW MIDI 轨 + 乐器 + 效果器链，不是 wav；
+#   - audition 是通用 flow 节点的可选 facet，不是新环节类型；
+#   - instruments / fx_chains 是顶层可引用词汇，不是必经段；
+#   - 材料 kind 保留全闭集（text/image/symbolic_reference/midi/audio/midi_or_audio/
+#     material_group），MIDI 不是唯一材料；
+#   - 节点可缺省 complete_when（纯对话/纯试听环合法）、可缺省 objectives/checks。
+# 必需段只有 schema_version / id / title / materials（非空）。
+schema_version: vit.legame_design.v0
+id: audition-minimal
+title: 最小 MIDI 轨试听
+brief:
+  music_task: 用参考动机试听两条效果器链
+materials:
+  - id: motif-midi
+    kind: midi
+    file: assets/midi/motif.mid
+    purpose: 两小节参考动机
+    source: 用户提供的 MIDI 转写
+instruments:
+  - id: keys-soft
+    plugin: "VST3-Surge XT-1e1bcfb-190e4fbd"
+    preset_file: assets/presets/soft-keys.fxp
+    display_name: 中性键盘
+fx_chains:
+  - id: chain-clean
+    display_name: 直通链（无效果器）
+    slots: []
+  - id: chain-hall
+    display_name: 大厅混响链
+    slots:
+      - id: slot-reverb
+        plugin: "VST3-FabFilter Pro-R-4a9c6a0"
+        preset_file: assets/presets/pro-r-hall.fxp
+        params: {mix: 0.3}
+workspace:
+  timing:
+    time_signature: 2/4
+    key_signature: C
+    tempo_bpm: 80
+  tracks:
+    - id: reference-track
+      name: 参考与示范
+      role: reference
+      initial_material: motif-midi
+      instrument: keys-soft
+      fx_chain: chain-clean
+      editable_by_user: false
+flow:
+  progression: ordered
+  nodes:
+    - id: n1-listen
+      title: 听参考动机并切换效果器链
+      task: 在 DAW 轨上播放参考动机，切换直通/混响两条链比较
+      lead: human
+      uses_materials: [motif-midi]
+      audition:
+        source_kind: material_midi   # 四值来源：material_midi|material_audio|answer_track|track
+        material: motif-midi
+        instrument: keys-soft
+        chain: chain-clean
+        transport: {loop: true, stop: user}
+        switchable:
+          - id: sw-chain
+            kind: fx_load
+            options: [chain-clean, chain-hall]
+      asks:
+        - id: q1
+          question: 你更喜欢哪条链的声音？为什么？
+          options: [直通, 大厅混响]
+      answer: {grid: eighth, durations: [quarter, eighth]}
+persona:
+  name: 和弦老师
+  style: 先听再讲，每次只给一条可操作的提示
+  greeting: 我们先用 MIDI 轨听一遍，再决定要不要加效果器。
+runtime_operations:
+  # 装配/换 FX 的确定性 runtime 操作：不进 CAP-BRIDGE write_boundary / LLM 写面（lead 裁定 B）。
+  - id: assemble-audition
+    kind: assemble_track
+    node: n1-listen
+    track: reference-track
+    commands: [add_track, import_midi_to_track, instantiate_plugin, rack_add_node, set_plugin_param]
